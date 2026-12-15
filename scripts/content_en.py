@@ -177,10 +177,10 @@ EN_PAGES = [
         getSummary: function(){
           if (!lastState) return '';
           var s = lastState, r = s.r;
-          var customLine = r.custom ? ('\n- ' + r.custom.name + ': ' + fmtUSD(r.custom.monthly) + '/mo (' + fmtUSD(r.custom.annual) + '/yr)') : '';
-          return '[UtilKey Dec 2026 LLM API Cost Estimate]\n' +
-            'Workload: ' + s.req.toLocaleString('en-US') + ' req/day, ' + s.inTok + ' in / ' + s.outTok + ' out tokens, ' + s.cache + '% cache' + (s.useBatch ? ', Batch API 50% OFF' : '') + '\n' +
-            '- Lowest (' + r.cheapest.name + '): ' + fmtUSD(r.cheapest.monthly) + '/mo (' + fmtUSD(r.cheapest.annual) + '/yr)\n' +
+          var customLine = r.custom ? ('\\n- ' + r.custom.name + ': ' + fmtUSD(r.custom.monthly) + '/mo (' + fmtUSD(r.custom.annual) + '/yr)') : '';
+          return '[UtilKey Dec 2026 LLM API Cost Estimate]\\n' +
+            'Workload: ' + s.req.toLocaleString('en-US') + ' req/day, ' + s.inTok + ' in / ' + s.outTok + ' out tokens, ' + s.cache + '% cache' + (s.useBatch ? ', Batch API 50% OFF' : '') + '\\n' +
+            '- Lowest (' + r.cheapest.name + '): ' + fmtUSD(r.cheapest.monthly) + '/mo (' + fmtUSD(r.cheapest.annual) + '/yr)\\n' +
             '- Max Reasoning (' + r.frontier.name + '): ' + fmtUSD(r.frontier.monthly) + '/mo (' + fmtUSD(r.frontier.annual) + '/yr)' + customLine;
         }
       });

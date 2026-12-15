@@ -150,7 +150,7 @@ def render_page(
   <link rel="canonical" href="{canonical}" />
   <link rel="stylesheet" href="/assets/ui.css?v=20261215d" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_ID}" crossorigin="anonymous"></script>
-  <script defer src="/assets/site.js?v=20261215d"></script>{extra_head}{ld_tag}
+  <script src="/assets/site.js?v=20261215e"></script>{extra_head}{ld_tag}
 </head>
 <body>
   <header class="site-header">

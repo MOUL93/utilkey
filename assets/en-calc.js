@@ -138,6 +138,80 @@ function calcSaasMrr(startMrrUsd, newMrrMonthlyUsd, monthlyChurnPct, expansionPc
   };
 }
 
+// 5. US Mortgage & Extra Principal Payment Calculator
+function calcUsMortgage(loanAmountUsd, annualRatePct, termYears, extraMonthlyUsd) {
+  const P = Math.max(10000, loanAmountUsd);
+  const r = Math.max(0.1, annualRatePct) / 100 / 12;
+  const n = Math.max(5, Math.round(termYears)) * 12;
+  const extra = Math.max(0, extraMonthlyUsd);
+
+  const f = Math.pow(1 + r, n);
+  const basePmt = (P * r * f) / (f - 1);
+  const baseTotalInterest = Math.max(0, basePmt * n - P);
+
+  let bal = P;
+  let monthsWithExtra = 0;
+  let totalInterestExtra = 0;
+  while (bal > 0.01 && monthsWithExtra < n) {
+    const interest = bal * r;
+    let principal = (basePmt - interest) + extra;
+    if (principal > bal) principal = bal;
+    bal -= principal;
+    totalInterestExtra += interest;
+    monthsWithExtra++;
+  }
+
+  return {
+    basePmt: Math.round(basePmt),
+    baseTotalInterest: Math.round(baseTotalInterest),
+    totalInterestExtra: Math.round(totalInterestExtra),
+    interestSaved: Math.max(0, Math.round(baseTotalInterest - totalInterestExtra)),
+    monthsSaved: Math.max(0, n - monthsWithExtra),
+    yearsSaved: +((Math.max(0, n - monthsWithExtra)) / 12).toFixed(1),
+    payoffYears: +(monthsWithExtra / 12).toFixed(1)
+  };
+}
+
+// 6. Compound Interest & FIRE Retirement Calculator
+function calcCompoundFire(initialUsd, monthlyContribUsd, annualReturnPct, years, annualSpendingUsd) {
+  const init = Math.max(0, initialUsd);
+  const mo = Math.max(0, monthlyContribUsd);
+  const r = Math.max(0, annualReturnPct) / 100 / 12;
+  const yrs = Math.min(50, Math.max(1, Math.round(years)));
+  const fireTarget = Math.max(10000, annualSpendingUsd) * 25; // 4% safe withdrawal rule
+
+  let bal = init;
+  let contributed = init;
+  let fireYear = bal >= fireTarget ? 0 : null;
+  const milestones = [{ year: 0, balance: Math.round(bal), contributed: Math.round(contributed) }];
+
+  for (let y = 1; y <= yrs; y++) {
+    for (let m = 0; m < 12; m++) {
+      bal = bal * (1 + r) + mo;
+      contributed += mo;
+    }
+    if (fireYear === null && bal >= fireTarget) fireYear = y;
+    milestones.push({ year: y, balance: Math.round(bal), contributed: Math.round(contributed) });
+  }
+
+  const finalBal = Math.round(bal);
+  const totalInterest = Math.max(0, finalBal - Math.round(contributed));
+  const safeMonthlyIncome = Math.round((finalBal * 0.04) / 12);
+
+  return {
+    finalBal: finalBal,
+    totalContributed: Math.round(contributed),
+    totalInterest: totalInterest,
+    fireTarget: fireTarget,
+    fireYear: fireYear,
+    safeMonthlyIncome: safeMonthlyIncome,
+    milestones: milestones
+  };
+}
+
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { LLM_MODELS, fmtUSD, calcAiApiCost, calcCreatorRevenue, calcUsFreelanceRate, calcSaasMrr };
+  module.exports = {
+    LLM_MODELS, fmtUSD, calcAiApiCost, calcCreatorRevenue,
+    calcUsFreelanceRate, calcSaasMrr, calcUsMortgage, calcCompoundFire
+  };
 }

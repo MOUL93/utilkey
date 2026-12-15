@@ -422,11 +422,96 @@ function calcSalaryNetPay(annualSalaryMan, nonTaxMonthlyMan, dependents, year) {
   };
 }
 
+// 11. Real Estate Acquisition Tax & Brokerage Fee Calculator (KR Housing)
+function calcAcquisitionTax(priceMan, houseCount, isOver85Sqm, isFirstHome, isRegulatedArea) {
+  const price = Math.max(1000, priceMan) * 10000;
+  let baseRate = 0.01;
+  let eduRate = 0.001;
+  let ruralRate = isOver85Sqm ? 0.002 : 0;
+
+  if (houseCount === 1 || (houseCount === 2 && !isRegulatedArea)) {
+    if (price <= 600000000) baseRate = 0.01;
+    else if (price < 900000000) {
+      // Exact statutory linear formula: (price(억) * 2/3 - 3) %
+      const eok = price / 100000000;
+      baseRate = ((eok * 2) / 3 - 3) / 100;
+    } else {
+      baseRate = 0.03;
+    }
+    eduRate = baseRate * 0.1;
+  } else if (houseCount === 2 && isRegulatedArea) {
+    baseRate = 0.08;
+    eduRate = 0.004;
+    ruralRate = isOver85Sqm ? 0.01 : 0.006;
+  } else {
+    // 3+ houses (non-regulated 8%, regulated 12%)
+    baseRate = isRegulatedArea ? 0.12 : 0.08;
+    eduRate = 0.004;
+    ruralRate = isOver85Sqm ? 0.01 : 0.006;
+  }
+
+  let acqTax = Math.round(price * baseRate);
+  let firstHomeRelief = 0;
+  if (isFirstHome && houseCount === 1 && price <= 1200000000) {
+    firstHomeRelief = Math.min(2000000, acqTax);
+    acqTax = Math.max(0, acqTax - firstHomeRelief);
+  }
+  const eduTax = Math.round(price * eduRate);
+  const ruralTax = Math.round(price * ruralRate);
+  const totalTax = acqTax + eduTax + ruralTax;
+
+  // Statutory housing sale brokerage fee cap (Korea)
+  let brokerRate = 0.004, brokerCap = Infinity;
+  if (price < 50000000) { brokerRate = 0.006; brokerCap = 250000; }
+  else if (price < 200000000) { brokerRate = 0.005; brokerCap = 800000; }
+  else if (price < 900000000) { brokerRate = 0.004; }
+  else if (price < 1200000000) { brokerRate = 0.005; }
+  else if (price < 1500000000) { brokerRate = 0.006; }
+  else { brokerRate = 0.007; }
+  const brokerageFee = Math.min(brokerCap, Math.round(price * brokerRate));
+  const brokerageWithVat = Math.round(brokerageFee * 1.1);
+
+  return {
+    price,
+    baseRatePct: +(baseRate * 100).toFixed(2),
+    acqTax, eduTax, ruralTax, firstHomeRelief, totalTax,
+    brokerRatePct: +(brokerRate * 100).toFixed(2),
+    brokerageFee, brokerageWithVat,
+    totalClosingCost: totalTax + brokerageWithVat
+  };
+}
+
+// 12. Korean Housing Subscription Score (청약 가점제 84점 만점)
+function calcSubscriptionScore(homelessYears, dependents, accountYears, spouseAccountYears) {
+  // Homeless period: 0 -> 0, <1 -> 2, 1~2 -> 4 ... >=15 -> 32
+  const hy = Math.max(0, Math.round(homelessYears));
+  const homelessPts = hy === 0 ? 0 : Math.min(32, hy * 2 + 2);
+  // Dependents: 0 -> 5, 1 -> 10 ... >=6 -> 35
+  const dep = Math.max(0, Math.round(dependents));
+  const depPts = Math.min(35, dep * 5 + 5);
+  // Subscription account: <0.5 -> 1, <1 -> 2, 1~2 -> 3 ... >=15 -> 17
+  const ay = Math.max(0, Math.round(accountYears));
+  const accPts = ay === 0 ? 1 : Math.min(17, ay + 2);
+  // Spouse account bonus (2024+ reform: up to 50% of spouse period, max 3 pts, capped at 17 total)
+  const sy = Math.max(0, Math.round(spouseAccountYears));
+  const spouseBonus = sy >= 2 ? 3 : (sy === 1 ? 2 : 0);
+  const finalAccPts = Math.min(17, accPts + spouseBonus);
+  const total = homelessPts + depPts + finalAccPts;
+
+  let tier = "경쟁력 보완 필요 (추첨제 병행 추천)";
+  if (total >= 70) tier = "최상위권 (서울 주요 단지 안정권)";
+  else if (total >= 60) tier = "상위권 (수도권 인기 단지 유력)";
+  else if (total >= 50) tier = "중상위권 (수도권 외곽·지방 인기 단지)";
+
+  return { homelessPts, depPts, accPts: finalAccPts, spouseBonus, total, tier };
+}
+
 if (typeof module !== "undefined" && module.exports) {
   module.exports = {
     KR_RATES, fmtKRW, fmtMan, calcProgressiveTax,
     calcHealthInsurance, calcFreelancerTax, calcVatComparison,
     calcUnemployment, calcMinimumWage, calcSeveranceVsIrp, calcYearEndCard,
-    calcRegionalVsVoluntary, calcLoanRefinance, calcSalaryNetPay
+    calcRegionalVsVoluntary, calcLoanRefinance, calcSalaryNetPay,
+    calcAcquisitionTax, calcSubscriptionScore
   };
 }

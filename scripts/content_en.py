@@ -370,4 +370,176 @@ EN_PAGES = [
     })();
   </script>""",
     },
+    {
+        "path": "en/us-mortgage-extra-payment.html",
+        "tag": "US Finance · Top CPC",
+        "tag_cls": "tag-emerald",
+        "card_title": "US Mortgage & Extra Principal Payoff Calculator",
+        "card_desc": "See how much total interest and how many years you shave off a 15- or 30-year US mortgage by adding extra monthly principal payments.",
+        "title": "US Mortgage & Extra Payment Payoff Calculator | UtilKey",
+        "desc": "Calculate monthly mortgage P&I payment, total interest saved, and years eliminated by making extra monthly principal payments on a US home loan.",
+        "body": """    <nav class="breadcrumb"><a href="/">Home</a> / <a href="/en/">Global AI &amp; SaaS</a> / <span>US Mortgage Payoff Calculator</span></nav>
+    <h1 class="page-title">US Mortgage &amp; Extra Principal Payoff Calculator</h1>
+    <p class="page-desc">On a 30-year fixed mortgage, early payments are heavily front-loaded with interest. Adding even $200–$400/month toward principal can save tens of thousands of dollars and eliminate years of debt.</p>
+    <div class="tool-grid">
+      <div class="panel">
+        <div class="field">
+          <div class="field-head"><label for="mg-loan">Mortgage Loan Amount</label><span id="mg-loan-val" class="field-val">$400,000</span></div>
+          <input id="mg-loan" type="range" min="50000" max="1500000" step="10000" value="400000" />
+        </div>
+        <div class="field-row" style="margin-bottom:16px;">
+          <div>
+            <label for="mg-rate" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">Annual Interest Rate (%)</label>
+            <input id="mg-rate" type="number" min="1" max="12" step="0.1" value="6.5" />
+          </div>
+          <div>
+            <label for="mg-term" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">Loan Term</label>
+            <select id="mg-term"><option value="30" selected>30 Years</option><option value="20">20 Years</option><option value="15">15 Years</option></select>
+          </div>
+        </div>
+        <div class="field">
+          <div class="field-head"><label for="mg-extra">Extra Monthly Principal Payment</label><span id="mg-extra-val" class="field-val">$300 / mo</span></div>
+          <input id="mg-extra" type="range" min="0" max="3000" step="50" value="300" />
+        </div>
+      </div>
+      <div>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="kpi-label">Base Monthly P&amp;I</div><div id="mg-pmt" class="kpi-num c-blue">-</div><div id="mg-payoff" class="kpi-sub">-</div></div>
+          <div class="kpi"><div class="kpi-label">Total Interest Saved</div><div id="mg-save" class="kpi-num c-emerald">-</div><div id="mg-base-int" class="kpi-sub">-</div></div>
+          <div class="kpi"><div class="kpi-label">Time Shaved Off Loan</div><div id="mg-time" class="kpi-num c-indigo">-</div><div class="kpi-sub">Debt-free faster</div></div>
+        </div>
+        <div class="chart-box">
+          <div class="chart-title">Total Lifetime Interest: Standard vs Extra Payment (USD)</div>
+          <div id="chart-mg" class="chart-svg-wrap"></div>
+        </div>
+      </div>
+    </div>""",
+        "article": """      <h2>Why Extra Principal Payments Work Like a Guaranteed Risk-Free Return</h2>
+      <p>Every extra dollar paid directly toward mortgage principal immediately stops accruing interest at your mortgage APR for every remaining month of the loan. On a $400,000 mortgage at 6.5% over 30 years, adding just <strong>$300/month</strong> saves over <strong>$120,000 in lifetime interest</strong> and pays off the home more than 6 years early. Read our full <a href="/guides/us-mortgage-extra-payment-strategy" style="color:#1D4ED8;text-decoration:underline;">US Mortgage Extra Principal vs Investing Guide</a>.</p>""",
+        "faqs": [
+            ("Do I need to tell my lender to apply extra payments to principal?", "Yes. Always verify in your servicer's portal that extra payments are marked 'Principal Only' rather than advancing next month's scheduled payment."),
+            ("Does this calculator include property tax and homeowners insurance (escrow)?", "This calculator models Principal & Interest (P&I) so you can see pure amortization savings clearly. Add your local property tax and insurance separately to estimate full PITI."),
+            ("Is paying extra principal better than investing in an S&P 500 index fund?", "Paying off a 6.5%–7% mortgage delivers a guaranteed, tax-free equivalent return of 6.5%–7%. If your mortgage rate is under 4%, long-term investing historically beats prepayment."),
+            ("Are there prepayment penalties on standard US residential mortgages?", "Almost all standard conforming Fannie Mae / Freddie Mac and FHA mortgages carry zero prepayment penalty, though you should always confirm in your Closing Disclosure."),
+        ],
+        "script": """  <script>
+    (function(){
+      function run(){
+        var loan = +document.getElementById('mg-loan').value;
+        var rate = +document.getElementById('mg-rate').value || 6.5;
+        var term = +document.getElementById('mg-term').value;
+        var extra = +document.getElementById('mg-extra').value;
+        document.getElementById('mg-loan-val').textContent = fmtUSD(loan);
+        document.getElementById('mg-extra-val').textContent = fmtUSD(extra) + ' / mo';
+        var r = calcUsMortgage(loan, rate, term, extra);
+        document.getElementById('mg-pmt').textContent = fmtUSD(r.basePmt);
+        document.getElementById('mg-payoff').textContent = 'New payoff: ' + r.payoffYears + ' yrs';
+        document.getElementById('mg-save').textContent = fmtUSD(r.interestSaved);
+        document.getElementById('mg-base-int').textContent = 'Base interest: ' + fmtUSD(r.baseTotalInterest);
+        document.getElementById('mg-time').textContent = r.yearsSaved + ' yrs (' + r.monthsSaved + ' mo)';
+        UtilCharts.renderBar('chart-mg', [
+          { label: 'Standard Interest', value: r.baseTotalInterest, display: fmtUSD(r.baseTotalInterest), color: '#94A3B8' },
+          { label: 'With Extra Principal', value: r.totalInterestExtra, display: fmtUSD(r.totalInterestExtra), color: '#047857' }
+        ], { ariaLabel: 'Lifetime mortgage interest comparison' });
+      }
+      ['mg-loan','mg-rate','mg-term','mg-extra'].forEach(function(id){
+        document.getElementById(id).addEventListener('input', run);
+        document.getElementById(id).addEventListener('change', run);
+      });
+      run();
+    })();
+  </script>""",
+    },
+    {
+        "path": "en/compound-interest-fire.html",
+        "tag": "FIRE & Investing",
+        "tag_cls": "tag-blue",
+        "card_title": "Compound Interest & FIRE Retirement Calculator",
+        "card_desc": "Project long-term portfolio growth, compare contributions vs compound earnings, and calculate your exact 4% rule FIRE independence year.",
+        "title": "Compound Interest & FIRE (4% Rule) Retirement Calculator | UtilKey",
+        "desc": "Interactive compound interest and Financial Independence (FIRE) calculator with 4% safe withdrawal target, annual contribution curve, and monthly passive income.",
+        "body": """    <nav class="breadcrumb"><a href="/">Home</a> / <a href="/en/">Global AI &amp; SaaS</a> / <span>Compound Interest &amp; FIRE Calculator</span></nav>
+    <h1 class="page-title">Compound Interest &amp; FIRE Retirement Calculator</h1>
+    <p class="page-desc">Visualize how consistent monthly investing compounds over decades and find the exact year your portfolio crosses the 25x Annual Expenses (4% Rule) Financial Independence threshold.</p>
+    <div class="tool-grid">
+      <div class="panel">
+        <div class="field-row" style="margin-bottom:16px;">
+          <div>
+            <label for="fi-init" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">Starting Portfolio ($)</label>
+            <input id="fi-init" type="number" min="0" max="5000000" step="5000" value="30000" />
+          </div>
+          <div>
+            <label for="fi-mo" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">Monthly Investment ($)</label>
+            <input id="fi-mo" type="number" min="0" max="50000" step="100" value="1500" />
+          </div>
+        </div>
+        <div class="field">
+          <div class="field-head"><label for="fi-ret">Expected Annual Return (Real or Nominal %)</label><span id="fi-ret-val" class="field-val">7.5%</span></div>
+          <input id="fi-ret" type="range" min="1" max="15" step="0.5" value="7.5" />
+        </div>
+        <div class="field">
+          <div class="field-head"><label for="fi-yrs">Investment Horizon</label><span id="fi-yrs-val" class="field-val">25 years</span></div>
+          <input id="fi-yrs" type="range" min="5" max="45" step="1" value="25" />
+        </div>
+        <div class="field">
+          <div class="field-head"><label for="fi-spend">Target Annual Retirement Spending ($)</label><span id="fi-spend-val" class="field-val">$60,000 / yr</span></div>
+          <input id="fi-spend" type="range" min="20000" max="200000" step="5000" value="60000" />
+        </div>
+      </div>
+      <div>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="kpi-label">Projected Final Balance</div><div id="fi-final" class="kpi-num c-emerald">-</div><div id="fi-gain" class="kpi-sub">-</div></div>
+          <div class="kpi"><div class="kpi-label">4% Safe Monthly Income</div><div id="fi-safe" class="kpi-num c-blue">-</div><div id="fi-target" class="kpi-sub">-</div></div>
+          <div class="kpi"><div class="kpi-label">FIRE Independence Year</div><div id="fi-yr" class="kpi-num c-indigo">-</div><div class="kpi-sub">25x annual expenses rule</div></div>
+        </div>
+        <div class="chart-box">
+          <div class="chart-title">Portfolio Growth vs Total Cash Contributed ($K)</div>
+          <div id="chart-fi" class="chart-svg-wrap"></div>
+        </div>
+      </div>
+    </div>""",
+        "article": """      <h2>How the 4% Safe Withdrawal Rule Defines Your FIRE Number</h2>
+      <p>Derived from the Trinity Study, the <strong>4% Rule</strong> estimates that withdrawing 4% of a diversified stock-and-bond portfolio in Year 1 (adjusted for inflation thereafter) has historically sustained a 30-year retirement. That means your <strong>FIRE target equals 25× your annual living expenses</strong> (e.g., $60,000/yr × 25 = $1,500,000). Using an inflation-adjusted ("real") return assumption of 6.5%–7.5% keeps future projections in today's purchasing power.</p>""",
+        "faqs": [
+            ("Should I use 7% or 10% for expected annual return?", "US equities have averaged roughly 10% nominally before inflation and ~7% in real (inflation-adjusted) terms. Using 7% lets you read final balances in today's dollars."),
+            ("What if I want to retire early for 40–50 years instead of 30?", "Many early retirees use a more conservative 3.5% withdrawal rate (28.6x annual expenses) for horizons longer than 30 years."),
+            ("How is compound interest compounded in this calculator?", "Returns are compounded monthly alongside your monthly contributions, mirroring automated monthly ETF or 401(k) investing."),
+            ("Does this include capital gains taxes?", "No—projections are pre-tax. Utilizing tax-advantaged accounts like Roth IRA, 401(k), or HSA minimizes tax drag on compounding."),
+        ],
+        "script": """  <script>
+    (function(){
+      function run(){
+        var init = +document.getElementById('fi-init').value || 0;
+        var mo = +document.getElementById('fi-mo').value || 0;
+        var ret = +document.getElementById('fi-ret').value;
+        var yrs = +document.getElementById('fi-yrs').value;
+        var spend = +document.getElementById('fi-spend').value;
+        document.getElementById('fi-ret-val').textContent = ret.toFixed(1) + '%';
+        document.getElementById('fi-yrs-val').textContent = yrs + ' years';
+        document.getElementById('fi-spend-val').textContent = fmtUSD(spend) + ' / yr';
+        var r = calcCompoundFire(init, mo, ret, yrs, spend);
+        document.getElementById('fi-final').textContent = fmtUSD(r.finalBal);
+        document.getElementById('fi-gain').textContent = 'Compound gains: ' + fmtUSD(r.totalInterest);
+        document.getElementById('fi-safe').textContent = fmtUSD(r.safeMonthlyIncome) + '/mo';
+        document.getElementById('fi-target').textContent = 'FIRE target: ' + fmtUSD(r.fireTarget);
+        document.getElementById('fi-yr').textContent = r.fireYear !== null ? ('Year ' + r.fireYear) : ('>' + yrs + ' yrs');
+        var pts = [];
+        var steps = Math.min(7, r.milestones.length);
+        for (var i = 0; i < steps; i++) {
+          var idx = Math.round((i * (r.milestones.length - 1)) / Math.max(1, steps - 1));
+          pts.push(r.milestones[idx]);
+        }
+        UtilCharts.renderLine('chart-fi', pts.map(function(x){ return 'Y' + x.year; }), [
+          { label: 'Total Balance ($K)', color: '#047857', fill: true, data: pts.map(function(x){ return Math.round(x.balance/1000); }) },
+          { label: 'Contributed ($K)', color: '#94A3B8', data: pts.map(function(x){ return Math.round(x.contributed/1000); }) }
+        ], { ariaLabel: 'Compound interest portfolio growth' });
+      }
+      ['fi-init','fi-mo','fi-ret','fi-yrs','fi-spend'].forEach(function(id){
+        document.getElementById(id).addEventListener('input', run);
+        document.getElementById(id).addEventListener('change', run);
+      });
+      run();
+    })();
+  </script>""",
+    },
 ]

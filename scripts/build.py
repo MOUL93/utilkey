@@ -63,6 +63,8 @@ def render_page(
         else "모든 계산기와 파일 도구는 100% 브라우저 내부에서 동작하며, 입력값과 파일은 외부 서버로 전송되지 않습니다."
     )
 
+    og_locale = "en_US" if lang == "en" else "ko_KR"
+
     html = f"""<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -71,12 +73,17 @@ def render_page(
   <title>{title}</title>
   <meta name="description" content="{description}" />{robots_tag}
   <meta property="og:site_name" content="UtilKey" />
+  <meta property="og:locale" content="{og_locale}" />
   <meta property="og:title" content="{title}" />
   <meta property="og:description" content="{description}" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="{canonical}" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="{title}" />
+  <meta name="twitter:description" content="{description}" />
   <meta name="google-adsense-account" content="{ADSENSE_ID}" />
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="alternate" type="application/rss+xml" title="UtilKey Feed" href="{BASE_URL}/rss.xml" />
   <link rel="canonical" href="{canonical}" />
   <link rel="stylesheet" href="/assets/ui.css" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_ID}" crossorigin="anonymous"></script>
@@ -137,6 +144,39 @@ def build_faq_html(faqs):
         op = " open" if idx == 0 else ""
         items.append(f'<details{op}><summary>Q. {q}</summary><p>{a}</p></details>')
     return '<div class="faq-list">\n' + "\n".join(items) + "\n</div>"
+
+
+def tool_graph_schema(name, desc, url, category, hub_name, hub_url, faqs):
+    return {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebApplication",
+                "name": name,
+                "description": desc,
+                "url": url,
+                "applicationCategory": category,
+                "operatingSystem": "All",
+                "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+                "publisher": {"@type": "Organization", "name": "UtilKey", "url": BASE_URL},
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "UtilKey", "item": BASE_URL + "/"},
+                    {"@type": "ListItem", "position": 2, "name": hub_name, "item": BASE_URL + hub_url},
+                    {"@type": "ListItem", "position": 3, "name": name, "item": url},
+                ],
+            },
+            {
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+                    for q, a in faqs
+                ],
+            },
+        ],
+    }
 
 
 def faq_schema(faqs):
@@ -351,6 +391,7 @@ def main():
 
     # Build individual KR, EN, Tools, Game, Guides pages
     for p in KR_PAGES:
+        url = BASE_URL + "/" + p["path"][:-5]
         sitemap_urls.append(
             render_page(
                 p["path"],
@@ -363,11 +404,12 @@ def main():
                 lang="ko",
                 extra_head='\n  <script src="/assets/kr-calc.js"></script>\n  <script src="/assets/charts.js"></script>',
                 extra_scripts=p["script"],
-                json_ld=faq_schema(p["faqs"]),
+                json_ld=tool_graph_schema(p["card_title"], p["desc"], url, "FinanceApplication", "한국 세무·급여", "/kr/", p["faqs"]),
             )
         )
 
     for p in EN_PAGES:
+        url = BASE_URL + "/" + p["path"][:-5]
         sitemap_urls.append(
             render_page(
                 p["path"],
@@ -380,11 +422,12 @@ def main():
                 lang="en",
                 extra_head='\n  <script src="/assets/en-calc.js"></script>\n  <script src="/assets/charts.js"></script>',
                 extra_scripts=p["script"],
-                json_ld=faq_schema(p["faqs"]),
+                json_ld=tool_graph_schema(p["card_title"], p["desc"], url, "FinanceApplication", "Global AI & SaaS", "/en/", p["faqs"]),
             )
         )
 
     for p in TOOL_PAGES:
+        url = BASE_URL + "/" + p["path"][:-5]
         sitemap_urls.append(
             render_page(
                 p["path"],
@@ -397,11 +440,12 @@ def main():
                 lang="ko",
                 extra_head='\n  <script src="/assets/browser-tools.js"></script>',
                 extra_scripts=p["script"],
-                json_ld=faq_schema(p["faqs"]),
+                json_ld=tool_graph_schema(p["card_title"], p["desc"], url, "UtilitiesApplication", "로컬 파일 도구", "/tools/", p["faqs"]),
             )
         )
 
     for p in GAME_PAGES:
+        url = BASE_URL + "/" + p["path"][:-5]
         sitemap_urls.append(
             render_page(
                 p["path"],
@@ -414,7 +458,7 @@ def main():
                 lang="ko",
                 extra_head='\n  <script src="/assets/game-calc.js"></script>\n  <script src="/assets/charts.js"></script>',
                 extra_scripts=p["script"],
-                json_ld=faq_schema(p["faqs"]),
+                json_ld=tool_graph_schema(p["card_title"], p["desc"], url, "GameApplication", "게임 확률 도구", "/game/", p["faqs"]),
             )
         )
 
@@ -558,7 +602,61 @@ def main():
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write("\n".join(sm_lines))
 
-    print(f"Built {len(urls)} indexed pages + 404.html + sitemap.xml successfully!")
+    # Write GEO /llms.txt (llmstxt.org standard for ChatGPT Search, Perplexity, Claude, AI Overviews)
+    llms_lines = [
+        "# UtilKey (https://utilkey.com)",
+        "",
+        "> Free, 100% browser-side calculators and privacy-first file utilities covering Korean 2026–2027 tax/wage/real-estate rules, US/global AI API & finance calculators, local PDF/image tools, and game probability simulators. Zero server uploads.",
+        "",
+        "## Verified 2026–2027 Korean Statutory Reference Data",
+        "- Minimum Hourly Wage: 2026 = 10,320 KRW (2,156,880 KRW/mo @ 209h) -> 2027 = 10,700 KRW (2,236,300 KRW/mo @ 209h, +3.7%)",
+        "- National Health Insurance (NHIS): 7.19% (employee share 3.595%) frozen for 2027; Extra non-wage income threshold 20M KRW/yr",
+        "- Long-Term Care (LTC) Insurance: 2026 = 13.14% of NHIS -> 2027 = 13.90% of NHIS",
+        "- Unemployment Benefit Daily Floor (8h): 2026 = 66,048 KRW -> 2027 = 68,480 KRW; Early re-employment bonus cap < 3,000,000 KRW/mo gross",
+        "",
+        "## Korean Finance, Tax & Real Estate Calculators (/kr/)",
+    ]
+    for p in KR_PAGES:
+        llms_lines.append(f'- [{p["card_title"]}]({BASE_URL}/{p["path"][:-5]}): {p["card_desc"]}')
+    llms_lines += ["", "## Global AI, SaaS & US Finance Calculators (/en/)"]
+    for p in EN_PAGES:
+        llms_lines.append(f'- [{p["card_title"]}]({BASE_URL}/{p["path"][:-5]}): {p["card_desc"]}')
+    llms_lines += ["", "## 100% Client-Side Browser File & Document Utilities (/tools/)"]
+    for p in TOOL_PAGES:
+        llms_lines.append(f'- [{p["card_title"]}]({BASE_URL}/{p["path"][:-5]}): {p["card_desc"]}')
+    llms_lines += ["", "## Game Probability Simulators (/game/)"]
+    for p in GAME_PAGES:
+        llms_lines.append(f'- [{p["card_title"]}]({BASE_URL}/{p["path"][:-5]}): {p["card_desc"]}')
+    llms_lines += ["", "## Deep Guides & Methodology (/guides/)"]
+    for g in GUIDE_PAGES:
+        llms_lines.append(f'- [{g["card_title"]}]({BASE_URL}/{g["path"][:-5]}): {g["card_desc"]}')
+    with open(os.path.join(ROOT, "llms.txt"), "w", encoding="utf-8") as f:
+        f.write("\n".join(llms_lines) + "\n")
+
+    # Write RSS 2.0 feed (/rss.xml) for Naver Search Advisor & syndication
+    def xml_esc(s):
+        return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+    rss_items = []
+    for p in KR_PAGES + EN_PAGES + TOOL_PAGES + GAME_PAGES + GUIDE_PAGES:
+        link = f'{BASE_URL}/{p["path"][:-5]}'
+        rss_items.append(
+            f"    <item>\n      <title>{xml_esc(p['card_title'])}</title>\n      <link>{link}</link>\n      <guid>{link}</guid>\n      <description>{xml_esc(p['card_desc'])}</description>\n      <pubDate>Tue, 15 Dec 2026 12:00:00 +0900</pubDate>\n    </item>"
+        )
+    rss_xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<rss version="2.0">\n  <channel>\n'
+        '    <title>UtilKey — Finance, AI &amp; Privacy Web Tools</title>\n'
+        f'    <link>{BASE_URL}/</link>\n'
+        '    <description>2026-2027 Korean tax/wage/real-estate calculators, global AI/SaaS/US finance tools, and 100% local browser utilities.</description>\n'
+        f'    <lastBuildDate>Tue, 15 Dec 2026 12:00:00 +0900</lastBuildDate>\n'
+        + "\n".join(rss_items)
+        + "\n  </channel>\n</rss>\n"
+    )
+    with open(os.path.join(ROOT, "rss.xml"), "w", encoding="utf-8") as f:
+        f.write(rss_xml)
+
+    print(f"Built {len(urls)} indexed pages + 404.html + sitemap.xml + llms.txt + rss.xml successfully!")
 
 
 if __name__ == "__main__":

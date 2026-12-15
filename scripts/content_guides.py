@@ -255,4 +255,67 @@ GUIDE_PAGES = [
       </div>
     </article>""",
     },
+    {
+        "path": "guides/kr-real-estate-acquisition-tax-guide.html",
+        "tag": "부동산 세무 실전",
+        "tag_cls": "tag-blue",
+        "lang": "ko",
+        "published": "2026-12-15",
+        "card_title": "아파트 취득세율표·생애최초 200만 원 감면·중개보수 요율 총정리",
+        "card_desc": "1주택 6억~9억 사선 구간 취득세 계산법, 다주택 중과 기준, 전용 85㎡ 농특세, 법정 중개수수료 구간표를 한눈에 정리합니다.",
+        "title": "아파트 취득세율표·생애최초 200만 원 감면 & 중개보수 요율 총정리 | UtilKey",
+        "desc": "주택 매매 시 잔금일 필수 비용인 취득세, 지방교육세, 농어촌특별세, 생애최초 200만 원 감면, 법정 중개보수 상한 요율표.",
+        "body": """    <nav class="breadcrumb"><a href="/">홈</a> / <a href="/guides/">심층 가이드</a> / <span>아파트 취득세·복비 총정리</span></nav>
+    <article class="article" style="margin-top:0;">
+      <div style="font-size:12px;font-weight:700;color:#1D4ED8;margin-bottom:8px;">부동산 세무 · 업데이트 2026-12-15</div>
+      <h1 class="page-title">아파트 취득세율표·생애최초 200만 원 감면·중개보수 요율 총정리</h1>
+      <p>주택 매수 계약금을 치르기 전, 대출 한도만큼 중요한 것이 <strong>잔금일 현금으로 내야 하는 취득세와 중개보수(복비)</strong>입니다. 주택 수와 면적(85㎡)에 따른 정확한 세율 구조를 표로 정리했습니다.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>구분</th><th>매매가 구간</th><th>취득세 기본세율</th><th>85㎡ 이하 합계</th><th>85㎡ 초과 합계</th></tr></thead>
+          <tbody>
+            <tr><td>1주택 (비조정 2주택)</td><td>6억 원 이하</td><td>1.0%</td><td>1.1%</td><td>1.3%</td></tr>
+            <tr><td>1주택 (비조정 2주택)</td><td>6억 초과 ~ 9억 이하</td><td>1.0% ~ 3.0% (선형)</td><td>1.1% ~ 3.3%</td><td>1.3% ~ 3.5%</td></tr>
+            <tr><td>1주택 (비조정 2주택)</td><td>9억 원 초과</td><td>3.0%</td><td>3.3%</td><td>3.5%</td></tr>
+            <tr><td>조정 2주택 / 비조정 3주택</td><td>전 구간</td><td>8.0%</td><td>8.4%</td><td>9.0%</td></tr>
+            <tr><td>조정 3주택 이상</td><td>전 구간</td><td>12.0%</td><td>12.4%</td><td>13.4%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h2>생애최초 감면 후 추징 피하는 실거주 조건</h2>
+      <p>생애최초 200만 원 감면을 받았다면 취득일로부터 <strong>3개월 이내 전입</strong>하여 <strong>3년 이상 상시 거주</strong>해야 합니다(임대·매도·증여 시 감면액 추징). 잔금일 직후 전입신고를 잊지 마세요.</p>
+      <div class="callout callout-emerald">
+        <strong>바로 계산하기:</strong>
+        <a href="/kr/real-estate-acquisition-tax" style="text-decoration:underline;font-weight:700;">아파트 취득세·복비 계산기</a> ·
+        <a href="/kr/housing-subscription-score" style="text-decoration:underline;font-weight:700;">청약 가점 계산기</a>
+      </div>
+    </article>""",
+    },
+    {
+        "path": "guides/us-mortgage-extra-payment-strategy.html",
+        "tag": "US Personal Finance",
+        "tag_cls": "tag-emerald",
+        "lang": "en",
+        "published": "2026-12-15",
+        "card_title": "How Extra Mortgage Principal Payments Save $100K+ in Lifetime Interest",
+        "card_desc": "Amortization math explained: comparing extra monthly principal, biweekly payments, and lump-sum prepayments on a 30-year US mortgage.",
+        "title": "How Extra Mortgage Principal Payments Save $100K+ in Interest | UtilKey",
+        "desc": "Data-driven guide to US mortgage amortization, showing how $200-$500 extra monthly principal eliminates years of interest and when to invest instead.",
+        "body": """    <nav class="breadcrumb"><a href="/">Home</a> / <a href="/guides/">Guides</a> / <span>US Mortgage Payoff Strategy</span></nav>
+    <article class="article" style="margin-top:0;">
+      <div style="font-size:12px;font-weight:700;color:#047857;margin-bottom:8px;">US Finance · Updated 2026-12-15</div>
+      <h1 class="page-title">How Extra Mortgage Principal Payments Save $100K+ in Lifetime Interest</h1>
+      <p>In the first 5 years of a standard 30-year fixed US mortgage at 6.5%, <strong>more than 80% of every monthly payment goes purely to interest</strong>. Because interest is calculated monthly on your remaining balance, early principal prepayments create an exponential snowball effect.</p>
+      <h2>Three Simple Prepayment Tactics</h2>
+      <ul>
+        <li><strong>Fixed Monthly Principal Top-Up:</strong> Adding $300/month on a $400,000 loan at 6.5% cuts total interest by over $120,000 and finishes the loan 6+ years early.</li>
+        <li><strong>One Extra Payment Per Year (Biweekly Hack):</strong> Paying half your mortgage every 2 weeks results in 26 half-payments (13 full payments/year), trimming ~4–5 years off a 30-year term effortlessly.</li>
+        <li><strong>Rate Threshold Rule:</strong> Prioritize extra mortgage principal when your APR exceeds ~6% and after capturing any employer 401(k) match and maintaining a 6-month emergency fund.</li>
+      </ul>
+      <div class="callout">
+        <strong>Simulate your exact loan:</strong>
+        <a href="/en/us-mortgage-extra-payment" style="text-decoration:underline;font-weight:700;">Open the US Mortgage &amp; Extra Payment Calculator →</a>
+      </div>
+    </article>""",
+    },
 ]

@@ -1,3 +1,22 @@
 User-agent: *
 Allow: /
+
+# Search & AI Answer Engines (SEO + GEO)
+User-agent: Googlebot
+Allow: /
+User-agent: Yeti
+Allow: /
+User-agent: Bingbot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: GPTBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+
 Sitemap: https://utilkey.com/sitemap.xml

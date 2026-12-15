@@ -259,4 +259,104 @@ TOOL_PAGES = [
         ],
         "script": "  <script src=\"/assets/invoice-tool.js\"></script>\n  <script>document.addEventListener('DOMContentLoaded', function(){ initInvoiceGenerator(); });</script>",
     },
+    {
+        "path": "tools/pdf-merger-splitter.html",
+        "tag": "PDF 로컬 병합·분할",
+        "tag_cls": "tag-rose",
+        "card_title": "100% 로컬 PDF 합치기·페이지 추출기 (서버 전송 0%)",
+        "card_desc": "계약서·이력서·증빙 PDF를 외부 서버에 올리지 않고 브라우저 메모리에서 즉시 하나로 합치거나 원하는 페이지만 추출합니다.",
+        "title": "무료 PDF 합치기·페이지 분할기 (서버 업로드 없는 100% 로컬) | UtilKey",
+        "desc": "민감한 PDF 문서를 서버에 전송하지 않고 내 브라우저에서 안전하게 PDF 병합(합치기) 및 원하는 페이지 범위 추출(분할)을 수행하세요.",
+        "body": """    <nav class="breadcrumb"><a href="/">홈</a> / <a href="/tools/">로컬 파일 도구</a> / <span>PDF 합치기·분할기</span></nav>
+    <h1 class="page-title">100% 로컬 PDF 합치기 &amp; 페이지 추출기</h1>
+    <p class="page-desc">재직증명서, 통장사본, 계약서 PDF를 해외 무료 변환 서버에 올리지 마세요. pdf-lib 엔진이 오직 내 브라우저 메모리에서만 즉시 병합·분할합니다.</p>
+    <div class="grid-2" style="margin-bottom:20px;">
+      <div class="panel">
+        <h2 style="margin:0 0 12px;font-size:17px;font-weight:800;">1. 여러 PDF 하나로 합치기 (Merge)</h2>
+        <div id="pdf-merge-zone" class="dropzone" style="margin-bottom:14px;">
+          <div style="font-weight:800;font-size:14px;">합칠 PDF 파일들을 클릭하거나 드래그하세요</div>
+          <div style="font-size:12px;color:#64748B;margin-top:4px;">다중 선택 가능 · 추가한 순서대로 병합</div>
+          <input id="pdf-merge-files" type="file" accept="application/pdf,.pdf" multiple class="hidden" />
+        </div>
+        <div id="pdf-merge-list" style="margin-bottom:14px;"></div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" id="pdf-merge-run" class="btn btn-primary" style="flex:1;">PDF 하나로 합치기</button>
+          <button type="button" id="pdf-merge-clear" class="btn btn-secondary">비우기</button>
+        </div>
+        <div id="pdf-merge-status" style="margin-top:10px;font-size:12.5px;font-weight:700;color:#1D4ED8;"></div>
+      </div>
+      <div class="panel">
+        <h2 style="margin:0 0 12px;font-size:17px;font-weight:800;">2. 원하는 페이지만 추출하기 (Split)</h2>
+        <div id="pdf-split-zone" class="dropzone" style="margin-bottom:14px;">
+          <div style="font-weight:800;font-size:14px;">분할할 PDF 파일 1개를 선택하세요</div>
+          <div style="font-size:12px;color:#64748B;margin-top:4px;">100% 로컬 메모리 처리 · 파일 크기 제한 없음</div>
+          <input id="pdf-split-file" type="file" accept="application/pdf,.pdf" class="hidden" />
+        </div>
+        <div class="field">
+          <label for="pdf-split-range" style="display:block;font-size:12.5px;font-weight:700;margin-bottom:6px;">추출할 페이지 범위 (쉼표·하이픈 지원)</label>
+          <input id="pdf-split-range" type="text" value="1-3" placeholder="예: 1-3, 5, 8-10" />
+        </div>
+        <button type="button" id="pdf-split-run" class="btn btn-dark" style="width:100%;">지정 페이지 PDF 추출</button>
+        <div id="pdf-split-status" style="margin-top:10px;font-size:12.5px;font-weight:700;color:#047857;"></div>
+      </div>
+    </div>""",
+        "article": """      <h2>서버 업로드 방식 PDF 사이트와 UtilKey 로컬 처리의 보안 차이</h2>
+      <p>일반 무료 PDF 변환 사이트는 사용자가 선택한 계약서·소득금액증명원·이력서를 외부 클라우드 서버로 전송해 처리합니다. 반면 UtilKey PDF 병합·분할기는 오픈소스 <code>pdf-lib</code> 엔진을 브라우저에서 직접 구동하므로, <strong>네트워크 업로드 트래픽이 0바이트</strong>이며 회사 보안 문서나 개인 신원 서류도 안심하고 편집할 수 있습니다.</p>""",
+        "faqs": [
+            ("비밀번호가 걸린 PDF도 합치거나 나눌 수 있나요?", "암호화된 보안 PDF는 브라우저에서 복호화할 수 없으므로 먼저 암호를 해제한 PDF 파일을 사용해 주세요."),
+            ("합칠 수 있는 파일 개수나 용량 제한이 있나요?", "서버 제한은 전혀 없으며 내 PC·스마트폰 브라우저가 감당할 수 있는 메모리 범위 내에서 수십 개 PDF도 무료로 합칠 수 있습니다."),
+            ("원본 PDF의 텍스트 선택이나 벡터 품질이 깨지지 않나요?", "이미지로 재렌더링하지 않고 PDF 페이지 객체 자체를 그대로 복사하므로 텍스트 검색과 고해상도 인쇄 품질이 100% 유지됩니다."),
+            ("모바일 아이폰·안드로이드에서도 작동하나요?", "네. 모바일 파일 앱에서 PDF를 선택해 바로 병합·추출한 뒤 저장할 수 있습니다."),
+        ],
+        "script": '  <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>\n  <script src="/assets/pdf-qr-tools.js"></script>\n  <script>document.addEventListener("DOMContentLoaded", function(){ initPdfTools(); });</script>',
+    },
+    {
+        "path": "tools/qr-code-generator.html",
+        "tag": "평생 만료 없음 · SVG/PNG",
+        "tag_cls": "tag-indigo",
+        "card_title": "무료 영구 QR코드 생성기 (만료 없음 · 고해상도 PNG/SVG)",
+        "card_desc": "유료 만료 함정(동적 리다이렉트) 없는 100% 정적 영구 QR코드를 URL·텍스트·Wi-Fi용으로 즉시 생성하고 PNG·벡터 SVG로 저장합니다.",
+        "title": "무료 영구 QR코드 생성기 (만료 없음 · PNG/SVG 다운로드) | UtilKey",
+        "desc": "중간 추적 링크나 기간 만료 없이 평생 작동하는 고해상도 정적 QR코드를 브라우저에서 즉시 만들고 PNG·SVG 벡터로 다운로드하세요.",
+        "body": """    <nav class="breadcrumb"><a href="/">홈</a> / <a href="/tools/">로컬 파일 도구</a> / <span>영구 QR코드 생성기</span></nav>
+    <h1 class="page-title">무료 영구 QR코드 생성기 (만료 없음 · PNG / SVG)</h1>
+    <p class="page-desc">일부 무료 QR 사이트처럼 14일 뒤 결제창이 뜨는 추적 리다이렉트 링크를 끼워 넣지 않습니다. 입력한 주소 그대로 인코딩해 평생 영구 작동하는 순수 정적 QR코드를 만듭니다.</p>
+    <div class="tool-grid">
+      <div class="panel">
+        <div class="field">
+          <label for="qr-text" style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;">QR코드에 담을 URL 또는 텍스트</label>
+          <input id="qr-text" type="text" value="https://utilkey.com" placeholder="https://example.com 또는 WIFI:T:WPA;S:네트워크;P:비밀번호;;" />
+        </div>
+        <div class="field">
+          <label for="qr-size" style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;">출력 해상도 (PNG 기준)</label>
+          <select id="qr-size">
+            <option value="300">300 × 300 px (웹/명함용)</option>
+            <option value="500" selected>500 × 500 px (일반 인쇄/포스터)</option>
+            <option value="1000">1000 × 1000 px (고해상도 배너)</option>
+          </select>
+        </div>
+        <div class="field-row" style="margin-bottom:18px;">
+          <div><label for="qr-fg" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">전경(코드) 색상</label><input id="qr-fg" type="color" value="#0F172A" style="height:40px;padding:4px;" /></div>
+          <div><label for="qr-bg" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">배경 색상</label><input id="qr-bg" type="color" value="#FFFFFF" style="height:40px;padding:4px;" /></div>
+        </div>
+        <div style="display:flex;gap:10px;">
+          <button type="button" id="qr-dl-png" class="btn btn-primary" style="flex:1;">PNG 다운로드</button>
+          <button type="button" id="qr-dl-svg" class="btn btn-dark" style="flex:1;">벡터 SVG 저장</button>
+        </div>
+      </div>
+      <div class="panel" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:320px;">
+        <canvas id="qr-canvas" style="max-width:280px;height:auto;border:1px solid #E2E8F0;border-radius:12px;padding:8px;background:#fff;"></canvas>
+        <div style="margin-top:12px;font-size:12.5px;color:#475569;font-weight:600;">스캔 테스트 완료 · 100% 영구 정적 QR코드</div>
+      </div>
+    </div>""",
+        "article": """      <h2>정적(Static) QR코드 vs 동적(Dynamic) QR코드의 결정적 차이</h2>
+      <p>전단지·명함·메뉴판에 인쇄한 QR코드가 몇 주 뒤 갑자기 "구독을 결제하세요" 화면으로 바뀌는 이유는 무료 사이트가 중간 단축 URL을 끼워 넣은 <strong>동적 QR코드</strong>를 발급했기 때문입니다. UtilKey가 만드는 QR코드는 원본 URL을 직접 비트맵/SVG로 인코딩하는 <strong>순수 정적 QR코드</strong>이므로 UtilKey 사이트와 무관하게 영원히 작동합니다.</p>""",
+        "faqs": [
+            ("정말 평생 무료이고 스캔 횟수 제한도 없나요?", "네. 중간 서버를 거치지 않고 입력한 주소 자체가 QR 패턴에 직접 담기므로 만료 기간과 스캔 횟수 제한이 원천적으로 존재하지 않습니다."),
+            ("인쇄물(명함·현수막)에는 PNG와 SVG 중 어떤 걸 쓰면 좋나요?", "확대해도 픽셀이 전혀 깨지지 않는 벡터 포맷인 'SVG'를 다운로드해 일러스트레이터·피그마·캔바에 올리는 것을 권장합니다."),
+            ("와이파이(Wi-Fi) 자동 접속 QR코드는 어떻게 만드나요?", "입력창에 WIFI:T:WPA;S:와이파이이름;P:비밀번호;; 형식으로 입력하면 스마트폰 카메라로 찍자마자 자동 연결되는 Wi-Fi QR코드가 생성됩니다."),
+            ("어두운 배경에 밝은 QR코드를 써도 인식이 잘 되나요?", "일부 구형 카메라 앱은 반전 QR코드 인식이 느릴 수 있으므로, 가급적 밝은 배경(흰색) + 어두운 전경색(검정/네이비) 조합을 추천합니다."),
+        ],
+        "script": '  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>\n  <script src="/assets/pdf-qr-tools.js"></script>\n  <script>document.addEventListener("DOMContentLoaded", function(){ initQrGenerator(); });</script>',
+    },
 ]

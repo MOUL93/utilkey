@@ -933,4 +933,177 @@ KR_PAGES = [
     })();
   </script>""",
     },
+    {
+        "path": "kr/real-estate-acquisition-tax.html",
+        "tag": "부동산 · 초고CPC",
+        "tag_cls": "tag-blue",
+        "card_title": "아파트 취득세·생애최초 감면 & 중개보수(복비) 계산기",
+        "card_desc": "주택 매매가·보유 주택수·전용 85㎡ 초과 여부·생애최초 200만 원 감면과 법정 중개수수료 상한액을 한 번에 계산합니다.",
+        "title": "아파트 취득세·생애최초 감면 & 중개보수(복비) 계산기 | UtilKey",
+        "desc": "6억~9억 사선 구간 취득세, 전용 85㎡ 초과 농어촌특별세, 생애최초 200만 원 감면, 법정 부동산 중개보수 상한을 즉시 계산합니다.",
+        "body": """    <nav class="breadcrumb"><a href="/">홈</a> / <a href="/kr/">한국 세무·급여</a> / <span>아파트 취득세·복비 계산기</span></nav>
+    <h1 class="page-title">아파트 취득세·생애최초 감면 &amp; 중개보수(복비) 계산기</h1>
+    <p class="page-desc">주택 매수 시 잔금일에 현금으로 꼭 준비해야 하는 취득세·지방교육세·농어촌특별세와 부동산 중개보수 상한액(VAT 포함)을 한 번에 계산합니다.</p>
+    <div class="tool-grid">
+      <div class="panel">
+        <div class="field">
+          <div class="field-head"><label for="aq-price">주택 매매가격 (취득가액)</label><span id="aq-price-val" class="field-val">7억 5,000만 원</span></div>
+          <input id="aq-price" type="range" min="10000" max="250000" step="1000" value="75000" />
+        </div>
+        <div class="field-row" style="margin-bottom:16px;">
+          <div>
+            <label for="aq-cnt" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">취득 후 보유 주택 수</label>
+            <select id="aq-cnt"><option value="1" selected>1주택 (일시적 2주택 포함)</option><option value="2">2주택</option><option value="3">3주택 이상</option></select>
+          </div>
+          <div>
+            <label for="aq-area" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">전용면적 기준</label>
+            <select id="aq-area"><option value="no" selected>85㎡ 이하 (국민평형)</option><option value="yes">85㎡ 초과 (농특세 추가)</option></select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div>
+            <label for="aq-first" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">생애최초 주택 구입 (12억 이하)</label>
+            <select id="aq-first"><option value="no" selected>미적용</option><option value="yes">생애최초 감면 (-200만 원)</option></select>
+          </div>
+          <div>
+            <label for="aq-reg" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">조정대상지역 여부</label>
+            <select id="aq-reg"><option value="no" selected>비조정지역</option><option value="yes">조정대상지역</option></select>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="kpi-label">총 취득세 합계</div><div id="aq-tax" class="kpi-num c-rose">-</div><div id="aq-rate" class="kpi-sub">-</div></div>
+          <div class="kpi"><div class="kpi-label">중개보수 상한 (VAT 포함)</div><div id="aq-broker" class="kpi-num c-blue">-</div><div id="aq-brate" class="kpi-sub">-</div></div>
+          <div class="kpi"><div class="kpi-label">잔금일 필요 부대비용 합계</div><div id="aq-total" class="kpi-num c-indigo">-</div><div id="aq-relief" class="kpi-sub">-</div></div>
+        </div>
+        <div class="chart-box">
+          <div class="chart-title">취득 부대비용 항목별 내역 (만 원)</div>
+          <div id="chart-aq" class="chart-svg-wrap"></div>
+        </div>
+      </div>
+    </div>""",
+        "article": """      <h2>1주택 취득세 6억~9억 '사선 구간' 공식과 생애최초 감면</h2>
+      <p>1주택 유상 취득 시 매매가 6억 원 이하는 1%, 9억 원 초과는 3%가 적용되며, <strong>6억 원 초과~9억 원 이하 구간은 <code>(취득가액(억) × 2/3 − 3)%</code></strong>의 연속 선형 세율이 적용됩니다. 전용면적 85㎡를 초과하면 농어촌특별세 0.2%가 추가됩니다. 생애최초 주택 구입자(취득가액 12억 원 이하)는 소득 요건 없이 최대 <strong>200만 원</strong>까지 취득세를 감면받습니다.</p>
+      <p>자세한 다주택 중과세율과 중개보수 구간표는 <a href="/guides/kr-real-estate-acquisition-tax-guide" style="color:#1D4ED8;text-decoration:underline;">아파트 취득세·생애최초 감면·중개보수 총정리 가이드</a>에서 확인하세요.</p>""",
+        "faqs": [
+            ("생애최초 취득세 200만 원 감면은 소득 제한이 있나요?", "아니요. 취득가액 12억 원 이하 주택을 생애 최초로 구입하는 경우 연소득과 무관하게 최대 200만 원까지 취득세 감면 혜택을 받을 수 있습니다."),
+            ("전용 84㎡(국민평형)와 85㎡ 초과는 세금이 얼마나 차이나나요?", "85㎡ 이하 주택은 농어촌특별세가 비과세이지만, 85㎡를 0.1㎡라도 초과하면 매매가의 0.2%(10억 아파트 기준 200만 원)가 농어촌특별세로 추가됩니다."),
+            ("부동산 중개보수(복비)는 상한 요율을 무조건 다 내야 하나요?", "아닙니다. 계산기에 표시되는 금액은 법정 '상한' 요율이며, 계약 전 공인중개사와 상한선 이내에서 협의해 결정할 수 있습니다. 간이과세자 중개사무소라면 부가세 10%가 별도로 붙지 않습니다."),
+            ("일시적 2주택자는 취득세 중과를 받나요?", "신규 주택 취득 후 법정 처분 기한(통상 3년) 내에 기존 주택을 매도하는 조건으로 일시적 2주택 특례를 신청하면 1주택 일반세율(1~3%)이 적용됩니다."),
+        ],
+        "script": """  <script>
+    (function(){
+      function run(){
+        var pr = +document.getElementById('aq-price').value;
+        var cnt = +document.getElementById('aq-cnt').value;
+        var over85 = document.getElementById('aq-area').value === 'yes';
+        var first = document.getElementById('aq-first').value === 'yes';
+        var reg = document.getElementById('aq-reg').value === 'yes';
+        document.getElementById('aq-price-val').textContent = fmtMan(pr * 10000);
+        var r = calcAcquisitionTax(pr, cnt, over85, first, reg);
+        document.getElementById('aq-tax').textContent = fmtKRW(r.totalTax);
+        document.getElementById('aq-rate').textContent = '기본세율 ' + r.baseRatePct + '% + 교육·농특세';
+        document.getElementById('aq-broker').textContent = fmtKRW(r.brokerageWithVat);
+        document.getElementById('aq-brate').textContent = '법정 상한 ' + r.brokerRatePct + '% (+VAT 10%)';
+        document.getElementById('aq-total').textContent = fmtKRW(r.totalClosingCost);
+        document.getElementById('aq-relief').textContent = r.firstHomeRelief > 0 ? ('생애최초 ' + fmtKRW(r.firstHomeRelief) + ' 감면 반영') : '취득세 + 중개보수 합계';
+        UtilCharts.renderBar('chart-aq', [
+          { label: '취득세', value: r.acqTax/10000, display: Math.round(r.acqTax/10000)+'만', color: '#BE123C' },
+          { label: '교육+농특세', value: (r.eduTax+r.ruralTax)/10000, display: Math.round((r.eduTax+r.ruralTax)/10000)+'만', color: '#D97706' },
+          { label: '중개보수(VAT)', value: r.brokerageWithVat/10000, display: Math.round(r.brokerageWithVat/10000)+'만', color: '#1D4ED8' }
+        ], { ariaLabel: '부동산 취득 부대비용 구성' });
+      }
+      ['aq-price','aq-cnt','aq-area','aq-first','aq-reg'].forEach(function(id){
+        document.getElementById(id).addEventListener('input', run);
+        document.getElementById(id).addEventListener('change', run);
+      });
+      run();
+    })();
+  </script>""",
+    },
+    {
+        "path": "kr/housing-subscription-score.html",
+        "tag": "청약 가점제",
+        "tag_cls": "tag-indigo",
+        "card_title": "주택 청약 가점 계산기 (84점 만점 · 배우자 통장 합산)",
+        "card_desc": "무주택기간(32점), 부양가족 수(35점), 청약통장 가입기간(17점)과 배우자 통장 합산 최대 3점 보너스를 즉시 계산합니다.",
+        "title": "아파트 청약 가점 계산기 (84점 만점 · 배우자 통장 합산 반영) | UtilKey",
+        "desc": "무주택기간, 부양가족 수, 본인 및 배우자 청약통장 가입기간 합산(최대 3점)을 반영해 내 청약 가점과 수도권 당첨 경쟁력을 확인하세요.",
+        "body": """    <nav class="breadcrumb"><a href="/">홈</a> / <a href="/kr/">한국 세무·급여</a> / <span>청약 가점 계산기</span></nav>
+    <h1 class="page-title">주택 청약 가점 계산기 (84점 만점 · 배우자 합산)</h1>
+    <p class="page-desc">민영주택 일반공급 가점제 3대 항목(무주택 32점 + 부양가족 35점 + 통장기간 17점)과 배우자 청약통장 가입기간 합산 보너스(최대 3점)를 즉시 산출합니다.</p>
+    <div class="tool-grid">
+      <div class="panel">
+        <div class="field">
+          <div class="field-head"><label for="hs-home">무주택 기간 (만 30세 또는 혼인신고일 기준)</label><span id="hs-home-val" class="field-val">8년</span></div>
+          <input id="hs-home" type="range" min="0" max="15" step="1" value="8" />
+        </div>
+        <div class="field">
+          <div class="field-head"><label for="hs-dep">부양가족 수 (본인 제외 · 배우자/자녀/직계존속)</label><span id="hs-dep-val" class="field-val">2명</span></div>
+          <input id="hs-dep" type="range" min="0" max="6" step="1" value="2" />
+        </div>
+        <div class="field">
+          <div class="field-head"><label for="hs-acc">본인 청약통장 가입기간</label><span id="hs-acc-val" class="field-val">10년</span></div>
+          <input id="hs-acc" type="range" min="0" max="15" step="1" value="10" />
+        </div>
+        <div class="field">
+          <label for="hs-sp" style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;">배우자 청약통장 가입기간 (합산 최대 3점)</label>
+          <select id="hs-sp"><option value="0" selected>미혼 / 배우자 통장 없음</option><option value="1">배우자 1년 이상 (+2점)</option><option value="2">배우자 2년 이상 (+3점 최대)</option></select>
+        </div>
+      </div>
+      <div>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="kpi-label">총 청약 가점 (84점 만점)</div><div id="hs-total" class="kpi-num c-indigo">-</div><div id="hs-tier" class="kpi-sub">-</div></div>
+          <div class="kpi"><div class="kpi-label">무주택 + 부양가족</div><div id="hs-hd" class="kpi-num c-blue">-</div><div id="hs-hd-sub" class="kpi-sub">-</div></div>
+          <div class="kpi"><div class="kpi-label">청약통장 점수 (17점 만점)</div><div id="hs-ap" class="kpi-num c-emerald">-</div><div id="hs-sp-sub" class="kpi-sub">-</div></div>
+        </div>
+        <div class="chart-box">
+          <div class="chart-title">항목별 취득 점수 vs 만점 구성 (점)</div>
+          <div id="chart-hs" class="chart-svg-wrap"></div>
+        </div>
+      </div>
+    </div>""",
+        "article": """      <h2>부양가족 오류로 당첨이 취소되는 가장 흔한 실수 2가지</h2>
+      <ul>
+        <li><strong>본인은 부양가족 수에서 제외:</strong> 3인 가족(본인+배우자+자녀 1명)이라면 부양가족 수는 3명이 아니라 <strong>2명(15점)</strong>입니다.</li>
+        <li><strong>부모님(직계존속) 3년 등본 합가 요건:</strong> 부모님을 부양가족에 넣으려면 입주자모집공고일 기준 최근 <strong>3년 이상 계속 동일한 주민등록등본</strong>에 등재되어 있어야 하며, 부모님 역시 무주택(만 60세 이상 유주택 예외는 공공·민영별 규정 확인 필수) 요건을 충족해야 합니다.</li>
+      </ul>""",
+        "faqs": [
+            ("만 30세 이전에 결혼하면 무주택기간은 언제부터 계산되나요?", "만 30세 이전에 혼인신고를 했다면 혼인신고일로부터 무주택기간을 기산하므로 미혼보다 훨씬 빠르게 무주택 가점을 쌓을 수 있습니다."),
+            ("본인 청약통장이 이미 15년(17점 만점)인데 배우자 합산으로 20점이 되나요?", "아니요. 배우자 통장 합산 최대 3점 보너스를 더하더라도 청약통장 항목의 총 상한선은 17점입니다."),
+            ("가점이 50점 미만이면 서울·수도권 청약은 불가능한가요?", "전용 85㎡ 이하에서도 비규제지역은 추첨제 비율이 60% 이상이고, 생애최초·신혼부부 특별공급은 가점과 무관하게 추첨 물량이 배정되므로 추첨제와 특별공급을 병행 공략할 수 있습니다."),
+            ("배우자와 세대가 분리되어 있어도 부양가족에 포함되나요?", "네. 배우자는 주민등록이 분리되어 있어도 동일 세대로 간주하여 부양가족 1명에 포함됩니다."),
+        ],
+        "script": """  <script>
+    (function(){
+      function run(){
+        var h = +document.getElementById('hs-home').value;
+        var d = +document.getElementById('hs-dep').value;
+        var a = +document.getElementById('hs-acc').value;
+        var sp = +document.getElementById('hs-sp').value;
+        document.getElementById('hs-home-val').textContent = h >= 15 ? '15년 이상' : h + '년';
+        document.getElementById('hs-dep-val').textContent = d >= 6 ? '6명 이상' : d + '명';
+        document.getElementById('hs-acc-val').textContent = a >= 15 ? '15년 이상' : a + '년';
+        var r = calcSubscriptionScore(h, d, a, sp);
+        document.getElementById('hs-total').textContent = r.total + '점 / 84점';
+        document.getElementById('hs-tier').textContent = r.tier;
+        document.getElementById('hs-hd').textContent = (r.homelessPts + r.depPts) + '점';
+        document.getElementById('hs-hd-sub').textContent = '무주택 ' + r.homelessPts + ' + 부양 ' + r.depPts;
+        document.getElementById('hs-ap').textContent = r.accPts + '점 / 17점';
+        document.getElementById('hs-sp-sub').textContent = r.spouseBonus > 0 ? ('배우자 합산 +' + r.spouseBonus + '점 반영') : '본인 통장 단독 기준';
+        UtilCharts.renderBar('chart-hs', [
+          { label: '무주택 (32)', value: r.homelessPts, display: r.homelessPts + '점', color: '#1D4ED8' },
+          { label: '부양가족 (35)', value: r.depPts, display: r.depPts + '점', color: '#4338CA' },
+          { label: '청약통장 (17)', value: r.accPts, display: r.accPts + '점', color: '#047857' }
+        ], { ariaLabel: '청약 가점 항목별 점수' });
+      }
+      ['hs-home','hs-dep','hs-acc','hs-sp'].forEach(function(id){
+        document.getElementById(id).addEventListener('input', run);
+        document.getElementById(id).addEventListener('change', run);
+      });
+      run();
+    })();
+  </script>""",
+    },
 ]

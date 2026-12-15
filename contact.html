@@ -67,11 +67,14 @@
       <div id="uk-contact-sent" class="callout callout-emerald hidden" style="margin-bottom:18px;">
         <strong>문의가 정상적으로 접수되었습니다.</strong> 확인 후 입력하신 이메일로 순차 회신드리겠습니다.
       </div>
-      <form action="https://formsubmit.co/contact@utilkey.com" method="POST">
-        <input type="hidden" name="_subject" value="[UtilKey 문의] 새 메시지가 도착했습니다" />
-        <input type="hidden" name="_next" value="https://utilkey.com/contact?sent=1" />
-        <input type="hidden" name="_template" value="table" />
-        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+      <div id="uk-contact-err" class="callout callout-amber hidden" style="margin-bottom:18px;">
+        <strong>전송 중 일시적인 오류가 발생했습니다.</strong> 잠시 후 다시 시도해 주세요.
+      </div>
+      <form id="uk-contact-form" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="13b8048b-4ff2-405b-ab30-a342e16c2cdc" />
+        <input type="hidden" name="subject" value="[UtilKey 문의] 새 메시지가 도착했습니다" />
+        <input type="hidden" name="from_name" value="UtilKey Contact Form" />
+        <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" />
         <div class="field-row" style="margin-bottom:16px;">
           <div>
             <label for="ct-type" style="display:block;font-size:12.5px;font-weight:600;margin-bottom:6px;color:#374151;">문의 유형</label>
@@ -97,7 +100,7 @@
         </div>
         <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:8px;">
           <span style="font-size:12px;color:#6B7280;">회신 이메일은 답변 발송 목적 외에 보관·활용되지 않습니다.</span>
-          <button type="submit" class="btn btn-primary">문의 보내기</button>
+          <button type="submit" id="ct-submit" class="btn btn-primary">문의 보내기</button>
         </div>
       </form>
     </div>
@@ -113,6 +116,37 @@
       </div>
     </div>
   </footer>
-
+  <script>
+    (function(){
+      var form = document.getElementById('uk-contact-form');
+      var okBox = document.getElementById('uk-contact-sent');
+      var errBox = document.getElementById('uk-contact-err');
+      var btn = document.getElementById('ct-submit');
+      if (!form) return;
+      form.addEventListener('submit', async function(e){
+        e.preventDefault();
+        okBox.classList.add('hidden');
+        errBox.classList.add('hidden');
+        btn.disabled = true;
+        btn.textContent = '전송 중...';
+        try {
+          var fd = new FormData(form);
+          var res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: fd });
+          var data = await res.json();
+          if (res.ok && data && data.success) {
+            okBox.classList.remove('hidden');
+            form.reset();
+          } else {
+            errBox.classList.remove('hidden');
+          }
+        } catch (err) {
+          errBox.classList.remove('hidden');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = '문의 보내기';
+        }
+      });
+    })();
+  </script>
 </body>
 </html>

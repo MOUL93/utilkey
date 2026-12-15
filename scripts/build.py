@@ -149,9 +149,9 @@ def render_page(
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="alternate" type="application/rss+xml" title="UtilKey Feed" href="{BASE_URL}/rss.xml" />
   <link rel="canonical" href="{canonical}" />
-  <link rel="stylesheet" href="/assets/ui.css" />
+  <link rel="stylesheet" href="/assets/ui.css?v=20261215" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_ID}" crossorigin="anonymous"></script>
-  <script defer src="/assets/site.js"></script>{extra_head}{ld_tag}
+  <script defer src="/assets/site.js?v=20261215"></script>{extra_head}{ld_tag}
 </head>
 <body>
   <header class="site-header">
@@ -528,7 +528,7 @@ def main():
                 + build_related_html(KR_PAGES, p["path"], "함께 쓰면 좋은 한국 세무·금융 계산기"),
                 active_nav="kr",
                 lang="ko",
-                extra_head='\n  <script src="/assets/kr-calc.js"></script>\n  <script src="/assets/charts.js"></script>',
+                extra_head='\n  <script src="/assets/kr-calc.js"></script>\n  <script src="/assets/charts.js?v=20261215"></script>',
                 extra_scripts=p["script"],
                 json_ld=tool_graph_schema(p["card_title"], p["desc"], url, "FinanceApplication", "한국 세무·급여", "/kr/", p["faqs"]),
             )
@@ -546,7 +546,7 @@ def main():
                 + build_related_html(EN_PAGES, p["path"], "Related Global Calculators"),
                 active_nav="en",
                 lang="en",
-                extra_head='\n  <script src="/assets/en-calc.js"></script>\n  <script src="/assets/charts.js"></script>',
+                extra_head='\n  <script src="/assets/en-calc.js"></script>\n  <script src="/assets/charts.js?v=20261215"></script>',
                 extra_scripts=p["script"],
                 json_ld=tool_graph_schema(p["card_title"], p["desc"], url, "FinanceApplication", "Global AI & SaaS", "/en/", p["faqs"]),
             )
@@ -582,7 +582,7 @@ def main():
                 + build_related_html(GAME_PAGES + KR_PAGES[:2], p["path"], "함께 쓰면 좋은 확률·계산 도구"),
                 active_nav="game",
                 lang="ko",
-                extra_head='\n  <script src="/assets/game-calc.js"></script>\n  <script src="/assets/charts.js"></script>',
+                extra_head='\n  <script src="/assets/game-calc.js"></script>\n  <script src="/assets/charts.js?v=20261215"></script>',
                 extra_scripts=p["script"],
                 json_ld=tool_graph_schema(p["card_title"], p["desc"], url, "GameApplication", "게임 확률 도구", "/game/", p["faqs"]),
             )

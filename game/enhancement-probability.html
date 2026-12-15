@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RPG 게임 강화·합성 확률 & 기댓값 비용 계산기 | UtilKey</title>
+  <meta name="description" content="메이플·로스트아크·던파·스팀 RPG 강화 확률(0.1%~90%) 기준 N회 시도 성공 확률, 기댓값, 90%·99% 안전 시도 횟수와 비용을 계산합니다." />
+  <meta property="og:site_name" content="UtilKey" />
+  <meta property="og:title" content="RPG 게임 강화·합성 확률 & 기댓값 비용 계산기 | UtilKey" />
+  <meta property="og:description" content="메이플·로스트아크·던파·스팀 RPG 강화 확률(0.1%~90%) 기준 N회 시도 성공 확률, 기댓값, 90%·99% 안전 시도 횟수와 비용을 계산합니다." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://utilkey.com/game/enhancement-probability" />
+  <meta name="google-adsense-account" content="ca-pub-2578674255294079" />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="canonical" href="https://utilkey.com/game/enhancement-probability" />
+  <link rel="stylesheet" href="/assets/ui.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2578674255294079" crossorigin="anonymous"></script>
+  <script defer src="/assets/site.js"></script>
+  <script src="/assets/game-calc.js"></script>
+  <script src="/assets/charts.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "확률 1% 강화를 100번 누르면 성공 확률이 100% 아닌가요?", "acceptedAnswer": {"@type": "Answer", "text": "아닙니다. 1% 독립 시행을 100번 시도하면 성공 확률은 1 - (0.99)^100 = 63.4%이며, 100명 중 약 36~37명은 100번 다 실패합니다."}}, {"@type": "Question", "name": "90% 안전 컷(상위 10% 억까)은 어떻게 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "실패 확률이 10% 이하로 떨어지는 지점인 ln(0.1) / ln(1 - p)를 올림하여 구합니다. 보통 평균 기댓값(1/p)의 약 2.3배입니다."}}, {"@type": "Question", "name": "강화 실패 시 확률이 조금씩 오르는 보정 시스템에도 쓸 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "보정이나 천장이 있는 게임은 이 계산기보다 실제 소모 비용이 적게 들므로, 본 결과를 '최악의 상한선(Worst Case)' 기준으로 참고하시면 좋습니다."}}, {"@type": "Question", "name": "비용 단위는 골드, 메소, 현금 중 어떤 걸 넣어야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "어떤 재화 단위든 상관없이 1회 소모 숫자만 넣으면 평균·90% 안전 필요 재화량이 동일 단위로 자동 계산됩니다."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="brand">
+        <span class="brand-badge">UK</span>
+        <span>
+          <span class="brand-name">UtilKey</span>
+          <span class="brand-sub">Finance · AI · Privacy Tools</span>
+        </span>
+      </a>
+      <nav class="nav-desktop" aria-label="Main navigation">
+        <a href="/" class="nav-link">홈</a>
+        <a href="/kr/" class="nav-link">한국 세무·급여</a>
+        <a href="/en/" class="nav-link">글로벌 AI·SaaS</a>
+        <a href="/tools/" class="nav-link">로컬 파일도구</a>
+        <a href="/game/" class="nav-link active">게임 확률</a>
+        <a href="/guides/" class="nav-link">심층 가이드</a>
+      </nav>
+      <button type="button" id="uk-mobile-btn" class="mobile-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+    <nav id="uk-mobile-nav" class="nav-mobile" aria-label="Mobile navigation">
+      <a href="/" class="">홈</a>
+      <a href="/kr/" class="">한국 세무·급여</a>
+      <a href="/en/" class="">글로벌 AI·SaaS</a>
+      <a href="/tools/" class="">로컬 파일도구</a>
+      <a href="/game/" class="active">게임 확률</a>
+      <a href="/guides/" class="">심층 가이드</a>
+    </nav>
+  </header>
+  <main class="container">
+    <nav class="breadcrumb"><a href="/">홈</a> / <a href="/game/">게임 확률 도구</a> / <span>강화·합성 확률 계산기</span></nav>
+    <h1 class="page-title">RPG 강화·합성 확률 &amp; 기댓값 비용 계산기</h1>
+    <p class="page-desc">성공 확률이 5%라고 해서 20번 누르면 무조건 붙는 게 아닙니다(20번 눌러도 실패 확률 35.8%!). 평균 기댓값과 '억까(상위 10% 불운)' 대비 안전 예산을 미리 확인하세요.</p>
+    <div class="tool-grid">
+      <div class="panel">
+        <div class="field">
+          <div class="field-head"><label for="ep-rate">1회 강화·합성 성공 확률 (%)</label><span id="ep-rate-val" class="field-val">5.0%</span></div>
+          <input id="ep-rate" type="number" min="0.05" max="100" step="0.1" value="5" />
+        </div>
+        <div class="field">
+          <div class="field-head"><label for="ep-n">목표 시도 횟수 (Attempts)</label><span id="ep-n-val" class="field-val">20회</span></div>
+          <input id="ep-n" type="range" min="1" max="300" step="1" value="20" />
+        </div>
+        <div class="field">
+          <div class="field-head"><label for="ep-cost">1회 시도 비용 (골드 / 원)</label><span id="ep-cost-val" class="field-val">10,000</span></div>
+          <input id="ep-cost" type="number" min="0" max="100000000" step="1000" value="10000" />
+        </div>
+      </div>
+      <div>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="kpi-label">N회 내 최소 1회 성공 확률</div><div id="ep-prob" class="kpi-num c-emerald">-</div><div id="ep-fail" class="kpi-sub">-</div></div>
+          <div class="kpi"><div class="kpi-label">평균 기댓값 시도 / 비용</div><div id="ep-exp" class="kpi-num c-blue">-</div><div id="ep-exp-cost" class="kpi-sub">-</div></div>
+          <div class="kpi"><div class="kpi-label">상위 10% 억까 (90% 컷)</div><div id="ep-90" class="kpi-num c-rose">-</div><div id="ep-90-cost" class="kpi-sub">-</div></div>
+        </div>
+        <div class="chart-box">
+          <div class="chart-title">확률 구간별 필요 시도 횟수 비교 (중앙값 50% vs 평균 vs 90% vs 99%)</div>
+          <div id="chart-ep" class="chart-svg-wrap"></div>
+        </div>
+      </div>
+    </div>
+    <article class="article">      <h2>1/p 기댓값만 믿고 강화를 눌렀다가 파산하는 수학적 이유</h2>
+      <p>성공 확률이 <em>p</em>인 독립 시행을 기댓값 횟수인 <em>1/p</em>번 시도했을 때, 최소 한 번이라도 성공할 확률은 <em>1 − (1 − p)<sup>1/p</sup></em>로 <strong>항상 약 63.2%</strong>에 불과합니다. 나머지 <strong>36.8%의 유저는 평균 비용을 다 쓰고도 실패</strong>합니다. 천장(장인의 기운 등)이 없는 강화에 도전할 때는 기댓값의 약 <strong>2.3배(90% 컷)</strong>를 안전 예산으로 잡아야 멘탈과 재화를 지킬 수 있습니다.</p>
+      <h3>자주 묻는 질문 (FAQ)</h3>
+      <div class="faq-list">
+<details open><summary>Q. 확률 1% 강화를 100번 누르면 성공 확률이 100% 아닌가요?</summary><p>아닙니다. 1% 독립 시행을 100번 시도하면 성공 확률은 1 - (0.99)^100 = 63.4%이며, 100명 중 약 36~37명은 100번 다 실패합니다.</p></details>
+<details><summary>Q. 90% 안전 컷(상위 10% 억까)은 어떻게 계산하나요?</summary><p>실패 확률이 10% 이하로 떨어지는 지점인 ln(0.1) / ln(1 - p)를 올림하여 구합니다. 보통 평균 기댓값(1/p)의 약 2.3배입니다.</p></details>
+<details><summary>Q. 강화 실패 시 확률이 조금씩 오르는 보정 시스템에도 쓸 수 있나요?</summary><p>보정이나 천장이 있는 게임은 이 계산기보다 실제 소모 비용이 적게 들므로, 본 결과를 '최악의 상한선(Worst Case)' 기준으로 참고하시면 좋습니다.</p></details>
+<details><summary>Q. 비용 단위는 골드, 메소, 현금 중 어떤 걸 넣어야 하나요?</summary><p>어떤 재화 단위든 상관없이 1회 소모 숫자만 넣으면 평균·90% 안전 필요 재화량이 동일 단위로 자동 계산됩니다.</p></details>
+</div>
+    </article>
+    <div class="section-head"><h2>함께 쓰면 좋은 확률·계산 도구</h2></div>
+    <div class="grid-3"><a href="/game/gacha-pity-calculator" class="card" style="padding:16px;"><span class="tag tag-indigo">가챠 확률 · 원신/스타레일/명조</span><h3 style="font-size:14.5px;margin:8px 0 4px;">가챠 천장·픽업 확률 & 과금 계산기 (Gacha Pity)</h3><p style="font-size:12.5px;">원신·스타레일·명조·ZZZ·블루아카·니케 프리셋 지원! 현재 스택·확천 여부·보유 뽑기 수로 픽업 획득 확률과 필요 과금액을 정밀 마르코프 DP로 계산합니다.</p></a><a href="/kr/minimum-wage" class="card" style="padding:16px;"><span class="tag tag-blue">2027 시즌 선점</span><h3 style="font-size:14.5px;margin:8px 0 4px;">2027 최저임금·주휴수당 실수령액 계산기</h3><p style="font-size:12.5px;">2026년(10,320원) vs 2027년(10,700원) 시급 인상분과 주휴수당·4대보험 공제 후 실수령액을 즉시 비교합니다.</p></a><a href="/kr/year-end-card-tax" class="card" style="padding:16px;"><span class="tag tag-emerald">연말정산 시즌</span><h3 style="font-size:14.5px;margin:8px 0 4px;">2027 연말정산 카드·연금 환급 시뮬레이터</h3><p style="font-size:12.5px;">총급여 25% 문턱, 신용(15%)·체크(30%)·전통시장(40%), 자녀 수별 한도 상향과 연금저축·IRP 세액공제를 한 번에 계산합니다.</p></a></div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div style="font-weight:800;color:#0F172A;font-size:14px;">UtilKey (utilkey.com)</div>
+        <p style="margin:4px 0 0;">모든 계산기와 파일 도구는 100% 브라우저 내부에서 동작하며, 입력값과 파일은 외부 서버로 전송되지 않습니다.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/about">소개 · About</a>
+        <a href="/privacy">개인정보처리방침 · Privacy</a>
+        <a href="/terms">이용약관 · Terms</a>
+        <a href="/contact">문의 · Contact</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function(){
+      function run(){
+        var rate = +document.getElementById('ep-rate').value || 5;
+        var n = +document.getElementById('ep-n').value;
+        var cost = +document.getElementById('ep-cost').value || 0;
+        document.getElementById('ep-rate-val').textContent = rate.toFixed(1) + '%';
+        document.getElementById('ep-n-val').textContent = n + '회';
+        document.getElementById('ep-cost-val').textContent = cost.toLocaleString('ko-KR');
+        var r = calcEnhancementProb(rate, n, cost);
+        document.getElementById('ep-prob').textContent = r.probSuccessPct.toFixed(1) + '%';
+        document.getElementById('ep-fail').textContent = '전부 실패할 확률 ' + r.probFailPct.toFixed(1) + '%';
+        document.getElementById('ep-exp').textContent = r.expectedTries + '회';
+        document.getElementById('ep-exp-cost').textContent = '기대 비용 ' + r.expectedCost.toLocaleString('ko-KR');
+        document.getElementById('ep-90').textContent = r.tries90 + '회';
+        document.getElementById('ep-90-cost').textContent = '90% 컷 비용 ' + r.worst90Cost.toLocaleString('ko-KR');
+        UtilCharts.renderBar('chart-ep', [
+          { label: '중앙값 (50%)', value: r.tries50, display: r.tries50 + '회', color: '#047857' },
+          { label: '평균 (63%)', value: r.expectedTries, display: r.expectedTries + '회', color: '#1D4ED8' },
+          { label: '억까 컷 (90%)', value: r.tries90, display: r.tries90 + '회', color: '#D97706' },
+          { label: '극악 컷 (99%)', value: r.tries99, display: r.tries99 + '회', color: '#BE123C' }
+        ], { ariaLabel: '확률 구간별 필요 시도 횟수' });
+      }
+      ['ep-rate','ep-n','ep-cost'].forEach(function(id){
+        document.getElementById(id).addEventListener('input', run);
+        document.getElementById(id).addEventListener('change', run);
+      });
+      run();
+    })();
+  </script>
+</body>
+</html>

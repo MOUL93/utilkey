@@ -660,4 +660,277 @@ KR_PAGES = [
     })();
   </script>""",
     },
+    {
+        "path": "kr/regional-vs-voluntary-nhis.html",
+        "tag": "퇴사 건보료 절감",
+        "tag_cls": "tag-blue",
+        "card_title": "퇴사 후 지역가입자 건보료 vs 임의계속가입 36개월 비교기",
+        "card_desc": "퇴사 직후 재산·소득 때문에 급증하는 지역건강보험료와 직장 시절 수준으로 36개월 유지하는 임의계속가입의 월·3년 절감액을 비교합니다.",
+        "title": "퇴사 후 지역가입자 건보료 vs 임의계속가입 36개월 비교기 | UtilKey",
+        "desc": "퇴사 전 급여, 퇴사 후 소득, 보유 부동산 과세표준을 입력해 지역건강보험료와 임의계속가입제도 중 유리한 선택을 즉시 비교하세요.",
+        "body": """    <nav class="breadcrumb"><a href="/">홈</a> / <a href="/kr/">한국 세무·급여</a> / <span>지역건보료 vs 임의계속가입 비교기</span></nav>
+    <h1 class="page-title">퇴사 후 지역가입자 건보료 vs 임의계속가입 36개월 비교기</h1>
+    <p class="page-desc">퇴사 후 자가 주택·전세금·금융소득 때문에 지역건보료 폭탄이 걱정된다면, 직전 12개월 보수 기준 임의계속가입(최대 36개월)과 2026·2027 요율로 즉시 비교해 보세요.</p>
+    <div class="tool-grid">
+      <div class="panel">
+        <div class="year-switch" role="group" aria-label="적용 연도">
+          <button type="button" class="year-btn active" data-yr="2027">2027년 (요양 13.90%)</button>
+          <button type="button" class="year-btn" data-yr="2026">2026년 (요양 13.14%)</button>
+        </div>
+        <div class="field">
+          <div class="field-head"><label for="rv-prev">퇴사 전 12개월 평균 월 보수</label><span id="rv-prev-val" class="field-val">400만 원</span></div>
+          <input id="rv-prev" type="range" min="200" max="1200" step="10" value="400" />
+        </div>
+        <div class="field">
+          <div class="field-head"><label for="rv-inc">퇴사 후 연간 사업·금융·연금 소득</label><span id="rv-inc-val" class="field-val">1,200만 원</span></div>
+          <input id="rv-inc" type="range" min="0" max="10000" step="100" value="1200" />
+        </div>
+        <div class="field">
+          <div class="field-head"><label for="rv-prop">주택·토지 재산세 과세표준 (공시가격×60%)</label><span id="rv-prop-val" class="field-val">3억 5,000만 원</span></div>
+          <input id="rv-prop" type="range" min="0" max="120000" step="1000" value="35000" />
+        </div>
+      </div>
+      <div>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="kpi-label">지역가입자 추정 월 보험료</div><div id="rv-reg" class="kpi-num c-rose">-</div><div class="kpi-sub">소득 + 재산(1억 기본공제)</div></div>
+          <div class="kpi"><div class="kpi-label">임의계속가입 월 보험료</div><div id="rv-vol" class="kpi-num c-blue">-</div><div class="kpi-sub">직장 본인부담분 36개월</div></div>
+          <div class="kpi"><div class="kpi-label">유리한 선택 / 36개월 차액</div><div id="rv-save" class="kpi-num c-emerald">-</div><div id="rv-mo-diff" class="kpi-sub">-</div></div>
+        </div>
+        <div class="chart-box">
+          <div class="chart-title">월 건강보험료 + 장기요양보험료 비교 (원)</div>
+          <div id="chart-rv" class="chart-svg-wrap"></div>
+        </div>
+      </div>
+    </div>""",
+        "article": """      <h2>임의계속가입제도 신청 기한과 필수 자격 요건</h2>
+      <p>퇴사 후 지역가입자로 전환되면 기존에 회사가 절반 부담해 주던 혜택이 사라지고, 본인 명의 주택·전세보증금(기본공제 1억 원 초과분)에도 보험료가 부과됩니다. <strong>퇴사 전 18개월 동안 직장가입자 자격을 통산 1년(365일) 이상 유지</strong>했다면, 최초 지역건강보험료 고지서 납부기한으로부터 <strong>2개월 이내</strong>에 공단에 임의계속가입을 신청해 최대 36개월간 직장 시절 본인부담금 수준을 유지할 수 있습니다.</p>
+      <p>세부 신청 절차와 재산 공제 팁은 <a href="/guides/regional-nhis-vs-voluntary-36m" style="color:#1D4ED8;text-decoration:underline;">임의계속가입 36개월 완벽 정리 가이드</a>를 참고하세요.</p>""",
+        "faqs": [
+            ("임의계속가입을 신청했다가 지역건보료가 더 싸지면 중도 해지할 수 있나요?", "네. 임의계속가입은 언제든지 본인이 원할 때 탈퇴해 일반 지역가입자로 전환할 수 있으며, 반대로 한 번 탈퇴하면 같은 퇴사 건으로 재가입은 불가능합니다."),
+            ("자동차에 붙던 지역건보료는 지금도 나오나요?", "2024년 2월 건강보험 개편으로 지역가입자 자동차 보험료 부과는 전면 폐지되었으며, 재산 기본공제도 5,000만 원에서 1억 원으로 확대되었습니다."),
+            ("배우자 직장건강보험 피부양자로 들어가는 것과 어떤 게 유리한가요?", "소득(연 2,000만 원 이하)과 재산(과세표준 5.4억 이하 등) 요건을 충족해 가족의 피부양자로 등재될 수 있다면 보험료가 0원이므로 피부양자 등재가 최우선입니다."),
+            ("신청 기한인 '최초 지역보험료 납부기한 + 2개월'을 놓치면 어떻게 되나요?", "법정 기한을 하루라도 넘기면 임의계속가입 신청이 불가능하므로 퇴사 후 첫 지역고지서를 받자마자 바로 비교·신청해야 합니다."),
+        ],
+        "script": """  <script>
+    (function(){
+      var curYear = 2027;
+      function run(){
+        var prev = +document.getElementById('rv-prev').value;
+        var inc = +document.getElementById('rv-inc').value;
+        var prop = +document.getElementById('rv-prop').value;
+        document.getElementById('rv-prev-val').textContent = prev.toLocaleString() + '만 원';
+        document.getElementById('rv-inc-val').textContent = inc.toLocaleString() + '만 원';
+        document.getElementById('rv-prop-val').textContent = fmtMan(prop * 10000);
+        var r = calcRegionalVsVoluntary(prev, inc, prop, curYear);
+        document.getElementById('rv-reg').textContent = fmtKRW(r.regMonthly);
+        document.getElementById('rv-vol').textContent = fmtKRW(r.volMonthly);
+        var sEl = document.getElementById('rv-save');
+        if (r.betterOption === 'voluntary') {
+          sEl.textContent = '임의계속 ' + fmtMan(r.savings36m) + ' 절감';
+          sEl.className = 'kpi-num c-emerald';
+          document.getElementById('rv-mo-diff').textContent = '월 ' + fmtKRW(r.monthlySavings) + ' 절약';
+        } else {
+          sEl.textContent = '지역가입 ' + fmtMan(Math.abs(r.savings36m)) + ' 유리';
+          sEl.className = 'kpi-num c-blue';
+          document.getElementById('rv-mo-diff').textContent = '월 ' + fmtKRW(Math.abs(r.monthlySavings)) + ' 저렴';
+        }
+        UtilCharts.renderBar('chart-rv', [
+          { label: '지역가입자 월 보험료', value: r.regMonthly, display: fmtKRW(r.regMonthly), color: '#BE123C' },
+          { label: '임의계속 월 보험료', value: r.volMonthly, display: fmtKRW(r.volMonthly), color: '#1D4ED8' }
+        ], { ariaLabel: '지역가입자 vs 임의계속가입 월 건보료 비교' });
+      }
+      document.querySelectorAll('.year-btn').forEach(function(b){
+        b.addEventListener('click', function(){
+          curYear = +b.dataset.yr;
+          document.querySelectorAll('.year-btn').forEach(function(x){ x.classList.toggle('active', x === b); });
+          run();
+        });
+      });
+      ['rv-prev','rv-inc','rv-prop'].forEach(function(id){ document.getElementById(id).addEventListener('input', run); });
+      run();
+    })();
+  </script>""",
+    },
+    {
+        "path": "kr/loan-refinance-calculator.html",
+        "tag": "금융·대환대출",
+        "tag_cls": "tag-emerald",
+        "card_title": "주담대·신용대출 대환 갈아타기 손익분기 계산기",
+        "card_desc": "중도상환수수료를 내고 저금리 대출로 갈아탈 때 몇 개월 만에 본전을 뽑는지와 잔여 기간 총 이자 순절감액을 계산합니다.",
+        "title": "대환대출 갈아타기 손익분기 & 이자 절감 계산기 (중도상환수수료 반영) | UtilKey",
+        "desc": "주택담보대출·전세대출·신용대출 갈아타기 시 중도상환수수료를 감안한 손익분기 월수, 월 상환액 감소분, 총 순절감 이자를 계산합니다.",
+        "body": """    <nav class="breadcrumb"><a href="/">홈</a> / <a href="/kr/">한국 세무·급여</a> / <span>대환대출 손익분기 계산기</span></nav>
+    <h1 class="page-title">주담대·신용대출 대환 갈아타기 손익분기 계산기</h1>
+    <p class="page-desc">금리가 낮아 보여도 중도상환수수료가 크면 단기 보유 시 오히려 손해일 수 있습니다. 원리금균등 상환 기준으로 갈아타기 순이익과 본전 회수 개월 수를 즉시 확인하세요.</p>
+    <div class="tool-grid">
+      <div class="panel">
+        <div class="field">
+          <div class="field-head"><label for="lr-bal">남은 대출 원금</label><span id="lr-bal-val" class="field-val">3억 원</span></div>
+          <input id="lr-bal" type="range" min="1000" max="100000" step="500" value="30000" />
+        </div>
+        <div class="field-row" style="margin-bottom:16px;">
+          <div>
+            <label for="lr-r1" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">현재 대출 금리 (%)</label>
+            <input id="lr-r1" type="number" min="1" max="20" step="0.05" value="4.80" />
+          </div>
+          <div>
+            <label for="lr-r2" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">갈아탈 새 금리 (%)</label>
+            <input id="lr-r2" type="number" min="1" max="20" step="0.05" value="3.75" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div>
+            <label for="lr-mo" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">잔여 상환 개월 수</label>
+            <input id="lr-mo" type="number" min="6" max="480" step="6" value="240" />
+          </div>
+          <div>
+            <label for="lr-fee" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">중도상환수수료율 (%)</label>
+            <input id="lr-fee" type="number" min="0" max="3" step="0.05" value="0.60" />
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="kpi-label">수수료 제외 총 순절감액</div><div id="lr-net" class="kpi-num c-emerald">-</div><div id="lr-fee-amt" class="kpi-sub">-</div></div>
+          <div class="kpi"><div class="kpi-label">월 상환액 절감</div><div id="lr-mo-save" class="kpi-num c-blue">-</div><div id="lr-pmt" class="kpi-sub">-</div></div>
+          <div class="kpi"><div class="kpi-label">본전 회수 (손익분기)</div><div id="lr-be" class="kpi-num c-indigo">-</div><div class="kpi-sub">유지 기간 초과 시 이득</div></div>
+        </div>
+        <div class="chart-box">
+          <div class="chart-title">기존 대출 vs 대환 대출 총 잔여 이자 비교 (만 원)</div>
+          <div id="chart-lr" class="chart-svg-wrap"></div>
+        </div>
+      </div>
+    </div>""",
+        "article": """      <h2>대환대출 갈아타기 전 반드시 확인할 3가지 비용</h2>
+      <ul>
+        <li><strong>중도상환수수료:</strong> 보통 대출 실행 3년 이내 상환 시 잔존일수에 비례해 차감됩니다. 3년이 지났다면 수수료율에 <code>0</code>을 입력해 계산하세요.</li>
+        <li><strong>인지세 및 국민주택채권 매입비용:</strong> 주택담보대출 대환 시 대출금액 1억 초과~10억 이하 구간은 인지세 15만 원 중 본인 부담 7.5만 원 + 근저당 설정 관련 채권 할인 비용이 소액 추가됩니다.</li>
+        <li><strong>실제 보유 예정 기간:</strong> 손익분기점이 18개월인데 1년 뒤 이사·매도 예정이라면 갈아타지 않고 기존 은행에 <strong>금리인하요구권</strong>을 먼저 행사하는 편이 유리합니다.</li>
+      </ul>
+      <p>상세 대환 체크리스트는 <a href="/guides/loan-refinance-break-even-guide" style="color:#1D4ED8;text-decoration:underline;">대환대출 손익분기 &amp; 금리인하요구권 실전 가이드</a>를 확인하세요.</p>""",
+        "faqs": [
+            ("금리 차이가 최소 몇 %p 이상이어야 갈아타기가 유리한가요?", "중도상환수수료가 면제(3년 경과) 상태라면 0.2~0.3%p 차이만으로도 즉시 이득이며, 수수료가 남아있다면 보통 0.5%p 이상 차이가 나고 2년 이상 유지할 때 확실히 유리합니다."),
+            ("온라인 대환대출 인프라로 비대면 갈아타기도 가능한가요?", "네. 금융결제원 대환대출 인프라를 통해 주요 시중은행·인터넷은행 앱에서 주담대·전세대출·신용대출 금리를 비교하고 비대면으로 갈아탈 수 있습니다."),
+            ("원리금균등이 아니라 원금균등 상환을 쓰고 있습니다.", "원금균등 상환은 초반 원금 상환 속도가 더 빨라 총 이자 절감 폭이 원리금균등 대비 약 5~10% 작아질 수 있으나, 손익분기 개월 수 판단 기준은 거의 유사합니다."),
+            ("중도상환수수료가 0원이면 손익분기는 어떻게 되나요?", "갈아탈 금리가 현재 금리보다 낮고 수수료가 0원이면 1개월 차부터 즉시 순이익이 발생합니다."),
+        ],
+        "script": """  <script>
+    (function(){
+      function run(){
+        var bal = +document.getElementById('lr-bal').value;
+        var r1 = +document.getElementById('lr-r1').value || 4.8;
+        var r2 = +document.getElementById('lr-r2').value || 3.75;
+        var mo = +document.getElementById('lr-mo').value || 240;
+        var fee = +document.getElementById('lr-fee').value || 0;
+        document.getElementById('lr-bal-val').textContent = fmtMan(bal * 10000);
+        var r = calcLoanRefinance(bal, r1, r2, mo, fee);
+        var netEl = document.getElementById('lr-net');
+        netEl.textContent = (r.netSaving >= 0 ? '+' : '-') + fmtKRW(Math.abs(r.netSaving));
+        netEl.className = 'kpi-num ' + (r.netSaving >= 0 ? 'c-emerald' : 'c-rose');
+        document.getElementById('lr-fee-amt').textContent = '중도상환수수료 ' + fmtKRW(r.switchFee);
+        document.getElementById('lr-mo-save').textContent = (r.monthlySaving >= 0 ? '-' : '+') + fmtKRW(Math.abs(r.monthlySaving));
+        document.getElementById('lr-pmt').textContent = fmtKRW(r.pmtOld) + ' → ' + fmtKRW(r.pmtNew);
+        document.getElementById('lr-be').textContent = Number.isFinite(r.breakEvenMonths) ? (r.breakEvenMonths === 0 ? '즉시 이득' : r.breakEvenMonths + '개월 차') : '절감 없음';
+        UtilCharts.renderBar('chart-lr', [
+          { label: '기존 총 잔여이자', value: r.totalInterestOld/10000, display: Math.round(r.totalInterestOld/10000)+'만', color: '#94A3B8' },
+          { label: '대환 총 이자+수수료', value: (r.totalInterestNew + r.switchFee)/10000, display: Math.round((r.totalInterestNew + r.switchFee)/10000)+'만', color: r.isWorthIt ? '#047857' : '#BE123C' }
+        ], { ariaLabel: '기존 대출 vs 대환 대출 총 이자 비교' });
+      }
+      ['lr-bal','lr-r1','lr-r2','lr-mo','lr-fee'].forEach(function(id){
+        document.getElementById(id).addEventListener('input', run);
+        document.getElementById(id).addEventListener('change', run);
+      });
+      run();
+    })();
+  </script>""",
+    },
+    {
+        "path": "kr/salary-net-pay.html",
+        "tag": "2027 연봉표",
+        "tag_cls": "tag-amber",
+        "card_title": "2027 연봉 실수령액 계산기 (4대보험·세금 공제 내역)",
+        "card_desc": "연봉 2,400만~2억 원 구간별 월 실수령액과 국민연금·건강보험·장기요양(2027 13.90%)·고용보험·소득세 세부 공제액을 계산합니다.",
+        "title": "2027 연봉 실수령액 계산기 (2026 vs 2027 4대보험 공제표) | UtilKey",
+        "desc": "연봉, 비과세 식대(월 20만 원), 부양가족 수를 입력하면 2026·2027년 4대보험과 근로소득세 공제 후 월 실수령액을 즉시 계산합니다.",
+        "body": """    <nav class="breadcrumb"><a href="/">홈</a> / <a href="/kr/">한국 세무·급여</a> / <span>2027 연봉 실수령액 계산기</span></nav>
+    <h1 class="page-title">2027 연봉 실수령액 계산기 (4대보험·소득세 상세)</h1>
+    <p class="page-desc">이직·연봉 협상 시 세전 연봉이 통장에 실제로 얼마로 꽂히는지 4대보험(국민연금 상한 반영, 2027 장기요양 13.90%)과 소득세를 항목별로 분해해 보여줍니다.</p>
+    <div class="tool-grid">
+      <div class="panel">
+        <div class="year-switch" role="group" aria-label="적용 연도">
+          <button type="button" class="year-btn active" data-yr="2027">2027년 기준</button>
+          <button type="button" class="year-btn" data-yr="2026">2026년 기준</button>
+        </div>
+        <div class="field">
+          <div class="field-head"><label for="sn-sal">세전 연봉 (퇴직금 별도)</label><span id="sn-sal-val" class="field-val">5,000만 원</span></div>
+          <input id="sn-sal" type="range" min="2400" max="20000" step="100" value="5000" />
+        </div>
+        <div class="field-row">
+          <div>
+            <label for="sn-nontax" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">월 비과세 식대 등 (만원)</label>
+            <input id="sn-nontax" type="number" min="0" max="100" step="5" value="20" />
+          </div>
+          <div>
+            <label for="sn-dep" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">부양가족 수 (본인 포함)</label>
+            <select id="sn-dep"><option value="1" selected>1명 (본인)</option><option value="2">2명</option><option value="3">3명</option><option value="4">4명</option></select>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="kpi-label">예상 월 실수령액</div><div id="sn-net" class="kpi-num c-emerald">-</div><div id="sn-yr-net" class="kpi-sub">-</div></div>
+          <div class="kpi"><div class="kpi-label">월 총 공제액 (4대+세금)</div><div id="sn-ded" class="kpi-num c-rose">-</div><div id="sn-pct" class="kpi-sub">-</div></div>
+          <div class="kpi"><div class="kpi-label">월 세전 급여 (1/12)</div><div id="sn-gross" class="kpi-num c-blue">-</div><div id="sn-detail" class="kpi-sub">-</div></div>
+        </div>
+        <div class="chart-box">
+          <div class="chart-title">월 공제 항목별 구성 (만 원)</div>
+          <div id="chart-sn" class="chart-svg-wrap"></div>
+        </div>
+      </div>
+    </div>""",
+        "article": """      <h2>연봉이 올라도 실수령 증가폭이 줄어드는 구간 (세율 점프)</h2>
+      <p>연봉 5,000만 원에서 6,000만 원으로 1,000만 원 인상될 때와 연봉 9,000만 원에서 1억 원으로 1,000만 원 인상될 때의 월 실수령 증가폭은 크게 다릅니다. 국민연금은 기준소득월액 상한(약 617만 원)에 도달하면 더 이상 오르지 않지만, 건강보험료(3.595%)와 누진 소득세(24%→35%)는 계속 올라가기 때문입니다. 비과세 식대(월 20만 원)와 자가운전보조금(월 20만 원) 항목이 급여에 포함되어 있다면 4대보험과 소득세 산정 모수에서 빠져 실수령액이 의미 있게 늘어납니다.</p>""",
+        "faqs": [
+            ("비과세 식대 20만 원은 모든 회사에 자동 적용되나요?", "아니요. 회사에서 별도로 현물 식사를 제공하지 않고 급여명세서에 '식대' 항목을 구분 지급할 때 월 20만 원까지 비과세 적용됩니다."),
+            ("국민연금이 연봉 8,000만 원이나 1억 5,000만 원이나 같은 이유는 무엇인가요?", "국민연금은 기준소득월액 상한액 제도가 있어 일정 월급을 초과해도 근로자 부담금(4.5%)이 상한선에서 고정됩니다."),
+            ("실제 월급명세서와 몇 만 원 차이가 나는 이유는 무엇인가요?", "근로소득 간이세액표 선택 비율(80%/100%/120%), 사내 상조회비·기숙사비, 20세 이하 자녀 세액공제 적용 여부에 따라 매월 원천징수액이 소폭 달라지며 차액은 다음 해 2월 연말정산에서 정산됩니다."),
+            ("퇴직금 포함 연봉인 경우에는 어떻게 입력하나요?", "연봉 계약서에 '퇴직금 포함'으로 적혀 있다면 기재된 금액에 12/13을 곱한 금액을 입력해야 실제 월급이 정확하게 계산됩니다."),
+        ],
+        "script": """  <script>
+    (function(){
+      var curYear = 2027;
+      function run(){
+        var sal = +document.getElementById('sn-sal').value;
+        var nt = +document.getElementById('sn-nontax').value || 0;
+        var dep = +document.getElementById('sn-dep').value;
+        document.getElementById('sn-sal-val').textContent = sal.toLocaleString() + '만 원';
+        var r = calcSalaryNetPay(sal, nt, dep, curYear);
+        document.getElementById('sn-net').textContent = fmtKRW(r.monthlyNet);
+        document.getElementById('sn-yr-net').textContent = '연 실수령 ' + fmtMan(r.annualNet);
+        document.getElementById('sn-ded').textContent = '-' + fmtKRW(r.totalDeduction);
+        document.getElementById('sn-pct').textContent = '실효 공제율 ' + r.effectiveDedPct.toFixed(1) + '%';
+        document.getElementById('sn-gross').textContent = fmtKRW(r.monthlyGross);
+        document.getElementById('sn-detail').textContent = '건보+요양 ' + fmtKRW(r.nhis + r.ltc);
+        UtilCharts.renderBar('chart-sn', [
+          { label: '국민연금', value: r.pension/10000, display: Math.round(r.pension/10000)+'만', color: '#4338CA' },
+          { label: '건보+요양', value: (r.nhis+r.ltc)/10000, display: Math.round((r.nhis+r.ltc)/10000)+'만', color: '#1D4ED8' },
+          { label: '고용보험', value: r.empIns/10000, display: (r.empIns/10000).toFixed(1)+'만', color: '#047857' },
+          { label: '소득+지방세', value: (r.incomeTax+r.localTax)/10000, display: Math.round((r.incomeTax+r.localTax)/10000)+'만', color: '#BE123C' }
+        ], { ariaLabel: '연봉 월 공제 항목별 구성' });
+      }
+      document.querySelectorAll('.year-btn').forEach(function(b){
+        b.addEventListener('click', function(){
+          curYear = +b.dataset.yr;
+          document.querySelectorAll('.year-btn').forEach(function(x){ x.classList.toggle('active', x === b); });
+          run();
+        });
+      });
+      ['sn-sal','sn-nontax','sn-dep'].forEach(function(id){
+        document.getElementById(id).addEventListener('input', run);
+        document.getElementById(id).addEventListener('change', run);
+      });
+      run();
+    })();
+  </script>""",
+    },
 ]

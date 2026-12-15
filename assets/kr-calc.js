@@ -308,10 +308,125 @@ function calcYearEndCard(annualSalaryMan, creditCardMan, debitCashMan, marketTra
   };
 }
 
+// 8. Regional NHIS vs Voluntary Continuation (36 months) after Resignation (2026 / 2027)
+function calcRegionalVsVoluntary(prevMonthlySalaryMan, postAnnualIncomeMan, propertyTaxBaseMan, year) {
+  const c = KR_RATES[year] || KR_RATES[2027];
+  // Voluntary continuation: same employee-share NHIS + LTC as last 12-month avg salary
+  const volNhis = Math.round(Math.max(0, prevMonthlySalaryMan) * 10000 * c.nhisEmpRate);
+  const volLtc = Math.round(volNhis * c.ltcOfNhis);
+  const volMonthly = volNhis + volLtc;
+
+  // Regional NHIS (2024+ reform: car score abolished, 100M KRW basic property deduction)
+  const monthlyIncome = (Math.max(0, postAnnualIncomeMan) * 10000) / 12;
+  const regIncomeNhis = Math.round(monthlyIncome * c.nhisRate);
+  // Property score approximation (tax base minus 100M deduction; ~208.4 KRW per point, rough bracket model)
+  const netPropMan = Math.max(0, propertyTaxBaseMan - 10000);
+  let propPoints = 0;
+  if (netPropMan > 0) {
+    // Simplified tiered NHIS property score curve matching official 60-grade table
+    propPoints = Math.min(2500, Math.round(Math.pow(netPropMan / 100, 0.72) * 26));
+  }
+  const regPropNhis = Math.round(propPoints * 208.4);
+  const regNhis = Math.max(20160, regIncomeNhis + regPropNhis);
+  const regLtc = Math.round(regNhis * c.ltcOfNhis);
+  const regMonthly = regNhis + regLtc;
+
+  const monthlySavings = regMonthly - volMonthly; // positive = voluntary cheaper
+  return {
+    year: c.year,
+    volMonthly,
+    regMonthly,
+    regIncomeNhis,
+    regPropNhis,
+    monthlySavings,
+    savings36m: monthlySavings * 36,
+    betterOption: volMonthly < regMonthly ? "voluntary" : "regional"
+  };
+}
+
+// 9. Loan Refinance Break-Even Calculator (Mortgage / Credit Loan)
+function calcLoanRefinance(balanceMan, currentRatePct, newRatePct, remainMonths, prepaymentFeePct) {
+  const P = Math.max(100, balanceMan) * 10000;
+  const n = Math.max(6, Math.round(remainMonths));
+  const r1 = Math.max(0.1, currentRatePct) / 100 / 12;
+  const r2 = Math.max(0.1, newRatePct) / 100 / 12;
+
+  function pmt(principal, r, months) {
+    const f = Math.pow(1 + r, months);
+    return (principal * r * f) / (f - 1);
+  }
+
+  const pmtOld = Math.round(pmt(P, r1, n));
+  const pmtNew = Math.round(pmt(P, r2, n));
+  const monthlySaving = pmtOld - pmtNew;
+  const totalInterestOld = Math.max(0, pmtOld * n - P);
+  const totalInterestNew = Math.max(0, pmtNew * n - P);
+  const grossInterestSaving = totalInterestOld - totalInterestNew;
+  const switchFee = Math.round(P * (Math.max(0, prepaymentFeePct) / 100));
+  const netSaving = grossInterestSaving - switchFee;
+  const breakEvenMonths = monthlySaving > 0 ? Math.ceil(switchFee / monthlySaving) : Infinity;
+
+  return {
+    pmtOld, pmtNew, monthlySaving,
+    totalInterestOld, totalInterestNew,
+    grossInterestSaving, switchFee, netSaving,
+    breakEvenMonths,
+    isWorthIt: netSaving > 0
+  };
+}
+
+// 10. Annual Salary Net Pay Calculator (2026 vs 2027)
+function calcSalaryNetPay(annualSalaryMan, nonTaxMonthlyMan, dependents, year) {
+  const c = KR_RATES[year] || KR_RATES[2027];
+  const monthlyGross = Math.round((Math.max(1200, annualSalaryMan) * 10000) / 12);
+  const nonTax = Math.min(monthlyGross, Math.max(0, nonTaxMonthlyMan) * 10000);
+  const taxableMonthly = Math.max(0, monthlyGross - nonTax);
+
+  // National Pension cap ~6.17M monthly base (4.5%)
+  const pensionBase = Math.min(6170000, Math.max(390000, taxableMonthly));
+  const pension = Math.round(pensionBase * c.pensionEmpRate);
+  const nhis = Math.round(taxableMonthly * c.nhisEmpRate);
+  const ltc = Math.round(nhis * c.ltcOfNhis);
+  const empIns = Math.round(taxableMonthly * c.empInsEmpRate);
+
+  // Approximate earned income tax withholding via annual earned-income deduction
+  const annualTaxable = taxableMonthly * 12;
+  let earnedDed = 0;
+  if (annualTaxable <= 5000000) earnedDed = annualTaxable * 0.7;
+  else if (annualTaxable <= 15000000) earnedDed = 3500000 + (annualTaxable - 5000000) * 0.4;
+  else if (annualTaxable <= 45000000) earnedDed = 7500000 + (annualTaxable - 15000000) * 0.15;
+  else if (annualTaxable <= 100000000) earnedDed = 12000000 + (annualTaxable - 45000000) * 0.05;
+  else earnedDed = Math.min(20000000, 14750000 + (annualTaxable - 100000000) * 0.02);
+
+  const personalDed = Math.max(1, Math.round(dependents)) * 1500000;
+  const annualSocial = (pension + nhis + ltc + empIns) * 12;
+  const taxBase = Math.max(0, annualTaxable - earnedDed - personalDed - annualSocial);
+  const annualCalcTax = calcProgressiveTax(taxBase).tax;
+  // Simplified earned income tax credit
+  const earnedCredit = Math.min(660000, annualCalcTax <= 1300000 ? annualCalcTax * 0.55 : 715000 + (annualCalcTax - 1300000) * 0.3);
+  const annualIncomeTax = Math.max(0, annualCalcTax - earnedCredit);
+  const incomeTax = Math.round(annualIncomeTax / 12);
+  const localTax = Math.round(incomeTax * 0.1);
+
+  const totalDeduction = pension + nhis + ltc + empIns + incomeTax + localTax;
+  const monthlyNet = Math.max(0, monthlyGross - totalDeduction);
+
+  return {
+    year: c.year,
+    monthlyGross,
+    pension, nhis, ltc, empIns, incomeTax, localTax,
+    totalDeduction,
+    monthlyNet,
+    annualNet: monthlyNet * 12,
+    effectiveDedPct: monthlyGross > 0 ? (totalDeduction / monthlyGross) * 100 : 0
+  };
+}
+
 if (typeof module !== "undefined" && module.exports) {
   module.exports = {
     KR_RATES, fmtKRW, fmtMan, calcProgressiveTax,
     calcHealthInsurance, calcFreelancerTax, calcVatComparison,
-    calcUnemployment, calcMinimumWage, calcSeveranceVsIrp, calcYearEndCard
+    calcUnemployment, calcMinimumWage, calcSeveranceVsIrp, calcYearEndCard,
+    calcRegionalVsVoluntary, calcLoanRefinance, calcSalaryNetPay
   };
 }

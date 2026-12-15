@@ -102,6 +102,42 @@ function calcUsFreelanceRate(targetAnnualNetUsd, annualExpensesUsd, billableHour
   };
 }
 
+// 4. SaaS MRR, Churn & LTV Growth Simulator
+function calcSaasMrr(startMrrUsd, newMrrMonthlyUsd, monthlyChurnPct, expansionPct, arpuUsd, cacUsd) {
+  const start = Math.max(0, startMrrUsd);
+  const add = Math.max(0, newMrrMonthlyUsd);
+  const churn = Math.min(40, Math.max(0.1, monthlyChurnPct)) / 100;
+  const exp = Math.min(30, Math.max(0, expansionPct)) / 100;
+  const arpu = Math.max(1, arpuUsd);
+  const cac = Math.max(1, cacUsd);
+
+  const series = [];
+  let mrr = start;
+  for (let m = 0; m <= 24; m++) {
+    series.push({ month: m, mrr: Math.round(mrr) });
+    mrr = Math.max(0, mrr * (1 - churn + exp) + add);
+  }
+
+  const netChurn = churn - exp;
+  const mrrCeiling = netChurn > 0 ? Math.round(add / netChurn) : Infinity;
+  const ltv = Math.round(arpu / churn);
+  const ltvCacRatio = ltv / cac;
+  const paybackMonths = cac / arpu;
+  const nrrAnnualPct = Math.round(Math.pow(1 - churn + exp, 12) * 100);
+
+  return {
+    mrr12: series[12].mrr,
+    mrr24: series[24].mrr,
+    arr24: series[24].mrr * 12,
+    mrrCeiling: mrrCeiling,
+    ltv: ltv,
+    ltvCacRatio: ltvCacRatio,
+    paybackMonths: paybackMonths,
+    nrrAnnualPct: nrrAnnualPct,
+    series: series
+  };
+}
+
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { LLM_MODELS, fmtUSD, calcAiApiCost, calcCreatorRevenue, calcUsFreelanceRate };
+  module.exports = { LLM_MODELS, fmtUSD, calcAiApiCost, calcCreatorRevenue, calcUsFreelanceRate, calcSaasMrr };
 }

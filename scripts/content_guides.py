@@ -135,4 +135,124 @@ GUIDE_PAGES = [
       </div>
     </article>""",
     },
+    {
+        "path": "guides/regional-nhis-vs-voluntary-36m.html",
+        "tag": "퇴사 건보료 전략",
+        "tag_cls": "tag-blue",
+        "lang": "ko",
+        "published": "2026-12-15",
+        "card_title": "퇴사 후 지역건보료 폭탄 막는 임의계속가입 36개월 신청 조건·기한 총정리",
+        "card_desc": "퇴사 후 피부양자 등재 vs 임의계속가입 vs 지역가입자 3가지 선택지의 우선순위와 놓치면 끝나는 2개월 신청 기한을 정리합니다.",
+        "title": "퇴사 후 지역건보료 vs 임의계속가입 36개월 신청 기한·조건 총정리 | UtilKey",
+        "desc": "퇴사 직후 건강보험료 부담을 최소화하는 피부양자·임의계속가입·지역가입자 비교 기준과 재산 1억 공제, 자동차 폐지 반영 안내.",
+        "body": """    <nav class="breadcrumb"><a href="/">홈</a> / <a href="/guides/">심층 가이드</a> / <span>퇴사 건보료 절감</span></nav>
+    <article class="article" style="margin-top:0;">
+      <div style="font-size:12px;font-weight:700;color:#1D4ED8;margin-bottom:8px;">건강보험 실무 · 업데이트 2026-12-15</div>
+      <h1 class="page-title">퇴사 후 지역건보료 폭탄 막는 임의계속가입 36개월 신청 조건·기한 총정리</h1>
+      <p>직장가입자가 퇴사하면 건강보험 자격이 지역가입자로 자동 전환됩니다. 이때 가장 유리한 선택 순서는 <strong>① 가족 직장가입자 피부양자 등재(0원) → ② 임의계속가입(최대 36개월) vs ③ 일반 지역가입자</strong> 순으로 반드시 숫자를 비교해야 합니다.</p>
+      <h2>1. 임의계속가입 신청 자격 및 절대 놓치면 안 되는 기한</h2>
+      <ul>
+        <li><strong>가입 요건:</strong> 퇴사일 이전 18개월 기간 동안 직장가입자 자격을 통산 <strong>1년(365일) 이상</strong> 유지했을 것(이전 직장 합산 가능).</li>
+        <li><strong>신청 기한:</strong> 퇴사 후 최초로 받은 <strong>지역건강보험료 고지서의 납부기한으로부터 2개월 이내</strong>. 하루라도 지나면 신청 불가.</li>
+        <li><strong>유지 기간:</strong> 퇴사일 다음 날부터 최대 <strong>36개월</strong>. 중간에 지역건보료가 더 저렴해지면 언제든 탈퇴 가능.</li>
+      </ul>
+      <h2>2. 2024년 이후 개편으로 지역가입자가 오히려 유리한 케이스</h2>
+      <p>자동차 보험료가 전면 폐지되었고 재산 기본공제가 1억 원으로 상향되면서, 무주택(또는 공시가격 1.6억 이하 소형 주택)이면서 퇴사 후 별도 소득이 없다면 오히려 일반 지역가입자 최저보험료(월 2만 원대)가 임의계속가입보다 훨씬 저렴합니다. 반대로 수도권 자가 주택이나 전세보증금이 크다면 임의계속가입이 3년간 수백만 원을 아껴줍니다.</p>
+      <div class="callout callout-emerald">
+        <strong>내 상황 바로 계산하기:</strong>
+        <a href="/kr/regional-vs-voluntary-nhis" style="text-decoration:underline;font-weight:700;">지역건보료 vs 임의계속가입 36개월 비교기 →</a>
+      </div>
+    </article>""",
+    },
+    {
+        "path": "guides/loan-refinance-break-even-guide.html",
+        "tag": "대출·이자 절감",
+        "tag_cls": "tag-emerald",
+        "lang": "ko",
+        "published": "2026-12-15",
+        "card_title": "대환대출 갈아타기 전 중도상환수수료 손익분기 계산법과 금리인하요구권",
+        "card_desc": "주담대·신용대출 갈아타기 시 숨은 부대비용(인지세·채권·중도상환수수료)을 포함한 진짜 이득 판단 기준을 설명합니다.",
+        "title": "대환대출 갈아타기 손익분기 계산법 & 금리인하요구권 활용 가이드 | UtilKey",
+        "desc": "중도상환수수료와 인지세를 반영한 대환대출 손익분기 계산 방법 및 갈아타기 전 기존 은행 금리인하요구권 활용 순서 안내.",
+        "body": """    <nav class="breadcrumb"><a href="/">홈</a> / <a href="/guides/">심층 가이드</a> / <span>대환대출 손익분기</span></nav>
+    <article class="article" style="margin-top:0;">
+      <div style="font-size:12px;font-weight:700;color:#047857;margin-bottom:8px;">금융 실무 · 업데이트 2026-12-15</div>
+      <h1 class="page-title">대환대출 갈아타기 전 중도상환수수료 손익분기 계산법과 금리인하요구권</h1>
+      <p>금리가 0.5%p 낮아진다고 무조건 대환대출이 이득은 아닙니다. 대출 잔액이 3억 원이고 중도상환수수료율이 0.7%라면 갈아타는 즉시 <strong>210만 원의 수수료</strong>가 현금으로 빠져나가기 때문입니다.</p>
+      <h2>1. 1분 만에 끝내는 갈아타기 손익분기 3단계</h2>
+      <ol>
+        <li><strong>기존 은행 금리인하요구권 먼저 신청:</strong> 연봉 상승, 승진, 신용점수 개선, 부채 감소가 있었다면 수수료 0원으로 기존 대출 금리를 먼저 낮춰보세요.</li>
+        <li><strong>본전 회수 개월 수 확인:</strong> 중도상환수수료 ÷ 월 상환액 감소분 = 손익분기 개월 수. 앞으로 그 집(또는 대출)을 유지할 기간이 손익분기보다 최소 1년 이상 길어야 안전합니다.</li>
+        <li><strong>3년 경과 시점 노리기:</strong> 대부분 주담대는 실행 후 3년이 지나면 중도상환수수료가 0원이 됩니다. 2년 9~10개월 차라면 두세 달만 기다렸다 갈아타는 편이 수십만 원 유리할 수 있습니다.</li>
+      </ol>
+      <div class="callout">
+        <strong>내 대출로 바로 계산:</strong>
+        <a href="/kr/loan-refinance-calculator" style="text-decoration:underline;font-weight:700;">주담대·신용대출 대환 손익분기 계산기 열기 →</a>
+      </div>
+    </article>""",
+    },
+    {
+        "path": "guides/gacha-pity-math-explained.html",
+        "tag": "게임 확률 수학",
+        "tag_cls": "tag-indigo",
+        "lang": "ko",
+        "published": "2026-12-15",
+        "card_title": "가챠 소프트 천장(Soft Pity)과 50:50 반천장 확률의 수학적 원리",
+        "card_desc": "왜 원신·스타레일·명조에서 75~80연 구간에 5성이 몰려 나오는지, 그리고 90연·160연 보유 시 실제 픽업 성공 확률을 마르코프 모델로 해설합니다.",
+        "title": "가챠 소프트 천장(Soft Pity)과 50:50 반천장 확률 원리 총정리 | UtilKey",
+        "desc": "원신·붕괴 스타레일·명조·블루 아카이브의 천장 구조 차이와 소프트 천장 누적 확률 분포를 쉽게 해설합니다.",
+        "body": """    <nav class="breadcrumb"><a href="/">홈</a> / <a href="/guides/">심층 가이드</a> / <span>가챠 확률 수학</span></nav>
+    <article class="article" style="margin-top:0;">
+      <div style="font-size:12px;font-weight:700;color:#4338CA;margin-bottom:8px;">게임 확률 분석 · 업데이트 2026-12-15</div>
+      <h1 class="page-title">가챠 소프트 천장(Soft Pity)과 50:50 반천장 확률의 수학적 원리</h1>
+      <p>많은 서브컬처 게임이 표기 기본 확률을 0.6%~0.8%로 안내하지만, 실제 90연까지 꽉 채워 천장을 보는 경우는 극히 드뭅니다. 핵심은 숨겨진 <strong>소프트 천장(Soft Pity) 램프업 구간</strong> 때문입니다.</p>
+      <h2>1. 호요버스형(90천장·50:50) vs 200연 교환형(블루아카·니케) 차이</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>유형</th><th>대표 게임</th><th>소프트 천장</th><th>픽업 확정 최대치</th><th>체감 특징</th></tr></thead>
+          <tbody>
+            <tr><td>소프트 천장 + 50:50</td><td>원신, 스타레일, ZZZ</td><td>74연부터 +6%/회</td><td>최대 180연 (평균 ~94연)</td><td>스택 이월 가능, 반천장 픽뚫 변수가 큼</td></tr>
+            <tr><td>80천장 + 50:50</td><td>명조 (Wuthering Waves)</td><td>66연부터 +7%/회</td><td>최대 160연 (평균 ~81연)</td><td>기본 0.8% + 낮은 천장으로 기대 비용 절감</td></tr>
+            <tr><td>200연 마일리지 교환</td><td>블루 아카이브, 니케</td><td>없음 (고정 확률)</td><td>200연 교환</td><td>픽뚫 리스크 대신 200연 전 조기 획득 편차가 큼</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h2>2. 과금 전 반드시 '90% 컷'으로 예산을 잡아야 하는 이유</h2>
+      <p>0스택 반천장 상태에서 평균 기대 뽑기 수(~94연)만 들고 들어가면 픽뚫이 났을 때 추가 과금 유혹에 빠지기 쉽습니다. 안전하게 픽업 캐릭터를 데려오려면 <strong>확률 90% 구간(원신 기준 약 155연, 명조 기준 약 138연)</strong>을 기준으로 재화를 비축하는 것이 가장 합리적입니다.</p>
+      <div class="callout callout-emerald">
+        <strong>직접 내 스택 입력하기:</strong>
+        <a href="/game/gacha-pity-calculator" style="text-decoration:underline;font-weight:700;">가챠 천장·픽업 확률 계산기</a> ·
+        <a href="/game/enhancement-probability" style="text-decoration:underline;font-weight:700;">RPG 강화 확률 계산기</a>
+      </div>
+    </article>""",
+    },
+    {
+        "path": "guides/saas-churn-ltv-playbook.html",
+        "tag": "B2B SaaS Finance",
+        "tag_cls": "tag-amber",
+        "lang": "en",
+        "published": "2026-12-15",
+        "card_title": "Understanding SaaS Churn Ceilings, LTV:CAC Ratios, and Net Negative Churn",
+        "card_desc": "Why cutting monthly churn from 6% to 3% doubles your company size faster than doubling ad spend, with concrete unit economics formulas.",
+        "title": "SaaS Churn Ceiling, LTV:CAC & Net Revenue Retention Guide | UtilKey",
+        "desc": "Practical SaaS unit economics guide explaining how monthly revenue churn caps MRR growth and how expansion revenue unlocks uncapped compounding.",
+        "body": """    <nav class="breadcrumb"><a href="/">Home</a> / <a href="/guides/">Guides</a> / <span>SaaS Unit Economics</span></nav>
+    <article class="article" style="margin-top:0;">
+      <div style="font-size:12px;font-weight:700;color:#B45309;margin-bottom:8px;">SaaS Finance · Updated 2026-12-15</div>
+      <h1 class="page-title">Understanding SaaS Churn Ceilings, LTV:CAC Ratios, and Net Negative Churn</h1>
+      <p>Early-stage SaaS founders obsess over top-of-funnel acquisition while ignoring a silent mathematical wall: the <strong>MRR Churn Ceiling</strong>. Whenever monthly net churn is positive, your recurring revenue approaches a hard asymptote equal to <code>New Monthly MRR ÷ Monthly Net Churn Rate</code>.</p>
+      <h2>1. Three Benchmarks Every Bootstrapped SaaS Should Track</h2>
+      <ul>
+        <li><strong>LTV : CAC ≥ 3.0x:</strong> Customer Lifetime Value should be at least triple Customer Acquisition Cost to leave room for R&amp;D, support, and profit.</li>
+        <li><strong>CAC Payback ≤ 12 Months:</strong> Bootstrapped teams without VC cash usually aim for 3–6 months so acquisition self-funds quickly.</li>
+        <li><strong>Annual Net Revenue Retention (NRR) ≥ 100%:</strong> Achieved when seat expansion or usage upgrades from retained customers outweigh cancellations.</li>
+      </ul>
+      <h2>2. Fastest Levers to Lower Monthly Churn</h2>
+      <p>Annual billing incentives (2 months free for yearly plans) immediately cut involuntary card-failure churn and extend cash runway. Pair that with day-1 onboarding checklists that push users to their first measurable win within 5 minutes.</p>
+      <div class="callout">
+        <strong>Run your own 24-month forecast:</strong>
+        <a href="/en/saas-mrr-churn-calculator" style="text-decoration:underline;font-weight:700;">Open the SaaS MRR &amp; Churn Simulator →</a>
+      </div>
+    </article>""",
+    },
 ]

@@ -274,4 +274,100 @@ EN_PAGES = [
     })();
   </script>""",
     },
+    {
+        "path": "en/saas-mrr-churn-calculator.html",
+        "tag": "B2B SaaS · High RPM",
+        "tag_cls": "tag-indigo",
+        "card_title": "SaaS MRR, Churn Ceiling & LTV:CAC Simulator",
+        "card_desc": "Forecast 24-month MRR growth, discover your churn ceiling, and calculate LTV, CAC payback months, and annual NRR.",
+        "title": "SaaS MRR Growth, Churn Ceiling & LTV:CAC Calculator | UtilKey",
+        "desc": "Free interactive SaaS financial modeler for 24-month MRR projections, monthly churn ceiling, LTV:CAC ratio, CAC payback period, and Net Revenue Retention.",
+        "body": """    <nav class="breadcrumb"><a href="/">Home</a> / <a href="/en/">Global AI &amp; Creator</a> / <span>SaaS MRR &amp; Churn Simulator</span></nav>
+    <h1 class="page-title">SaaS MRR, Churn Ceiling &amp; LTV:CAC Simulator</h1>
+    <p class="page-desc">Model how monthly logo churn and expansion revenue compound over 24 months, and see the exact MRR ceiling where churn cancels out new customer growth.</p>
+    <div class="tool-grid">
+      <div class="panel">
+        <div class="field-row" style="margin-bottom:16px;">
+          <div>
+            <label for="sm-start" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">Starting MRR ($)</label>
+            <input id="sm-start" type="number" min="0" max="1000000" step="500" value="5000" />
+          </div>
+          <div>
+            <label for="sm-add" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">New MRR Added / Mo ($)</label>
+            <input id="sm-add" type="number" min="100" max="500000" step="500" value="2500" />
+          </div>
+        </div>
+        <div class="field">
+          <div class="field-head"><label for="sm-churn">Monthly Revenue Churn (%)</label><span id="sm-churn-val" class="field-val">5.0%</span></div>
+          <input id="sm-churn" type="range" min="0.5" max="20" step="0.5" value="5" />
+        </div>
+        <div class="field">
+          <div class="field-head"><label for="sm-exp">Monthly Expansion MRR (%)</label><span id="sm-exp-val" class="field-val">1.5%</span></div>
+          <input id="sm-exp" type="range" min="0" max="10" step="0.5" value="1.5" />
+        </div>
+        <div class="field-row">
+          <div>
+            <label for="sm-arpu" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">Avg ARPU ($/mo)</label>
+            <input id="sm-arpu" type="number" min="5" max="10000" step="5" value="49" />
+          </div>
+          <div>
+            <label for="sm-cac" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">Customer CAC ($)</label>
+            <input id="sm-cac" type="number" min="1" max="50000" step="10" value="200" />
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="kpi-label">Month 24 Projected MRR</div><div id="sm-m24" class="kpi-num c-emerald">-</div><div id="sm-arr" class="kpi-sub">-</div></div>
+          <div class="kpi"><div class="kpi-label">Natural MRR Ceiling</div><div id="sm-ceil" class="kpi-num c-indigo">-</div><div id="sm-nrr" class="kpi-sub">-</div></div>
+          <div class="kpi"><div class="kpi-label">LTV : CAC Ratio</div><div id="sm-ratio" class="kpi-num c-blue">-</div><div id="sm-payback" class="kpi-sub">-</div></div>
+        </div>
+        <div class="chart-box">
+          <div class="chart-title">24-Month Compounding MRR Trajectory (USD)</div>
+          <div id="chart-sm" class="chart-svg-wrap"></div>
+        </div>
+      </div>
+    </div>""",
+        "article": """      <h2>Why Every SaaS Business Hits a Mathematical Churn Ceiling</h2>
+      <p>If your product adds $2,500 in new MRR every month while losing 5% of existing MRR to net churn, growth automatically stalls at <code>$2,500 ÷ 0.05 = $50,000 MRR</code>. Cutting monthly churn from 5% to 2.5%—or adding 2% monthly seat expansion—instantly doubles your steady-state revenue ceiling without spending an extra dollar on ads.</p>
+      <p>Explore unit economics benchmarks in our <a href="/guides/saas-churn-ltv-playbook" style="color:#1D4ED8;text-decoration:underline;">SaaS Churn Ceiling &amp; LTV:CAC Playbook</a>.</p>""",
+        "faqs": [
+            ("What is a healthy LTV:CAC ratio for SaaS?", "Investors and operators generally target 3:1 or higher with a CAC payback period under 12 months. Below 2:1 means paid acquisition is likely unprofitable after support and infrastructure overhead."),
+            ("What happens when monthly expansion exceeds monthly churn?", "You achieve Net Negative Churn (Annual NRR > 100%). In that state there is no fixed MRR ceiling—existing cohorts grow on their own every month."),
+            ("Does 5% monthly churn sound small?", "5% monthly churn compounds to 1 - (0.95)^12 = 46% annual revenue loss—meaning you have to replace nearly half your entire business every year just to stay flat."),
+            ("How is simple LTV calculated here?", "LTV is modeled as ARPU divided by monthly churn rate (e.g., $49 ÷ 0.05 = $980). For gross-margin adjusted LTV, multiply by your gross margin percentage (typically 75–85% for SaaS)."),
+        ],
+        "script": """  <script>
+    (function(){
+      function run(){
+        var start = +document.getElementById('sm-start').value || 0;
+        var add = +document.getElementById('sm-add').value || 0;
+        var ch = +document.getElementById('sm-churn').value;
+        var exp = +document.getElementById('sm-exp').value;
+        var arpu = +document.getElementById('sm-arpu').value || 49;
+        var cac = +document.getElementById('sm-cac').value || 200;
+        document.getElementById('sm-churn-val').textContent = ch.toFixed(1) + '%';
+        document.getElementById('sm-exp-val').textContent = exp.toFixed(1) + '%';
+        var r = calcSaasMrr(start, add, ch, exp, arpu, cac);
+        document.getElementById('sm-m24').textContent = fmtUSD(r.mrr24);
+        document.getElementById('sm-arr').textContent = 'ARR: ' + fmtUSD(r.arr24);
+        document.getElementById('sm-ceil').textContent = Number.isFinite(r.mrrCeiling) ? fmtUSD(r.mrrCeiling) : 'Uncapped (NRR > 100%)';
+        document.getElementById('sm-nrr').textContent = 'Annual NRR: ' + r.nrrAnnualPct + '%';
+        var rEl = document.getElementById('sm-ratio');
+        rEl.textContent = r.ltvCacRatio.toFixed(1) + 'x';
+        rEl.className = 'kpi-num ' + (r.ltvCacRatio >= 3 ? 'c-emerald' : 'c-amber');
+        document.getElementById('sm-payback').textContent = 'LTV ' + fmtUSD(r.ltv) + ' · Payback ' + r.paybackMonths.toFixed(1) + 'mo';
+        var marks = [0, 4, 8, 12, 16, 20, 24];
+        UtilCharts.renderLine('chart-sm', marks.map(function(m){ return 'M' + m; }), [
+          { label: 'Projected MRR ($)', color: '#4338CA', fill: true, data: marks.map(function(m){ return r.series[m].mrr; }) }
+        ], { ariaLabel: '24 month SaaS MRR projection' });
+      }
+      ['sm-start','sm-add','sm-churn','sm-exp','sm-arpu','sm-cac'].forEach(function(id){
+        document.getElementById(id).addEventListener('input', run);
+        document.getElementById(id).addEventListener('change', run);
+      });
+      run();
+    })();
+  </script>""",
+    },
 ]

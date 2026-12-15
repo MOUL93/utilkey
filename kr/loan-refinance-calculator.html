@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>대환대출 갈아타기 손익분기 & 이자 절감 계산기 (중도상환수수료 반영) | UtilKey</title>
+  <meta name="description" content="주택담보대출·전세대출·신용대출 갈아타기 시 중도상환수수료를 감안한 손익분기 월수, 월 상환액 감소분, 총 순절감 이자를 계산합니다." />
+  <meta property="og:site_name" content="UtilKey" />
+  <meta property="og:title" content="대환대출 갈아타기 손익분기 & 이자 절감 계산기 (중도상환수수료 반영) | UtilKey" />
+  <meta property="og:description" content="주택담보대출·전세대출·신용대출 갈아타기 시 중도상환수수료를 감안한 손익분기 월수, 월 상환액 감소분, 총 순절감 이자를 계산합니다." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://utilkey.com/kr/loan-refinance-calculator" />
+  <meta name="google-adsense-account" content="ca-pub-2578674255294079" />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="canonical" href="https://utilkey.com/kr/loan-refinance-calculator" />
+  <link rel="stylesheet" href="/assets/ui.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2578674255294079" crossorigin="anonymous"></script>
+  <script defer src="/assets/site.js"></script>
+  <script src="/assets/kr-calc.js"></script>
+  <script src="/assets/charts.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "금리 차이가 최소 몇 %p 이상이어야 갈아타기가 유리한가요?", "acceptedAnswer": {"@type": "Answer", "text": "중도상환수수료가 면제(3년 경과) 상태라면 0.2~0.3%p 차이만으로도 즉시 이득이며, 수수료가 남아있다면 보통 0.5%p 이상 차이가 나고 2년 이상 유지할 때 확실히 유리합니다."}}, {"@type": "Question", "name": "온라인 대환대출 인프라로 비대면 갈아타기도 가능한가요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 금융결제원 대환대출 인프라를 통해 주요 시중은행·인터넷은행 앱에서 주담대·전세대출·신용대출 금리를 비교하고 비대면으로 갈아탈 수 있습니다."}}, {"@type": "Question", "name": "원리금균등이 아니라 원금균등 상환을 쓰고 있습니다.", "acceptedAnswer": {"@type": "Answer", "text": "원금균등 상환은 초반 원금 상환 속도가 더 빨라 총 이자 절감 폭이 원리금균등 대비 약 5~10% 작아질 수 있으나, 손익분기 개월 수 판단 기준은 거의 유사합니다."}}, {"@type": "Question", "name": "중도상환수수료가 0원이면 손익분기는 어떻게 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "갈아탈 금리가 현재 금리보다 낮고 수수료가 0원이면 1개월 차부터 즉시 순이익이 발생합니다."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="brand">
+        <span class="brand-badge">UK</span>
+        <span>
+          <span class="brand-name">UtilKey</span>
+          <span class="brand-sub">Finance · AI · Privacy Tools</span>
+        </span>
+      </a>
+      <nav class="nav-desktop" aria-label="Main navigation">
+        <a href="/" class="nav-link">홈</a>
+        <a href="/kr/" class="nav-link active">한국 세무·급여</a>
+        <a href="/en/" class="nav-link">글로벌 AI·SaaS</a>
+        <a href="/tools/" class="nav-link">로컬 파일도구</a>
+        <a href="/game/" class="nav-link">게임 확률</a>
+        <a href="/guides/" class="nav-link">심층 가이드</a>
+      </nav>
+      <button type="button" id="uk-mobile-btn" class="mobile-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+    <nav id="uk-mobile-nav" class="nav-mobile" aria-label="Mobile navigation">
+      <a href="/" class="">홈</a>
+      <a href="/kr/" class="active">한국 세무·급여</a>
+      <a href="/en/" class="">글로벌 AI·SaaS</a>
+      <a href="/tools/" class="">로컬 파일도구</a>
+      <a href="/game/" class="">게임 확률</a>
+      <a href="/guides/" class="">심층 가이드</a>
+    </nav>
+  </header>
+  <main class="container">
+    <nav class="breadcrumb"><a href="/">홈</a> / <a href="/kr/">한국 세무·급여</a> / <span>대환대출 손익분기 계산기</span></nav>
+    <h1 class="page-title">주담대·신용대출 대환 갈아타기 손익분기 계산기</h1>
+    <p class="page-desc">금리가 낮아 보여도 중도상환수수료가 크면 단기 보유 시 오히려 손해일 수 있습니다. 원리금균등 상환 기준으로 갈아타기 순이익과 본전 회수 개월 수를 즉시 확인하세요.</p>
+    <div class="tool-grid">
+      <div class="panel">
+        <div class="field">
+          <div class="field-head"><label for="lr-bal">남은 대출 원금</label><span id="lr-bal-val" class="field-val">3억 원</span></div>
+          <input id="lr-bal" type="range" min="1000" max="100000" step="500" value="30000" />
+        </div>
+        <div class="field-row" style="margin-bottom:16px;">
+          <div>
+            <label for="lr-r1" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">현재 대출 금리 (%)</label>
+            <input id="lr-r1" type="number" min="1" max="20" step="0.05" value="4.80" />
+          </div>
+          <div>
+            <label for="lr-r2" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">갈아탈 새 금리 (%)</label>
+            <input id="lr-r2" type="number" min="1" max="20" step="0.05" value="3.75" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div>
+            <label for="lr-mo" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">잔여 상환 개월 수</label>
+            <input id="lr-mo" type="number" min="6" max="480" step="6" value="240" />
+          </div>
+          <div>
+            <label for="lr-fee" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">중도상환수수료율 (%)</label>
+            <input id="lr-fee" type="number" min="0" max="3" step="0.05" value="0.60" />
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="kpi-label">수수료 제외 총 순절감액</div><div id="lr-net" class="kpi-num c-emerald">-</div><div id="lr-fee-amt" class="kpi-sub">-</div></div>
+          <div class="kpi"><div class="kpi-label">월 상환액 절감</div><div id="lr-mo-save" class="kpi-num c-blue">-</div><div id="lr-pmt" class="kpi-sub">-</div></div>
+          <div class="kpi"><div class="kpi-label">본전 회수 (손익분기)</div><div id="lr-be" class="kpi-num c-indigo">-</div><div class="kpi-sub">유지 기간 초과 시 이득</div></div>
+        </div>
+        <div class="chart-box">
+          <div class="chart-title">기존 대출 vs 대환 대출 총 잔여 이자 비교 (만 원)</div>
+          <div id="chart-lr" class="chart-svg-wrap"></div>
+        </div>
+      </div>
+    </div>
+    <article class="article">      <h2>대환대출 갈아타기 전 반드시 확인할 3가지 비용</h2>
+      <ul>
+        <li><strong>중도상환수수료:</strong> 보통 대출 실행 3년 이내 상환 시 잔존일수에 비례해 차감됩니다. 3년이 지났다면 수수료율에 <code>0</code>을 입력해 계산하세요.</li>
+        <li><strong>인지세 및 국민주택채권 매입비용:</strong> 주택담보대출 대환 시 대출금액 1억 초과~10억 이하 구간은 인지세 15만 원 중 본인 부담 7.5만 원 + 근저당 설정 관련 채권 할인 비용이 소액 추가됩니다.</li>
+        <li><strong>실제 보유 예정 기간:</strong> 손익분기점이 18개월인데 1년 뒤 이사·매도 예정이라면 갈아타지 않고 기존 은행에 <strong>금리인하요구권</strong>을 먼저 행사하는 편이 유리합니다.</li>
+      </ul>
+      <p>상세 대환 체크리스트는 <a href="/guides/loan-refinance-break-even-guide" style="color:#1D4ED8;text-decoration:underline;">대환대출 손익분기 &amp; 금리인하요구권 실전 가이드</a>를 확인하세요.</p>
+      <h3>자주 묻는 질문 (FAQ)</h3>
+      <div class="faq-list">
+<details open><summary>Q. 금리 차이가 최소 몇 %p 이상이어야 갈아타기가 유리한가요?</summary><p>중도상환수수료가 면제(3년 경과) 상태라면 0.2~0.3%p 차이만으로도 즉시 이득이며, 수수료가 남아있다면 보통 0.5%p 이상 차이가 나고 2년 이상 유지할 때 확실히 유리합니다.</p></details>
+<details><summary>Q. 온라인 대환대출 인프라로 비대면 갈아타기도 가능한가요?</summary><p>네. 금융결제원 대환대출 인프라를 통해 주요 시중은행·인터넷은행 앱에서 주담대·전세대출·신용대출 금리를 비교하고 비대면으로 갈아탈 수 있습니다.</p></details>
+<details><summary>Q. 원리금균등이 아니라 원금균등 상환을 쓰고 있습니다.</summary><p>원금균등 상환은 초반 원금 상환 속도가 더 빨라 총 이자 절감 폭이 원리금균등 대비 약 5~10% 작아질 수 있으나, 손익분기 개월 수 판단 기준은 거의 유사합니다.</p></details>
+<details><summary>Q. 중도상환수수료가 0원이면 손익분기는 어떻게 되나요?</summary><p>갈아탈 금리가 현재 금리보다 낮고 수수료가 0원이면 1개월 차부터 즉시 순이익이 발생합니다.</p></details>
+</div>
+    </article>
+    <div class="section-head"><h2>함께 쓰면 좋은 한국 세무·금융 계산기</h2></div>
+    <div class="grid-3"><a href="/kr/minimum-wage" class="card" style="padding:16px;"><span class="tag tag-blue">2027 시즌 선점</span><h3 style="font-size:14.5px;margin:8px 0 4px;">2027 최저임금·주휴수당 실수령액 계산기</h3><p style="font-size:12.5px;">2026년(10,320원) vs 2027년(10,700원) 시급 인상분과 주휴수당·4대보험 공제 후 실수령액을 즉시 비교합니다.</p></a><a href="/kr/year-end-card-tax" class="card" style="padding:16px;"><span class="tag tag-emerald">연말정산 시즌</span><h3 style="font-size:14.5px;margin:8px 0 4px;">2027 연말정산 카드·연금 환급 시뮬레이터</h3><p style="font-size:12.5px;">총급여 25% 문턱, 신용(15%)·체크(30%)·전통시장(40%), 자녀 수별 한도 상향과 연금저축·IRP 세액공제를 한 번에 계산합니다.</p></a><a href="/kr/severance-irp-tax" class="card" style="padding:16px;"><span class="tag tag-indigo">퇴직·절세</span><h3 style="font-size:14.5px;margin:8px 0 4px;">퇴직금 일시금 vs IRP 연금수령 세금 비교기</h3><p style="font-size:12.5px;">근속연수공제·환산급여 산식을 반영해 퇴직소득세와 IRP 연금 수령 시 30~40% 절세 효과를 시뮬레이션합니다.</p></a></div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div style="font-weight:800;color:#0F172A;font-size:14px;">UtilKey (utilkey.com)</div>
+        <p style="margin:4px 0 0;">모든 계산기와 파일 도구는 100% 브라우저 내부에서 동작하며, 입력값과 파일은 외부 서버로 전송되지 않습니다.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/about">소개 · About</a>
+        <a href="/privacy">개인정보처리방침 · Privacy</a>
+        <a href="/terms">이용약관 · Terms</a>
+        <a href="/contact">문의 · Contact</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function(){
+      function run(){
+        var bal = +document.getElementById('lr-bal').value;
+        var r1 = +document.getElementById('lr-r1').value || 4.8;
+        var r2 = +document.getElementById('lr-r2').value || 3.75;
+        var mo = +document.getElementById('lr-mo').value || 240;
+        var fee = +document.getElementById('lr-fee').value || 0;
+        document.getElementById('lr-bal-val').textContent = fmtMan(bal * 10000);
+        var r = calcLoanRefinance(bal, r1, r2, mo, fee);
+        var netEl = document.getElementById('lr-net');
+        netEl.textContent = (r.netSaving >= 0 ? '+' : '-') + fmtKRW(Math.abs(r.netSaving));
+        netEl.className = 'kpi-num ' + (r.netSaving >= 0 ? 'c-emerald' : 'c-rose');
+        document.getElementById('lr-fee-amt').textContent = '중도상환수수료 ' + fmtKRW(r.switchFee);
+        document.getElementById('lr-mo-save').textContent = (r.monthlySaving >= 0 ? '-' : '+') + fmtKRW(Math.abs(r.monthlySaving));
+        document.getElementById('lr-pmt').textContent = fmtKRW(r.pmtOld) + ' → ' + fmtKRW(r.pmtNew);
+        document.getElementById('lr-be').textContent = Number.isFinite(r.breakEvenMonths) ? (r.breakEvenMonths === 0 ? '즉시 이득' : r.breakEvenMonths + '개월 차') : '절감 없음';
+        UtilCharts.renderBar('chart-lr', [
+          { label: '기존 총 잔여이자', value: r.totalInterestOld/10000, display: Math.round(r.totalInterestOld/10000)+'만', color: '#94A3B8' },
+          { label: '대환 총 이자+수수료', value: (r.totalInterestNew + r.switchFee)/10000, display: Math.round((r.totalInterestNew + r.switchFee)/10000)+'만', color: r.isWorthIt ? '#047857' : '#BE123C' }
+        ], { ariaLabel: '기존 대출 vs 대환 대출 총 이자 비교' });
+      }
+      ['lr-bal','lr-r1','lr-r2','lr-mo','lr-fee'].forEach(function(id){
+        document.getElementById(id).addEventListener('input', run);
+        document.getElementById(id).addEventListener('change', run);
+      });
+      run();
+    })();
+  </script>
+</body>
+</html>

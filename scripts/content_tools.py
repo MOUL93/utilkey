@@ -193,4 +193,70 @@ TOOL_PAGES = [
         ],
         "script": "  <script>document.addEventListener('DOMContentLoaded', function(){ initPrivacyBlur(); });</script>",
     },
+    {
+        "path": "tools/invoice-generator.html",
+        "tag": "프리랜서·소상공인 필수",
+        "tag_cls": "tag-amber",
+        "card_title": "무료 견적서·거래명세서 즉시 PDF 발급기",
+        "card_desc": "엑셀 서식 없이 브라우저에서 품목·수량·부가세 10%를 자동 합산해 깔끔한 A4 견적서·거래명세서를 10초 만에 PDF로 저장합니다.",
+        "title": "무료 견적서·거래명세서 PDF 즉시 발급기 (로그인 없음) | UtilKey",
+        "desc": "프리랜서·1인 사업자를 위한 무료 온라인 견적서 및 거래명세서 작성기. 공급가액·부가가치세 자동 계산 후 A4 PDF 저장 및 인쇄 지원.",
+        "body": """    <nav class="breadcrumb"><a href="/">홈</a> / <a href="/tools/">로컬 파일 도구</a> / <span>견적서·거래명세서 발급기</span></nav>
+    <h1 class="page-title">무료 견적서·거래명세서 즉시 PDF 발급기</h1>
+    <p class="page-desc">회원가입도, 엑셀 파일도 필요 없습니다. 거래처 정보와 품목만 입력하면 공급가액·부가세(10%)를 자동 계산해 인쇄/PDF용 깔끔한 A4 문서로 출력합니다.</p>
+    <div class="panel" style="margin-bottom:20px;">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;">
+        <h2 id="inv-preview-title" style="margin:0;font-size:20px;font-weight:800;letter-spacing:4px;">견 적 서</h2>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <select id="inv-type" style="width:auto;"><option value="quote" selected>견적서 양식</option><option value="statement">거래명세서 양식</option></select>
+          <select id="inv-vat-mode" style="width:auto;"><option value="10" selected>부가세 10% 별도</option><option value="0">부가세 없음 (면세/프리랜서)</option></select>
+          <button type="button" id="inv-print" class="btn btn-primary">A4 PDF 저장 / 인쇄</button>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-bottom:16px;">
+        <div>
+          <label for="inv-client" style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">수신 (거래처 / 고객명)</label>
+          <input id="inv-client" type="text" value="(주)샘플클라이언트" />
+        </div>
+        <div>
+          <label for="inv-date" style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">발행일자</label>
+          <input id="inv-date" type="text" placeholder="2026-12-15" />
+        </div>
+        <div>
+          <label for="inv-supplier" style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">공급자 상호 / 성명</label>
+          <input id="inv-supplier" type="text" value="홍길동 스튜디오" />
+        </div>
+        <div>
+          <label for="inv-bizno" style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">사업자등록번호 (또는 연락처)</label>
+          <input id="inv-bizno" type="text" value="123-45-67890" />
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>품목명</th><th style="width:95px;">규격/단위</th><th style="width:80px;">수량</th><th style="width:130px;">단가(원)</th><th style="width:120px;">공급가액</th><th style="width:70px;">관리</th></tr></thead>
+          <tbody id="inv-rows"></tbody>
+        </table>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-top:14px;">
+        <button type="button" id="inv-add-row" class="btn btn-secondary">+ 품목 행 추가</button>
+        <div style="text-align:right;font-size:14px;line-height:1.8;">
+          공급가액 합계: <strong id="inv-supply" class="tabular">0원</strong> · 부가세: <strong id="inv-vat" class="tabular">0원</strong><br/>
+          <span style="font-size:18px;font-weight:800;color:#1D4ED8;">총 합계금액: <span id="inv-grand" class="tabular">0원</span></span>
+        </div>
+      </div>
+      <div style="margin-top:14px;">
+        <label for="inv-note" style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">비고 / 입금 계좌 안내 (선택)</label>
+        <input id="inv-note" type="text" placeholder="예: 견적 유효기간 발행일로부터 14일 / 입금계좌: 국민은행 000-00-0000" />
+      </div>
+    </div>""",
+        "article": """      <h2>견적서와 거래명세서, 세금계산서의 실무 차이</h2>
+      <p><strong>견적서</strong>는 계약 체결 전 예상 금액을 제안하는 문서이며, <strong>거래명세서</strong>는 실제 납품·용역 완료 내역을 확인하는 문서입니다. 두 문서 모두 법적 적격증빙(세금계산서) 자체를 대체하지는 않지만, 거래 조건 분쟁을 예방하고 정산 내역을 명확히 남기는 필수 실무 서류입니다. 모든 입력 내용은 브라우저에서만 처리되며 서버에 저장되지 않습니다.</p>""",
+        "faqs": [
+            ("PDF 파일로 저장하려면 어떻게 하나요?", "상단 'A4 PDF 저장 / 인쇄' 버튼을 누른 뒤 새 창의 인쇄 다이얼로그에서 대상을 'PDF로 저장'으로 선택하면 깔끔한 A4 PDF가 즉시 저장됩니다."),
+            ("3.3% 프리랜서나 면세사업자는 부가세를 어떻게 설정하나요?", "상단 드롭다운에서 '부가세 없음 (면세/프리랜서)'을 선택하면 부가세 0원으로 공급가액이 그대로 총 합계금액에 반영됩니다."),
+            ("입력한 거래처 정보나 계좌번호가 서버에 남지 않나요?", "네. 어떠한 거래 정보도 외부 서버로 전송되지 않으며 브라우저 탭을 닫으면 즉시 삭제됩니다."),
+            ("품목을 여러 개 추가할 수 있나요?", "'+ 품목 행 추가' 버튼으로 원하는 만큼 항목을 추가하고 개별 삭제할 수 있습니다."),
+        ],
+        "script": "  <script src=\"/assets/invoice-tool.js\"></script>\n  <script>document.addEventListener('DOMContentLoaded', function(){ initInvoiceGenerator(); });</script>",
+    },
 ]

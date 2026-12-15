@@ -35,11 +35,11 @@ def render_page(
 
     nav_items = [
         ("home", "/", "Home" if lang == "en" else "홈"),
-        ("kr", "/kr/", "KR Tax & Wage" if lang == "en" else "한국 세무·급여"),
-        ("en", "/en/", "Global AI & Creator" if lang == "en" else "글로벌 AI·수익"),
+        ("kr", "/kr/", "KR Finance" if lang == "en" else "한국 세무·급여"),
+        ("en", "/en/", "Global AI & SaaS" if lang == "en" else "글로벌 AI·SaaS"),
         ("tools", "/tools/", "Browser Tools" if lang == "en" else "로컬 파일도구"),
+        ("game", "/game/", "Game Math" if lang == "en" else "게임 확률"),
         ("guides", "/guides/", "Guides" if lang == "en" else "심층 가이드"),
-        ("about", "/about", "About" if lang == "en" else "소개"),
     ]
 
     desktop_links = "\n        ".join(
@@ -150,10 +150,25 @@ def faq_schema(faqs):
     }
 
 
+def build_related_html(pages, current_path, title_text="함께 쓰면 좋은 도구"):
+    others = [p for p in pages if p["path"] != current_path][:3]
+    if not others:
+        return ""
+    cards = "".join(
+        f'<a href="/{p["path"][:-5]}" class="card" style="padding:16px;">'
+        f'<span class="tag {p["tag_cls"]}">{p["tag"]}</span>'
+        f'<h3 style="font-size:14.5px;margin:8px 0 4px;">{p["card_title"]}</h3>'
+        f'<p style="font-size:12.5px;">{p["card_desc"]}</p></a>'
+        for p in others
+    )
+    return f'\n    <div class="section-head"><h2>{title_text}</h2></div>\n    <div class="grid-3">{cards}</div>'
+
+
 def main():
     from content_kr import KR_PAGES
     from content_en import EN_PAGES
     from content_tools import TOOL_PAGES
+    from content_game import GAME_PAGES
     from content_guides import GUIDE_PAGES
 
     sitemap_urls = []
@@ -167,6 +182,8 @@ def main():
         all_tool_cards.append(("en", p["tag"], p["tag_cls"], "/" + p["path"][:-5], p["card_title"], p["card_desc"]))
     for p in TOOL_PAGES:
         all_tool_cards.append(("tools", p["tag"], p["tag_cls"], "/" + p["path"][:-5], p["card_title"], p["card_desc"]))
+    for p in GAME_PAGES:
+        all_tool_cards.append(("game", p["tag"], p["tag_cls"], "/" + p["path"][:-5], p["card_title"], p["card_desc"]))
 
     for cat, tag, tag_cls, href, ctitle, cdesc in all_tool_cards:
         home_cards_html.append(
@@ -193,9 +210,10 @@ def main():
 
     <div class="filter-bar" role="tablist" aria-label="카테고리 필터">
       <button type="button" class="filter-btn active" data-filter="all">전체 도구 ({len(all_tool_cards)})</button>
-      <button type="button" class="filter-btn" data-filter="kr">한국 세무·급여 ({len(KR_PAGES)})</button>
-      <button type="button" class="filter-btn" data-filter="en">Global AI &amp; Creator ({len(EN_PAGES)})</button>
-      <button type="button" class="filter-btn" data-filter="tools">로컬 파일 도구 ({len(TOOL_PAGES)})</button>
+      <button type="button" class="filter-btn" data-filter="kr">한국 세무·금융 ({len(KR_PAGES)})</button>
+      <button type="button" class="filter-btn" data-filter="en">Global AI &amp; SaaS ({len(EN_PAGES)})</button>
+      <button type="button" class="filter-btn" data-filter="tools">로컬 파일·문서 ({len(TOOL_PAGES)})</button>
+      <button type="button" class="filter-btn" data-filter="game">게임 확률 ({len(GAME_PAGES)})</button>
     </div>
 
     <div class="grid-3">
@@ -297,6 +315,25 @@ def main():
         )
     )
 
+    # Category Hub: /game/
+    game_cards = "".join(
+        f'<a href="/{p["path"][:-5]}" class="card"><span class="tag {p["tag_cls"]}">{p["tag"]}</span><h3>{p["card_title"]}</h3><p>{p["card_desc"]}</p></a>'
+        for p in GAME_PAGES
+    )
+    sitemap_urls.append(
+        render_page(
+            "game/index.html",
+            "게임 가챠 천장·강화 확률 시뮬레이터 모음 | UtilKey",
+            "원신·스타레일·명조·ZZZ·블루 아카이브·니케 가챠 천장 확률 및 RPG 강화 기댓값·억까 비용 계산기.",
+            f"""    <nav class="breadcrumb"><a href="/">홈</a> / <span>게임 확률 도구</span></nav>
+    <h1 class="page-title">게임 가챠·강화 확률 시뮬레이터 ({len(GAME_PAGES)}종)</h1>
+    <p class="page-desc">단순 추측이 아닌 정확한 마르코프 DP와 기하분포 수식으로 뽑기 성공 확률, 천장 과금 예산, 강화 90% 안전 컷을 즉시 계산합니다.</p>
+    <div class="grid-2">{game_cards}</div>""",
+            active_nav="game",
+            lang="ko",
+        )
+    )
+
     # Category Hub: /guides/
     sitemap_urls.append(
         render_page(
@@ -312,14 +349,16 @@ def main():
         )
     )
 
-    # Build individual KR, EN, Tools, Guides pages
+    # Build individual KR, EN, Tools, Game, Guides pages
     for p in KR_PAGES:
         sitemap_urls.append(
             render_page(
                 p["path"],
                 p["title"],
                 p["desc"],
-                p["body"] + f'\n    <article class="article">{p["article"]}\n      <h3>자주 묻는 질문 (FAQ)</h3>\n      {build_faq_html(p["faqs"])}\n    </article>',
+                p["body"]
+                + f'\n    <article class="article">{p["article"]}\n      <h3>자주 묻는 질문 (FAQ)</h3>\n      {build_faq_html(p["faqs"])}\n    </article>'
+                + build_related_html(KR_PAGES, p["path"], "함께 쓰면 좋은 한국 세무·금융 계산기"),
                 active_nav="kr",
                 lang="ko",
                 extra_head='\n  <script src="/assets/kr-calc.js"></script>\n  <script src="/assets/charts.js"></script>',
@@ -334,7 +373,9 @@ def main():
                 p["path"],
                 p["title"],
                 p["desc"],
-                p["body"] + f'\n    <article class="article">{p["article"]}\n      <h3>Frequently Asked Questions</h3>\n      {build_faq_html(p["faqs"])}\n    </article>',
+                p["body"]
+                + f'\n    <article class="article">{p["article"]}\n      <h3>Frequently Asked Questions</h3>\n      {build_faq_html(p["faqs"])}\n    </article>'
+                + build_related_html(EN_PAGES, p["path"], "Related Global Calculators"),
                 active_nav="en",
                 lang="en",
                 extra_head='\n  <script src="/assets/en-calc.js"></script>\n  <script src="/assets/charts.js"></script>',
@@ -349,10 +390,29 @@ def main():
                 p["path"],
                 p["title"],
                 p["desc"],
-                p["body"] + f'\n    <article class="article">{p["article"]}\n      <h3>자주 묻는 질문 (FAQ)</h3>\n      {build_faq_html(p["faqs"])}\n    </article>',
+                p["body"]
+                + f'\n    <article class="article">{p["article"]}\n      <h3>자주 묻는 질문 (FAQ)</h3>\n      {build_faq_html(p["faqs"])}\n    </article>'
+                + build_related_html(TOOL_PAGES, p["path"], "함께 쓰면 좋은 로컬 파일·문서 도구"),
                 active_nav="tools",
                 lang="ko",
                 extra_head='\n  <script src="/assets/browser-tools.js"></script>',
+                extra_scripts=p["script"],
+                json_ld=faq_schema(p["faqs"]),
+            )
+        )
+
+    for p in GAME_PAGES:
+        sitemap_urls.append(
+            render_page(
+                p["path"],
+                p["title"],
+                p["desc"],
+                p["body"]
+                + f'\n    <article class="article">{p["article"]}\n      <h3>자주 묻는 질문 (FAQ)</h3>\n      {build_faq_html(p["faqs"])}\n    </article>'
+                + build_related_html(GAME_PAGES + KR_PAGES[:2], p["path"], "함께 쓰면 좋은 확률·계산 도구"),
+                active_nav="game",
+                lang="ko",
+                extra_head='\n  <script src="/assets/game-calc.js"></script>\n  <script src="/assets/charts.js"></script>',
                 extra_scripts=p["script"],
                 json_ld=faq_schema(p["faqs"]),
             )

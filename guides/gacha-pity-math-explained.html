@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>가챠 소프트 천장(Soft Pity)과 50:50 반천장 확률 원리 총정리 | UtilKey</title>
+  <meta name="description" content="원신·붕괴 스타레일·명조·블루 아카이브의 천장 구조 차이와 소프트 천장 누적 확률 분포를 쉽게 해설합니다." />
+  <meta property="og:site_name" content="UtilKey" />
+  <meta property="og:title" content="가챠 소프트 천장(Soft Pity)과 50:50 반천장 확률 원리 총정리 | UtilKey" />
+  <meta property="og:description" content="원신·붕괴 스타레일·명조·블루 아카이브의 천장 구조 차이와 소프트 천장 누적 확률 분포를 쉽게 해설합니다." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://utilkey.com/guides/gacha-pity-math-explained" />
+  <meta name="google-adsense-account" content="ca-pub-2578674255294079" />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="canonical" href="https://utilkey.com/guides/gacha-pity-math-explained" />
+  <link rel="stylesheet" href="/assets/ui.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2578674255294079" crossorigin="anonymous"></script>
+  <script defer src="/assets/site.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "가챠 소프트 천장(Soft Pity)과 50:50 반천장 확률의 수학적 원리", "description": "원신·붕괴 스타레일·명조·블루 아카이브의 천장 구조 차이와 소프트 천장 누적 확률 분포를 쉽게 해설합니다.", "datePublished": "2026-12-15", "dateModified": "2026-12-15", "author": {"@type": "Organization", "name": "UtilKey Editorial"}}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="brand">
+        <span class="brand-badge">UK</span>
+        <span>
+          <span class="brand-name">UtilKey</span>
+          <span class="brand-sub">Finance · AI · Privacy Tools</span>
+        </span>
+      </a>
+      <nav class="nav-desktop" aria-label="Main navigation">
+        <a href="/" class="nav-link">홈</a>
+        <a href="/kr/" class="nav-link">한국 세무·급여</a>
+        <a href="/en/" class="nav-link">글로벌 AI·SaaS</a>
+        <a href="/tools/" class="nav-link">로컬 파일도구</a>
+        <a href="/game/" class="nav-link">게임 확률</a>
+        <a href="/guides/" class="nav-link active">심층 가이드</a>
+      </nav>
+      <button type="button" id="uk-mobile-btn" class="mobile-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+    <nav id="uk-mobile-nav" class="nav-mobile" aria-label="Mobile navigation">
+      <a href="/" class="">홈</a>
+      <a href="/kr/" class="">한국 세무·급여</a>
+      <a href="/en/" class="">글로벌 AI·SaaS</a>
+      <a href="/tools/" class="">로컬 파일도구</a>
+      <a href="/game/" class="">게임 확률</a>
+      <a href="/guides/" class="active">심층 가이드</a>
+    </nav>
+  </header>
+  <main class="container">
+    <nav class="breadcrumb"><a href="/">홈</a> / <a href="/guides/">심층 가이드</a> / <span>가챠 확률 수학</span></nav>
+    <article class="article" style="margin-top:0;">
+      <div style="font-size:12px;font-weight:700;color:#4338CA;margin-bottom:8px;">게임 확률 분석 · 업데이트 2026-12-15</div>
+      <h1 class="page-title">가챠 소프트 천장(Soft Pity)과 50:50 반천장 확률의 수학적 원리</h1>
+      <p>많은 서브컬처 게임이 표기 기본 확률을 0.6%~0.8%로 안내하지만, 실제 90연까지 꽉 채워 천장을 보는 경우는 극히 드뭅니다. 핵심은 숨겨진 <strong>소프트 천장(Soft Pity) 램프업 구간</strong> 때문입니다.</p>
+      <h2>1. 호요버스형(90천장·50:50) vs 200연 교환형(블루아카·니케) 차이</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>유형</th><th>대표 게임</th><th>소프트 천장</th><th>픽업 확정 최대치</th><th>체감 특징</th></tr></thead>
+          <tbody>
+            <tr><td>소프트 천장 + 50:50</td><td>원신, 스타레일, ZZZ</td><td>74연부터 +6%/회</td><td>최대 180연 (평균 ~94연)</td><td>스택 이월 가능, 반천장 픽뚫 변수가 큼</td></tr>
+            <tr><td>80천장 + 50:50</td><td>명조 (Wuthering Waves)</td><td>66연부터 +7%/회</td><td>최대 160연 (평균 ~81연)</td><td>기본 0.8% + 낮은 천장으로 기대 비용 절감</td></tr>
+            <tr><td>200연 마일리지 교환</td><td>블루 아카이브, 니케</td><td>없음 (고정 확률)</td><td>200연 교환</td><td>픽뚫 리스크 대신 200연 전 조기 획득 편차가 큼</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h2>2. 과금 전 반드시 '90% 컷'으로 예산을 잡아야 하는 이유</h2>
+      <p>0스택 반천장 상태에서 평균 기대 뽑기 수(~94연)만 들고 들어가면 픽뚫이 났을 때 추가 과금 유혹에 빠지기 쉽습니다. 안전하게 픽업 캐릭터를 데려오려면 <strong>확률 90% 구간(원신 기준 약 155연, 명조 기준 약 138연)</strong>을 기준으로 재화를 비축하는 것이 가장 합리적입니다.</p>
+      <div class="callout callout-emerald">
+        <strong>직접 내 스택 입력하기:</strong>
+        <a href="/game/gacha-pity-calculator" style="text-decoration:underline;font-weight:700;">가챠 천장·픽업 확률 계산기</a> ·
+        <a href="/game/enhancement-probability" style="text-decoration:underline;font-weight:700;">RPG 강화 확률 계산기</a>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div style="font-weight:800;color:#0F172A;font-size:14px;">UtilKey (utilkey.com)</div>
+        <p style="margin:4px 0 0;">모든 계산기와 파일 도구는 100% 브라우저 내부에서 동작하며, 입력값과 파일은 외부 서버로 전송되지 않습니다.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/about">소개 · About</a>
+        <a href="/privacy">개인정보처리방침 · Privacy</a>
+        <a href="/terms">이용약관 · Terms</a>
+        <a href="/contact">문의 · Contact</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

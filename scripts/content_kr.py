@@ -1425,7 +1425,7 @@ KR_PAGES = [
         document.getElementById('rv-receipt').innerHTML =
           '<div class="receipt-row"><span>[임의계속] 퇴사 전 월보수 × 3.595% + 장기요양</span><strong>' + fmtKRW(r.volNhis) + ' + ' + fmtKRW(r.volLtc) + ' = ' + fmtKRW(r.volMonthly) + '</strong></div>' +
           '<div class="receipt-row"><span>[지역·소득분] 퇴사 후 월소득 × 7.19%</span><strong>' + fmtKRW(r.regIncomeNhis) + '</strong></div>' +
-          '<div class="receipt-row"><span>[지역·재산분] 과표(' + fmtMan(prop*10000) + ') + 전세30%(' + fmtMan(r.jeonseAssessedMan*10000) + ') − 1억 공제 → ' + r.propPoints + '점</span><strong>' + fmtKRW(r.regPropNhis) + '</strong></div>' +
+          '<div class="receipt-row"><span>[지역·재산분] 과표(' + fmtMan(prop*10000) + ') + 전세30%(' + fmtMan(r.jeonseAssessedMan*10000) + ') − 1억 공제 → ' + r.propPoints + '점 × 211.5원</span><strong>' + fmtKRW(r.regPropNhis) + '</strong></div>' +
           '<div class="receipt-row"><span>[지역·합계] 지역건보료(' + fmtKRW(r.regNhis) + ') + 장기요양(' + fmtKRW(r.regLtc) + ')</span><strong>' + fmtKRW(r.regMonthly) + '</strong></div>' +
           '<div class="receipt-row receipt-total"><span>36개월(3년) 누적 유불리 결론</span><strong>' + sEl.textContent + '</strong></div>';
         UtilCharts.renderBar('chart-rv', [

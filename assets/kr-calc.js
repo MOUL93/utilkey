@@ -341,7 +341,7 @@ function calcRegionalVsVoluntary(prevMonthlySalaryMan, postAnnualIncomeMan, prop
     // Simplified tiered NHIS property score curve matching official 60-grade table
     propPoints = Math.min(2500, Math.round(Math.pow(netPropMan / 100, 0.72) * 26));
   }
-  const regPropNhis = Math.round(propPoints * 208.4);
+  const regPropNhis = Math.round(propPoints * 211.5); // 211.5 KRW per point (2026-2027 frozen statutory rate)
   const regNhis = Math.max(20160, regIncomeNhis + regPropNhis);
   const regLtc = Math.round(regNhis * c.ltcOfNhis);
   const regMonthly = regNhis + regLtc;

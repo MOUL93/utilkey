@@ -16,9 +16,12 @@ window.UTILKEY_CONFIG = {
   document.addEventListener("DOMContentLoaded", function () {
     // Inject clean attribution bar in ?embed=1 mode
     if (document.documentElement.classList.contains("is-embed")) {
+      var isEnEmbed = document.documentElement.lang === "en";
       var credit = document.createElement("div");
       credit.className = "embed-credit";
-      credit.innerHTML = '계산기 제공: <a href="' + location.origin + location.pathname + '" target="_blank" rel="noopener">UtilKey (' + location.host + ') — 전체 해설·가이드 보기 ↗</a>';
+      credit.innerHTML = isEnEmbed
+        ? 'Powered by <a href="' + location.origin + location.pathname + '" target="_blank" rel="noopener">UtilKey (' + location.host + ') — Full Guide &amp; Breakdown ↗</a>'
+        : '계산기 제공: <a href="' + location.origin + location.pathname + '" target="_blank" rel="noopener">UtilKey (' + location.host + ') — 전체 해설·가이드 보기 ↗</a>';
       var main = document.querySelector("main.container");
       if (main) main.appendChild(credit);
     }
@@ -180,19 +183,21 @@ window.UtilShare = (function () {
   }
 
   function bindBar(opts) {
+    var isEn = document.documentElement.lang === "en";
     var linkBtn = document.getElementById("uk-copy-link");
     var sumBtn = document.getElementById("uk-copy-summary");
     if (linkBtn) {
       linkBtn.addEventListener("click", function () {
         if (opts && opts.onBeforeCopy) opts.onBeforeCopy();
-        copyText(location.href, linkBtn, "✓ 조건 링크 복사됨");
+        copyText(location.href, linkBtn, isEn ? "✓ Link Copied" : "✓ 조건 링크 복사됨");
       });
     }
     if (sumBtn && opts && typeof opts.getSummary === "function") {
       sumBtn.addEventListener("click", function () {
         if (opts.onBeforeCopy) opts.onBeforeCopy();
         var body = opts.getSummary();
-        copyText(body + "\n상세 계산: " + location.href, sumBtn, "✓ 요약 텍스트 복사됨");
+        var suffix = isEn ? "\nFull Calculator: " : "\n상세 계산: ";
+        copyText(body + suffix + location.href, sumBtn, isEn ? "✓ Summary Copied" : "✓ 요약 텍스트 복사됨");
       });
     }
     // Auto-inject 1-click blog iframe embed button into every share-bar
@@ -202,16 +207,18 @@ window.UtilShare = (function () {
       embBtn.type = "button";
       embBtn.id = "uk-copy-embed";
       embBtn.className = "btn btn-secondary btn-sm";
-      embBtn.textContent = "블로그 퍼가기 (HTML)";
+      embBtn.textContent = isEn ? "Embed Widget (HTML)" : "블로그 퍼가기 (HTML)";
       embBtn.addEventListener("click", function () {
         var cleanUrl = location.origin + location.pathname;
-        var title = (document.querySelector("h1.page-title")?.textContent || "UtilKey 계산기").trim();
+        var fallbackTitle = isEn ? "UtilKey Calculator" : "UtilKey 계산기";
+        var title = (document.querySelector("h1.page-title")?.textContent || fallbackTitle).trim();
+        var creditPrefix = isEn ? "Calculator by " : "계산기 제공: ";
         var snippet =
           '<iframe src="' + cleanUrl + '?embed=1" title="' + title.replace(/"/g, "") +
           '" style="width:100%;min-height:680px;border:1px solid #E5E7EB;border-radius:14px;" loading="lazy"></iframe>\n' +
-          '<p style="font-size:12px;color:#6B7280;margin:6px 0 0;">계산기 제공: <a href="' + cleanUrl +
+          '<p style="font-size:12px;color:#6B7280;margin:6px 0 0;">' + creditPrefix + '<a href="' + cleanUrl +
           '" target="_blank" rel="noopener">' + title + ' (UtilKey)</a></p>';
-        copyText(snippet, embBtn, "✓ 임베드 HTML 복사됨");
+        copyText(snippet, embBtn, isEn ? "✓ Embed HTML Copied" : "✓ 임베드 HTML 복사됨");
       });
       actions.appendChild(embBtn);
     }

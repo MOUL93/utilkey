@@ -7,7 +7,7 @@ from datetime import date
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE_URL = "https://utilkey.com"
 ADSENSE_ID = "ca-pub-2578674255294079"
-TODAY = "2026-12-15"
+TODAY = "2026-12-16"
 
 
 def render_page(
@@ -148,9 +148,9 @@ def render_page(
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="alternate" type="application/rss+xml" title="UtilKey Feed" href="{BASE_URL}/rss.xml" />
   <link rel="canonical" href="{canonical}" />
-  <link rel="stylesheet" href="/assets/ui.css?v=20261215f" />
+  <link rel="stylesheet" href="/assets/ui.css?v=20261216" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_ID}" crossorigin="anonymous"></script>
-  <script src="/assets/site.js?v=20261215f"></script>{extra_head}{ld_tag}
+  <script src="/assets/site.js?v=20261216"></script>{extra_head}{ld_tag}
 </head>
 <body>
   <header class="site-header">
@@ -537,7 +537,7 @@ def main():
                 + build_related_html(KR_PAGES, p["path"], "함께 쓰면 좋은 한국 세무·금융 계산기"),
                 active_nav="kr",
                 lang="ko",
-                extra_head='\n  <script src="/assets/kr-calc.js?v=20261215d"></script>\n  <script src="/assets/charts.js?v=20261215d"></script>',
+                extra_head='\n  <script src="/assets/kr-calc.js?v=20261216"></script>\n  <script src="/assets/charts.js?v=20261216"></script>',
                 extra_scripts=p["script"],
                 json_ld=tool_graph_schema(p["card_title"], p["desc"], url, "FinanceApplication", "한국 세무·급여", "/kr/", p["faqs"]),
             )
@@ -555,7 +555,7 @@ def main():
                 + build_related_html(EN_PAGES, p["path"], "Related Global Calculators"),
                 active_nav="en",
                 lang="en",
-                extra_head='\n  <script src="/assets/en-calc.js?v=20261215d"></script>\n  <script src="/assets/charts.js?v=20261215d"></script>',
+                extra_head='\n  <script src="/assets/en-calc.js?v=20261216"></script>\n  <script src="/assets/charts.js?v=20261216"></script>',
                 extra_scripts=p["script"],
                 json_ld=tool_graph_schema(p["card_title"], p["desc"], url, "FinanceApplication", "Global AI & SaaS", "/en/", p["faqs"]),
             )
@@ -573,7 +573,7 @@ def main():
                 + build_related_html(TOOL_PAGES, p["path"], "함께 쓰면 좋은 로컬 파일·문서 도구"),
                 active_nav="tools",
                 lang="ko",
-                extra_head='\n  <script src="/assets/browser-tools.js?v=20261215d"></script>',
+                extra_head='\n  <script src="/assets/browser-tools.js?v=20261216"></script>',
                 extra_scripts=p["script"],
                 json_ld=tool_graph_schema(p["card_title"], p["desc"], url, "UtilitiesApplication", "로컬 파일 도구", "/tools/", p["faqs"]),
             )
@@ -591,7 +591,7 @@ def main():
                 + build_related_html(GAME_PAGES + KR_PAGES[:2], p["path"], "함께 쓰면 좋은 확률·계산 도구"),
                 active_nav="game",
                 lang="ko",
-                extra_head='\n  <script src="/assets/game-calc.js?v=20261215d"></script>\n  <script src="/assets/charts.js?v=20261215d"></script>',
+                extra_head='\n  <script src="/assets/game-calc.js?v=20261216"></script>\n  <script src="/assets/charts.js?v=20261216"></script>',
                 extra_scripts=p["script"],
                 json_ld=tool_graph_schema(p["card_title"], p["desc"], url, "GameApplication", "게임 확률 도구", "/game/", p["faqs"]),
             )
@@ -841,21 +841,6 @@ def main():
     for p in GAME_PAGES:
         llms_lines.append(f'- [{p["card_title"]}]({BASE_URL}/{p["path"][:-5]}): {p["card_desc"]}')
     llms_lines += ["", "## Deep Guides & Methodology (/guides/)"]
-    for p in PROGRAMMATIC_PAGES:
-        url = BASE_URL + "/" + p["path"][:-5]
-        faq_block = f'\n    <article class="article"><h3>자주 묻는 질문 (FAQ)</h3>{build_faq_html(p["faqs"])}</article>' if p.get("faqs") else ""
-        sitemap_urls.append(
-            render_page(
-                p["path"],
-                p["title"],
-                p["desc"],
-                p["body"] + faq_block,
-                active_nav="kr",
-                lang="ko",
-                json_ld=tool_graph_schema(p["card_title"], p["desc"], url, "FinanceApplication", "한국 세무·급여", "/kr/", p["faqs"]),
-            )
-        )
-
     for g in GUIDE_PAGES:
         llms_lines.append(f'- [{g["card_title"]}]({BASE_URL}/{g["path"][:-5]}): {g["card_desc"]}')
     with open(os.path.join(ROOT, "llms.txt"), "w", encoding="utf-8") as f:
@@ -869,7 +854,7 @@ def main():
     for p in KR_PAGES + EN_PAGES + TOOL_PAGES + GAME_PAGES + GUIDE_PAGES:
         link = f'{BASE_URL}/{p["path"][:-5]}'
         rss_items.append(
-            f"    <item>\n      <title>{xml_esc(p['card_title'])}</title>\n      <link>{link}</link>\n      <guid>{link}</guid>\n      <description>{xml_esc(p['card_desc'])}</description>\n      <pubDate>Tue, 15 Dec 2026 12:00:00 +0900</pubDate>\n    </item>"
+            f"    <item>\n      <title>{xml_esc(p['card_title'])}</title>\n      <link>{link}</link>\n      <guid>{link}</guid>\n      <description>{xml_esc(p['card_desc'])}</description>\n      <pubDate>Wed, 16 Dec 2026 00:15:00 +0900</pubDate>\n    </item>"
         )
     rss_xml = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -877,7 +862,7 @@ def main():
         '    <title>UtilKey — Finance, AI &amp; Privacy Web Tools</title>\n'
         f'    <link>{BASE_URL}/</link>\n'
         '    <description>2026-2027 Korean tax/wage/real-estate calculators, global AI/SaaS/US finance tools, and 100% local browser utilities.</description>\n'
-        f'    <lastBuildDate>Tue, 15 Dec 2026 12:00:00 +0900</lastBuildDate>\n'
+        f'    <lastBuildDate>Wed, 16 Dec 2026 00:15:00 +0900</lastBuildDate>\n'
         + "\n".join(rss_items)
         + "\n  </channel>\n</rss>\n"
     )

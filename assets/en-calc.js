@@ -1,13 +1,17 @@
 // UtilKey Global English Calculators: AI API Cost, Creator Revenue, US Freelance Rate
 
+// Verified Dec 2026 standard API pricing (USD per 1M tokens)
 const LLM_MODELS = [
-  { id: "gpt-4o-mini", name: "GPT-4o mini / Flash tier", provider: "OpenAI", inputPer1M: 0.15, outputPer1M: 0.60, color: "#10B981" },
-  { id: "gemini-flash", name: "Gemini 2.5 Flash", provider: "Google", inputPer1M: 0.15, outputPer1M: 0.60, color: "#3B82F6" },
-  { id: "deepseek-v3", name: "DeepSeek V3 / Chat", provider: "DeepSeek", inputPer1M: 0.27, outputPer1M: 1.10, color: "#6366F1" },
-  { id: "claude-haiku", name: "Claude 3.5 Haiku", provider: "Anthropic", inputPer1M: 0.80, outputPer1M: 4.00, color: "#F59E0B" },
-  { id: "gemini-pro", name: "Gemini 2.5 Pro", provider: "Google", inputPer1M: 1.25, outputPer1M: 10.00, color: "#2563EB" },
-  { id: "gpt-4o", name: "GPT-4o / Standard Pro", provider: "OpenAI", inputPer1M: 2.50, outputPer1M: 10.00, color: "#0F172A" },
-  { id: "claude-sonnet", name: "Claude Sonnet 4", provider: "Anthropic", inputPer1M: 3.00, outputPer1M: 15.00, color: "#D97706" }
+  { id: "gpt-6-luna", name: "GPT-6 Luna", provider: "OpenAI", inputPer1M: 0.10, cachedInPer1M: 0.01, outputPer1M: 0.50, color: "#10B981", tier: "Ultra-Budget" },
+  { id: "claude-haiku-5.5", name: "Claude Haiku 5.5", provider: "Anthropic", inputPer1M: 0.10, cachedInPer1M: 0.01, outputPer1M: 0.50, color: "#F59E0B", tier: "Ultra-Budget" },
+  { id: "deepseek-v4.1-offpeak", name: "DeepSeek V4.1-Flash (Off-Peak)", provider: "DeepSeek", inputPer1M: 0.15, cachedInPer1M: 0.003, outputPer1M: 0.60, color: "#6366F1", tier: "Budget" },
+  { id: "deepseek-v4.1-peak", name: "DeepSeek V4.1-Flash (Peak)", provider: "DeepSeek", inputPer1M: 0.30, cachedInPer1M: 0.03, outputPer1M: 1.20, color: "#4F46E5", tier: "Budget" },
+  { id: "gemini-3.8-flash", name: "Gemini 3.8 Flash", provider: "Google", inputPer1M: 0.75, cachedInPer1M: 0.075, outputPer1M: 3.75, color: "#3B82F6", tier: "Fast Workhorse" },
+  { id: "gpt-6.2-sol", name: "GPT-6.2 Sol", provider: "OpenAI", inputPer1M: 2.00, cachedInPer1M: 0.10, outputPer1M: 10.00, color: "#0F172A", tier: "Flagship" },
+  { id: "claude-sonnet-5.5", name: "Claude Sonnet 5.5", provider: "Anthropic", inputPer1M: 2.00, cachedInPer1M: 0.20, outputPer1M: 10.00, color: "#D97706", tier: "Flagship" },
+  { id: "gemini-4-carbon", name: "Gemini 4 Carbon", provider: "Google", inputPer1M: 4.00, cachedInPer1M: 0.20, outputPer1M: 20.00, color: "#2563EB", tier: "Frontier" },
+  { id: "claude-opus-5.5", name: "Claude Opus 5.5", provider: "Anthropic", inputPer1M: 4.00, cachedInPer1M: 0.40, outputPer1M: 20.00, color: "#B45309", tier: "Frontier" },
+  { id: "gpt-6.2-astra", name: "GPT-6.2 Astra", provider: "OpenAI", inputPer1M: 8.00, cachedInPer1M: 0.40, outputPer1M: 40.00, color: "#DC2626", tier: "Max Reasoning" }
 ];
 
 function fmtUSD(n) {
@@ -16,38 +20,62 @@ function fmtUSD(n) {
   return "$" + num.toFixed(2);
 }
 
-// 1. LLM API Monthly Cost Calculator
-function calcAiApiCost(dailyRequests, avgInputTokens, avgOutputTokens, cacheHitPct) {
+// 1. LLM API Monthly Cost Calculator (with Prompt Caching, Batch API 50% OFF, and Custom Model)
+function calcAiApiCost(dailyRequests, avgInputTokens, avgOutputTokens, cacheHitPct, useBatchApi, customModel) {
   const reqMonth = Math.max(0, dailyRequests) * 30;
   const totalInM = (reqMonth * Math.max(0, avgInputTokens)) / 1e6;
   const totalOutM = (reqMonth * Math.max(0, avgOutputTokens)) / 1e6;
   const cacheRate = Math.min(90, Math.max(0, cacheHitPct)) / 100;
-  // Prompt caching typically discounts cached input tokens by ~75%
-  const effectiveInFactor = 1 - cacheRate * 0.75;
+  const batchFactor = useBatchApi ? 0.5 : 1.0;
 
-  const breakdown = LLM_MODELS.map(function (m) {
-    const inputCost = totalInM * effectiveInFactor * m.inputPer1M;
-    const outputCost = totalOutM * m.outputPer1M;
+  function calcModel(m) {
+    const cachedRate = (typeof m.cachedInPer1M === "number") ? m.cachedInPer1M : (m.inputPer1M * 0.25);
+    const inputCost = (totalInM * (1 - cacheRate) * m.inputPer1M + totalInM * cacheRate * cachedRate) * batchFactor;
+    const outputCost = totalOutM * m.outputPer1M * batchFactor;
     const monthly = inputCost + outputCost;
     return {
       id: m.id,
       name: m.name,
       provider: m.provider,
+      tier: m.tier || "Custom",
+      inputPer1M: m.inputPer1M,
+      cachedInPer1M: cachedRate,
+      outputPer1M: m.outputPer1M,
       color: m.color,
       inputCost: inputCost,
       outputCost: outputCost,
       monthly: monthly,
       annual: monthly * 12
     };
-  });
+  }
+
+  const breakdown = LLM_MODELS.map(calcModel);
+
+  let custom = null;
+  if (customModel && (Number(customModel.inputPer1M) > 0 || Number(customModel.outputPer1M) > 0)) {
+    const cIn = Math.max(0, Number(customModel.inputPer1M) || 0);
+    const cOut = Math.max(0, Number(customModel.outputPer1M) || 0);
+    custom = calcModel({
+      id: "custom-model",
+      name: customModel.name || "Custom Model",
+      provider: "Custom",
+      tier: "Custom",
+      inputPer1M: cIn,
+      cachedInPer1M: cIn * 0.25,
+      outputPer1M: cOut,
+      color: "#7C3AED"
+    });
+  }
 
   const cheapest = breakdown.reduce(function (a, b) { return a.monthly < b.monthly ? a : b; });
-  const frontier = breakdown[breakdown.length - 1];
+  const frontier = breakdown.reduce(function (a, b) { return a.monthly > b.monthly ? a : b; });
   return {
     reqMonth: reqMonth,
     totalInM: totalInM,
     totalOutM: totalOutM,
+    useBatchApi: !!useBatchApi,
     breakdown: breakdown,
+    custom: custom,
     cheapest: cheapest,
     frontier: frontier,
     potentialSavingsMonthly: Math.max(0, frontier.monthly - cheapest.monthly)

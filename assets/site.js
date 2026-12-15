@@ -61,6 +61,21 @@ window.UTILKEY_CONFIG = {
       });
     });
 
+    // Live offline proof badge (Privacy local tools)
+    var offBadge = document.getElementById("uk-offline-badge");
+    if (offBadge) {
+      function updateOnlineBadge() {
+        if (navigator.onLine) {
+          offBadge.innerHTML = '<span class="live-dot"></span>로컬 엔진 준비 완료 · 서버 전송 <strong>0 Bytes</strong> (지금 와이파이를 꺼도 작동합니다)';
+        } else {
+          offBadge.innerHTML = '<span class="live-dot"></span>오프라인 모드 확인됨 · 인터넷 없이도 <strong>100% 정상 작동 중</strong>';
+        }
+      }
+      updateOnlineBadge();
+      window.addEventListener("online", updateOnlineBadge);
+      window.addEventListener("offline", updateOnlineBadge);
+    }
+
     // Optional manual ad slots (script tag is already statically placed in <head>)
     var cfg = window.UTILKEY_CONFIG;
     if (cfg.ADSENSE_CLIENT_ID) {
@@ -78,4 +93,95 @@ window.UTILKEY_CONFIG = {
       });
     }
   });
+})();
+
+// Global URL Query Sync & 1-Click Share Helper
+window.UtilShare = (function () {
+  function copyText(text, btn, okText) {
+    function done() {
+      if (!btn) return;
+      if (!btn.dataset.origLabel) btn.dataset.origLabel = btn.textContent;
+      btn.textContent = okText || "✓ 복사 완료";
+      btn.classList.add("is-copied");
+      clearTimeout(btn._copyTimer);
+      btn._copyTimer = setTimeout(function () {
+        btn.textContent = btn.dataset.origLabel;
+        btn.classList.remove("is-copied");
+      }, 1800);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else {
+      fallback();
+    }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      done();
+    }
+  }
+
+  function hydrate(ids) {
+    if (!location.search || !ids || !ids.length) return;
+    var params = new URLSearchParams(location.search);
+    ids.forEach(function (id) {
+      if (!params.has(id)) return;
+      var el = document.getElementById(id);
+      if (!el) return;
+      var val = params.get(id);
+      if (el.type === "checkbox") {
+        el.checked = (val === "1" || val === "true");
+      } else {
+        el.value = val;
+      }
+    });
+  }
+
+  function sync(ids, extra) {
+    if (!history.replaceState || !ids || !ids.length) return;
+    var params = new URLSearchParams();
+    ids.forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      if (el.type === "checkbox") {
+        params.set(id, el.checked ? "1" : "0");
+      } else if (el.value !== "") {
+        params.set(id, el.value);
+      }
+    });
+    if (extra) {
+      Object.keys(extra).forEach(function (k) {
+        if (extra[k] != null && extra[k] !== "") params.set(k, String(extra[k]));
+      });
+    }
+    var qs = params.toString();
+    var nextUrl = location.pathname + (qs ? "?" + qs : "");
+    try { history.replaceState(null, "", nextUrl); } catch (e) {}
+  }
+
+  function bindBar(opts) {
+    var linkBtn = document.getElementById("uk-copy-link");
+    var sumBtn = document.getElementById("uk-copy-summary");
+    if (linkBtn) {
+      linkBtn.addEventListener("click", function () {
+        if (opts && opts.onBeforeCopy) opts.onBeforeCopy();
+        copyText(location.href, linkBtn, "✓ 조건 링크 복사됨");
+      });
+    }
+    if (sumBtn && opts && typeof opts.getSummary === "function") {
+      sumBtn.addEventListener("click", function () {
+        if (opts.onBeforeCopy) opts.onBeforeCopy();
+        var body = opts.getSummary();
+        copyText(body + "\n상세 계산: " + location.href, sumBtn, "✓ 요약 텍스트 복사됨");
+      });
+    }
+  }
+
+  return { hydrate: hydrate, sync: sync, copyText: copyText, bindBar: bindBar };
 })();

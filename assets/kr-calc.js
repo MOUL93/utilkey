@@ -308,19 +308,34 @@ function calcYearEndCard(annualSalaryMan, creditCardMan, debitCashMan, marketTra
   };
 }
 
+// Helper: Estimate property tax base (과세표준) from market price (시세 × 70% 공시가 × 60% 공정시장가액비율 ≈ 42%)
+function estimatePropertyTaxBaseMan(marketPriceMan) {
+  return Math.round(Math.max(0, marketPriceMan) * 0.70 * 0.60);
+}
+
+// Helper: Korean mortgage stamp duty (인지세 본인 50% 부담액, 원)
+function estimateStampDutyHalfWon(balanceMan) {
+  const won = Math.max(0, balanceMan) * 10000;
+  if (won <= 50000000) return 0;
+  if (won <= 100000000) return 35000;
+  if (won <= 1000000000) return 75000;
+  return 175000;
+}
+
 // 8. Regional NHIS vs Voluntary Continuation (36 months) after Resignation (2026 / 2027)
-function calcRegionalVsVoluntary(prevMonthlySalaryMan, postAnnualIncomeMan, propertyTaxBaseMan, year) {
+function calcRegionalVsVoluntary(prevMonthlySalaryMan, postAnnualIncomeMan, propertyTaxBaseMan, year, jeonseDepositMan) {
   const c = KR_RATES[year] || KR_RATES[2027];
   // Voluntary continuation: same employee-share NHIS + LTC as last 12-month avg salary
   const volNhis = Math.round(Math.max(0, prevMonthlySalaryMan) * 10000 * c.nhisEmpRate);
   const volLtc = Math.round(volNhis * c.ltcOfNhis);
   const volMonthly = volNhis + volLtc;
 
-  // Regional NHIS (2024+ reform: car score abolished, 100M KRW basic property deduction)
+  // Regional NHIS (2024+ reform: car score abolished, 100M KRW basic property deduction, jeonse deposit 30% assessed)
   const monthlyIncome = (Math.max(0, postAnnualIncomeMan) * 10000) / 12;
   const regIncomeNhis = Math.round(monthlyIncome * c.nhisRate);
-  // Property score approximation (tax base minus 100M deduction; ~208.4 KRW per point, rough bracket model)
-  const netPropMan = Math.max(0, propertyTaxBaseMan - 10000);
+  const jeonseAssessedMan = Math.round(Math.max(0, jeonseDepositMan || 0) * 0.30);
+  const totalPropBaseMan = Math.max(0, propertyTaxBaseMan) + jeonseAssessedMan;
+  const netPropMan = Math.max(0, totalPropBaseMan - 10000);
   let propPoints = 0;
   if (netPropMan > 0) {
     // Simplified tiered NHIS property score curve matching official 60-grade table
@@ -334,42 +349,62 @@ function calcRegionalVsVoluntary(prevMonthlySalaryMan, postAnnualIncomeMan, prop
   const monthlySavings = regMonthly - volMonthly; // positive = voluntary cheaper
   return {
     year: c.year,
-    volMonthly,
-    regMonthly,
-    regIncomeNhis,
-    regPropNhis,
+    volNhis, volLtc, volMonthly,
+    regNhis, regLtc, regMonthly,
+    regIncomeNhis, regPropNhis,
+    jeonseAssessedMan, totalPropBaseMan, netPropMan, propPoints,
     monthlySavings,
     savings36m: monthlySavings * 36,
     betterOption: volMonthly < regMonthly ? "voluntary" : "regional"
   };
 }
 
-// 9. Loan Refinance Break-Even Calculator (Mortgage / Credit Loan)
-function calcLoanRefinance(balanceMan, currentRatePct, newRatePct, remainMonths, prepaymentFeePct) {
+// 9. Loan Refinance Break-Even Calculator (Mortgage / Credit Loan, 3 Repayment Types + Extra Costs)
+function calcLoanRefinance(balanceMan, currentRatePct, newRatePct, remainMonths, prepaymentFeePct, repaymentType, extraSwitchCostMan) {
   const P = Math.max(100, balanceMan) * 10000;
   const n = Math.max(6, Math.round(remainMonths));
   const r1 = Math.max(0.1, currentRatePct) / 100 / 12;
   const r2 = Math.max(0.1, newRatePct) / 100 / 12;
+  const mode = repaymentType || "equal_pmt";
 
-  function pmt(principal, r, months) {
+  function calcSchedule(principal, r, months, type) {
+    if (type === "equal_principal") {
+      const totalInterest = Math.round(principal * r * (months + 1) / 2);
+      const firstPmt = Math.round(principal / months + principal * r);
+      const avgPmt = Math.round((principal + totalInterest) / months);
+      return { pmt: avgPmt, firstPmt, totalInterest };
+    }
+    if (type === "bullet") {
+      const monthlyInt = Math.round(principal * r);
+      return { pmt: monthlyInt, firstPmt: monthlyInt, totalInterest: monthlyInt * months };
+    }
     const f = Math.pow(1 + r, months);
-    return (principal * r * f) / (f - 1);
+    const pmt = Math.round((principal * r * f) / (f - 1));
+    return { pmt, firstPmt: pmt, totalInterest: Math.max(0, pmt * months - principal) };
   }
 
-  const pmtOld = Math.round(pmt(P, r1, n));
-  const pmtNew = Math.round(pmt(P, r2, n));
+  const oldS = calcSchedule(P, r1, n, mode);
+  const newS = calcSchedule(P, r2, n, mode);
+  const pmtOld = oldS.pmt;
+  const pmtNew = newS.pmt;
   const monthlySaving = pmtOld - pmtNew;
-  const totalInterestOld = Math.max(0, pmtOld * n - P);
-  const totalInterestNew = Math.max(0, pmtNew * n - P);
+  const totalInterestOld = oldS.totalInterest;
+  const totalInterestNew = newS.totalInterest;
   const grossInterestSaving = totalInterestOld - totalInterestNew;
   const switchFee = Math.round(P * (Math.max(0, prepaymentFeePct) / 100));
-  const netSaving = grossInterestSaving - switchFee;
-  const breakEvenMonths = monthlySaving > 0 ? Math.ceil(switchFee / monthlySaving) : Infinity;
+  const extraSwitchCost = Math.round(Math.max(0, extraSwitchCostMan || 0) * 10000);
+  const totalSwitchCost = switchFee + extraSwitchCost;
+  const netSaving = grossInterestSaving - totalSwitchCost;
+  const avgMonthlyIntSaving = grossInterestSaving / n;
+  const breakEvenMonths = avgMonthlyIntSaving > 0 ? Math.ceil(totalSwitchCost / avgMonthlyIntSaving) : Infinity;
 
   return {
-    pmtOld, pmtNew, monthlySaving,
+    repaymentType: mode,
+    pmtOld, pmtNew,
+    firstPmtOld: oldS.firstPmt, firstPmtNew: newS.firstPmt,
+    monthlySaving,
     totalInterestOld, totalInterestNew,
-    grossInterestSaving, switchFee, netSaving,
+    grossInterestSaving, switchFee, extraSwitchCost, totalSwitchCost, netSaving,
     breakEvenMonths,
     isWorthIt: netSaving > 0
   };
@@ -506,12 +541,151 @@ function calcSubscriptionScore(homelessYears, dependents, accountYears, spouseAc
   return { homelessPts, depPts, accPts: finalAccPts, spouseBonus, total, tier };
 }
 
+// 13. NHIS Dependent Eligibility Diagnostic & Regional Conversion Estimator (2026-2027)
+function calcNhisDependent(opts) {
+  const o = opts || {};
+  const year = o.year || 2027;
+  const wagePensionOtherMan = Math.max(0, +o.wagePensionOtherMan || 0);
+  const finIncomeMan = Math.max(0, +o.finIncomeMan || 0);
+  const bizIncomeMan = Math.max(0, +o.bizIncomeMan || 0);
+  const hasBizReg = !!o.hasBizReg;
+  const hasHousingRent = !!o.hasHousingRent;
+  const propTaxBaseMan = Math.max(0, +o.propTaxBaseMan || 0);
+  const jeonseDepositMan = Math.max(0, +o.jeonseDepositMan || 0);
+
+  // Financial income > 10M KRW -> FULL amount counted; <= 10M -> 0 counted
+  const countedFinMan = finIncomeMan > 1000 ? finIncomeMan : 0;
+  const totalIncomeMan = wagePensionOtherMan + countedFinMan + bizIncomeMan;
+
+  const reasons = [];
+  const warnings = [];
+  let incomeLimitMan = 2000;
+
+  if (propTaxBaseMan > 90000) {
+    reasons.push("재산세 과세표준이 9억 원을 초과하여 소득과 무관하게 피부양자에서 탈락합니다.");
+    incomeLimitMan = 0;
+  } else if (propTaxBaseMan > 54000) {
+    incomeLimitMan = 1000;
+    if (totalIncomeMan > 1000) {
+      reasons.push("재산세 과세표준 5.4억~9억 구간에서는 합산 연소득 1,000만 원 초과 시 탈락합니다.");
+    } else {
+      warnings.push("재산세 과표 5.4억~9억 구간이므로 연소득 1,000만 원을 넘기지 않도록 관리해야 합니다.");
+    }
+  } else if (totalIncomeMan > 2000) {
+    reasons.push("연간 합산 소득(" + totalIncomeMan.toLocaleString() + "만 원)이 2,000만 원을 초과하여 탈락합니다.");
+  }
+
+  if (hasHousingRent && bizIncomeMan > 0) {
+    reasons.push("주택임대소득이 발생하면 사업자등록 여부와 무관하게 피부양자 자격이 상실됩니다.");
+  } else if (hasBizReg && bizIncomeMan > 0) {
+    reasons.push("사업자등록 보유 상태에서 연간 사업소득금액이 1원 이상 발생하여 즉시 탈락합니다.");
+  } else if (!hasBizReg && bizIncomeMan > 500) {
+    reasons.push("사업자 미등록 프리랜서 사업소득금액(" + bizIncomeMan.toLocaleString() + "만 원)이 500만 원을 초과하여 탈락합니다.");
+  }
+
+  if (finIncomeMan > 800 && finIncomeMan <= 1000) {
+    warnings.push("이자·배당 금융소득이 1,000만 원을 1원이라도 넘으면 전액(1,001만 원 전체)이 합산 소득에 포함됩니다.");
+  }
+  if (totalIncomeMan > 0 && incomeLimitMan > 0 && totalIncomeMan >= incomeLimitMan * 0.85 && totalIncomeMan <= incomeLimitMan) {
+    warnings.push("소득 상한(" + incomeLimitMan.toLocaleString() + "만 원)의 85% 이상에 근접해 있어 추가 이자·배당·연금 인상에 주의해야 합니다.");
+  }
+
+  const eligible = reasons.length === 0;
+  const regSim = calcRegionalVsVoluntary(0, totalIncomeMan, propTaxBaseMan, year, jeonseDepositMan);
+
+  return {
+    year: regSim.year,
+    eligible,
+    reasons,
+    warnings,
+    countedFinMan,
+    totalIncomeMan,
+    incomeLimitMan,
+    propTaxBaseMan,
+    jeonseAssessedMan: regSim.jeonseAssessedMan,
+    totalPropBaseMan: regSim.totalPropBaseMan,
+    estRegionalNhis: regSim.regNhis,
+    estRegionalLtc: regSim.regLtc,
+    estRegionalMonthly: regSim.regMonthly,
+    estRegionalAnnual: regSim.regMonthly * 12,
+    regIncomeNhis: regSim.regIncomeNhis,
+    regPropNhis: regSim.regPropNhis
+  };
+}
+
+// 14. Stress DSR Stage 3 Mortgage Maximum Loan Limit Calculator (2025-2026 FSC Rules)
+function calcStressDsr(opts) {
+  const o = opts || {};
+  const annualIncomeWon = Math.max(1000, +o.annualIncomeMan || 6000) * 10000;
+  const existingAnnualDebtWon = Math.max(0, +o.existingAnnualDebtMan || 0) * 10000;
+  const region = o.region || "metro";          // metro (1.50%), metro_strict (3.00%), non_metro (0.75%)
+  const rateType = o.rateType || "mixed_5y";   // variable (100%), mixed_5y (80%), periodic_5y (40%), fixed (0%)
+  const baseRatePct = Math.max(1.0, Math.min(15.0, +o.baseRatePct || 4.2));
+  const termYears = Math.max(5, Math.min(40, Math.round(+o.termYears || 30)));
+  const bankTier = o.bankTier || "tier1";      // tier1 (40%), tier2 (50%)
+
+  const REGION_STRESS = { metro: 1.50, metro_strict: 3.00, non_metro: 0.75 };
+  const TYPE_MULT = { variable: 1.00, mixed_5y: 0.80, periodic_5y: 0.40, fixed: 0.00 };
+
+  const baseStressPct = REGION_STRESS[region] != null ? REGION_STRESS[region] : 1.50;
+  const typeMult = TYPE_MULT[rateType] != null ? TYPE_MULT[rateType] : 0.80;
+  const appliedStressPct = +(baseStressPct * typeMult).toFixed(2);
+  const effectiveStressRatePct = +(baseRatePct + appliedStressPct).toFixed(2);
+  const dsrCapPct = bankTier === "tier2" ? 50 : 40;
+
+  const annualDsrBudgetWon = Math.round(annualIncomeWon * (dsrCapPct / 100));
+  const remainAnnualBudgetWon = Math.max(0, annualDsrBudgetWon - existingAnnualDebtWon);
+  const remainMonthlyBudgetWon = remainAnnualBudgetWon / 12;
+  const months = termYears * 12;
+
+  function maxPrincipalFromMonthly(monthlyBudget, annualRatePct, n) {
+    if (monthlyBudget <= 0) return 0;
+    const r = annualRatePct / 100 / 12;
+    if (r <= 0) return Math.round(monthlyBudget * n);
+    return Math.round(monthlyBudget * (1 - Math.pow(1 + r, -n)) / r);
+  }
+  function monthlyPmt(principal, annualRatePct, n) {
+    if (principal <= 0) return 0;
+    const r = annualRatePct / 100 / 12;
+    const f = Math.pow(1 + r, n);
+    return Math.round((principal * r * f) / (f - 1));
+  }
+
+  const maxLoanNoStress = maxPrincipalFromMonthly(remainMonthlyBudgetWon, baseRatePct, months);
+  const maxLoanWithStress = maxPrincipalFromMonthly(remainMonthlyBudgetWon, effectiveStressRatePct, months);
+  const loanReduction = Math.max(0, maxLoanNoStress - maxLoanWithStress);
+  const reductionPct = maxLoanNoStress > 0 ? (loanReduction / maxLoanNoStress) * 100 : 0;
+
+  // Compare all 4 rate types under same user profile for side-by-side chart
+  const byType = {
+    variable: maxPrincipalFromMonthly(remainMonthlyBudgetWon, baseRatePct + baseStressPct * 1.0, months),
+    mixed_5y: maxPrincipalFromMonthly(remainMonthlyBudgetWon, baseRatePct + baseStressPct * 0.8, months),
+    periodic_5y: maxPrincipalFromMonthly(remainMonthlyBudgetWon, baseRatePct + baseStressPct * 0.4, months),
+    fixed: maxLoanNoStress
+  };
+
+  return {
+    annualIncomeWon, existingAnnualDebtWon,
+    region, rateType, baseRatePct, termYears, bankTier,
+    baseStressPct, typeMultPct: Math.round(typeMult * 100),
+    appliedStressPct, effectiveStressRatePct, dsrCapPct,
+    annualDsrBudgetWon, remainAnnualBudgetWon,
+    maxLoanNoStress, maxLoanWithStress, loanReduction,
+    reductionPct: +reductionPct.toFixed(1),
+    monthlyPmtActual: monthlyPmt(maxLoanWithStress, baseRatePct, months),
+    monthlyPmtStressed: Math.round(remainMonthlyBudgetWon),
+    byType
+  };
+}
+
 if (typeof module !== "undefined" && module.exports) {
   module.exports = {
     KR_RATES, fmtKRW, fmtMan, calcProgressiveTax,
+    estimatePropertyTaxBaseMan, estimateStampDutyHalfWon,
     calcHealthInsurance, calcFreelancerTax, calcVatComparison,
     calcUnemployment, calcMinimumWage, calcSeveranceVsIrp, calcYearEndCard,
     calcRegionalVsVoluntary, calcLoanRefinance, calcSalaryNetPay,
-    calcAcquisitionTax, calcSubscriptionScore
+    calcAcquisitionTax, calcSubscriptionScore,
+    calcNhisDependent, calcStressDsr
   };
 }

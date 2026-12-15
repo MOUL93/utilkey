@@ -13,7 +13,7 @@ GUIDE_PAGES = [
         "desc": "2027년 최저시급 10,700원, 건강보험료율 7.19% 동결, 장기요양보험료율 13.90%, 실업급여 하한액 68,480원 개편 내용을 2026년과 비교 정리합니다.",
         "body": """    <nav class="breadcrumb"><a href="/">홈</a> / <a href="/guides/">심층 가이드</a> / <span>2027 법령 총정리</span></nav>
     <article class="article" style="margin-top:0;">
-      <div style="font-size:12px;font-weight:700;color:#1D4ED8;margin-bottom:8px;">2027 법령 리서치 · 업데이트 2026-12-15</div>
+      <div style="font-size:12px;font-weight:700;color:#0052FF;margin-bottom:8px;">2027 법령 리서치 · 업데이트 2026-12-15</div>
       <h1 class="page-title">2027년 달라지는 최저임금·건보료·장기요양·실업급여 핵심 총정리</h1>
       <p>매년 1월은 근로자 급여 명세서와 개인사업자 인건비·사회보험 예산이 동시에 바뀌는 시점입니다. 2026년에서 2027년으로 넘어갈 때 실수령액과 사업장 비용에 직접 영향을 미치는 핵심 숫자를 공식 고시 기준으로 비교했습니다.</p>
       <div class="table-wrap">
@@ -147,7 +147,7 @@ GUIDE_PAGES = [
         "desc": "퇴사 직후 건강보험료 부담을 최소화하는 피부양자·임의계속가입·지역가입자 비교 기준과 재산 1억 공제, 자동차 폐지 반영 안내.",
         "body": """    <nav class="breadcrumb"><a href="/">홈</a> / <a href="/guides/">심층 가이드</a> / <span>퇴사 건보료 절감</span></nav>
     <article class="article" style="margin-top:0;">
-      <div style="font-size:12px;font-weight:700;color:#1D4ED8;margin-bottom:8px;">건강보험 실무 · 업데이트 2026-12-15</div>
+      <div style="font-size:12px;font-weight:700;color:#0052FF;margin-bottom:8px;">건강보험 실무 · 업데이트 2026-12-15</div>
       <h1 class="page-title">퇴사 후 지역건보료 폭탄 막는 임의계속가입 36개월 신청 조건·기한 총정리</h1>
       <p>직장가입자가 퇴사하면 건강보험 자격이 지역가입자로 자동 전환됩니다. 이때 가장 유리한 선택 순서는 <strong>① 가족 직장가입자 피부양자 등재(0원) → ② 임의계속가입(최대 36개월) vs ③ 일반 지역가입자</strong> 순으로 반드시 숫자를 비교해야 합니다.</p>
       <h2>1. 임의계속가입 신청 자격 및 절대 놓치면 안 되는 기한</h2>
@@ -267,7 +267,7 @@ GUIDE_PAGES = [
         "desc": "주택 매매 시 잔금일 필수 비용인 취득세, 지방교육세, 농어촌특별세, 생애최초 200만 원 감면, 법정 중개보수 상한 요율표.",
         "body": """    <nav class="breadcrumb"><a href="/">홈</a> / <a href="/guides/">심층 가이드</a> / <span>아파트 취득세·복비 총정리</span></nav>
     <article class="article" style="margin-top:0;">
-      <div style="font-size:12px;font-weight:700;color:#1D4ED8;margin-bottom:8px;">부동산 세무 · 업데이트 2026-12-15</div>
+      <div style="font-size:12px;font-weight:700;color:#0052FF;margin-bottom:8px;">부동산 세무 · 업데이트 2026-12-15</div>
       <h1 class="page-title">아파트 취득세율표·생애최초 200만 원 감면·중개보수 요율 총정리</h1>
       <p>주택 매수 계약금을 치르기 전, 대출 한도만큼 중요한 것이 <strong>잔금일 현금으로 내야 하는 취득세와 중개보수(복비)</strong>입니다. 주택 수와 면적(85㎡)에 따른 정확한 세율 구조를 표로 정리했습니다.</p>
       <div class="table-wrap">

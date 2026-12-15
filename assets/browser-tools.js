@@ -241,13 +241,17 @@ window.initImageCompressor = function () {
   });
 };
 
-// 3. Privacy Blur & Mosaic Redaction Tool (100% local Canvas redaction)
+// 3. Privacy Blur, Mosaic Redaction & Diagonal Submission Watermark (100% local Canvas)
 window.initPrivacyBlur = function () {
   var fileInput = document.getElementById("pb-file");
   var dropzone = document.getElementById("pb-dropzone");
   var canvas = document.getElementById("pb-canvas");
   var modeSel = document.getElementById("pb-mode");
   var strengthSlider = document.getElementById("pb-strength");
+  var wmInput = document.getElementById("pb-wm-text");
+  var wmOpacity = document.getElementById("pb-wm-opacity");
+  var wmColor = document.getElementById("pb-wm-color");
+  var wmDate = document.getElementById("pb-wm-date");
   var undoBtn = document.getElementById("pb-undo");
   var clearBtn = document.getElementById("pb-clear");
   var downloadBtn = document.getElementById("pb-download");
@@ -275,17 +279,57 @@ window.initPrivacyBlur = function () {
     ctx.restore();
   }
 
+  function drawWatermark() {
+    if (!wmInput) return;
+    var raw = (wmInput.value || "").trim();
+    if (!raw) return;
+    var label = raw;
+    if (wmDate && wmDate.checked) {
+      var d = new Date();
+      var stamp = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+      label = raw + " (" + stamp + ")";
+    }
+    var alpha = Math.min(0.65, Math.max(0.06, (+(wmOpacity && wmOpacity.value) || 26) / 100));
+    var color = (wmColor && wmColor.value) || "#111315";
+    var fontSize = Math.max(16, Math.round(Math.min(canvas.width, canvas.height) * 0.042));
+
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = color;
+    ctx.font = "700 " + fontSize + "px Pretendard, -apple-system, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+
+    var diag = Math.hypot(canvas.width, canvas.height);
+    var textW = ctx.measureText(label).width;
+    var stepX = Math.max(textW + fontSize * 2.4, canvas.width * 0.42);
+    var stepY = Math.max(fontSize * 3.8, canvas.height * 0.22);
+
+    ctx.translate(canvas.width / 2, canvas.height / 2);
+    ctx.rotate(-26 * Math.PI / 180);
+    for (var y = -diag; y <= diag; y += stepY) {
+      var offset = (Math.round(y / stepY) % 2 === 0) ? 0 : stepX * 0.5;
+      for (var x = -diag; x <= diag; x += stepX) {
+        ctx.fillText(label, x + offset, y);
+      }
+    }
+    ctx.restore();
+  }
+
   function render() {
     if (!img) {
       canvas.width = 640;
       canvas.height = 360;
-      ctx.fillStyle = "#F1F5F9";
+      ctx.fillStyle = "#F6F7F9";
       ctx.fillRect(0, 0, 640, 360);
-      ctx.fillStyle = "#64748B";
-      ctx.font = "600 16px sans-serif";
+      ctx.fillStyle = "#6B7280";
+      ctx.font = "600 15px Pretendard, -apple-system, sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText("이미지를 업로드한 뒤 가릴 영역을 드래그하세요", 320, 180);
-      countEl.textContent = "0개 영역";
+      ctx.fillText("신분증·서류 이미지를 올린 뒤 가릴 영역을 드래그하세요", 320, 170);
+      ctx.font = "500 12.5px Pretendard, -apple-system, sans-serif";
+      ctx.fillStyle = "#9CA3AF";
+      ctx.fillText("하단 제출용 워터마크를 입력하면 대각선 도용 방지 문구도 함께 입혀집니다", 320, 198);
+      if (countEl) countEl.textContent = "0개 영역";
       return;
     }
     canvas.width = img.width;
@@ -294,24 +338,27 @@ window.initPrivacyBlur = function () {
 
     boxes.forEach(function (b) {
       if (b.mode === "black") {
-        ctx.fillStyle = "#0F172A";
+        ctx.fillStyle = "#111315";
         ctx.fillRect(b.x, b.y, b.w, b.h);
       } else {
         applyMosaic(b.x, b.y, b.w, b.h, b.strength);
       }
     });
 
+    drawWatermark();
+
     if (dragging) {
       var rx = Math.min(startX, curX), ry = Math.min(startY, curY);
       var rw = Math.abs(curX - startX), rh = Math.abs(curY - startY);
       ctx.save();
-      ctx.strokeStyle = "#2563EB";
+      ctx.strokeStyle = "#0052FF";
       ctx.lineWidth = Math.max(2, canvas.width / 300);
       ctx.setLineDash([6, 4]);
       ctx.strokeRect(rx, ry, rw, rh);
       ctx.restore();
     }
-    countEl.textContent = boxes.length + "개 영역 적용됨";
+    var wmActive = wmInput && wmInput.value.trim().length > 0;
+    if (countEl) countEl.textContent = boxes.length + "개 가림 영역" + (wmActive ? " · 워터마크 적용" : "");
   }
 
   function getPos(evt) {
@@ -360,6 +407,19 @@ window.initPrivacyBlur = function () {
   canvas.addEventListener("touchmove", onMove, { passive: false });
   canvas.addEventListener("touchend", onUp);
 
+  [wmInput, wmOpacity, wmColor, wmDate].forEach(function (el) {
+    if (!el) return;
+    el.addEventListener("input", render);
+    el.addEventListener("change", render);
+  });
+  document.querySelectorAll(".pb-wm-preset").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      if (!wmInput) return;
+      wmInput.value = btn.getAttribute("data-wm") || "";
+      render();
+    });
+  });
+
   function loadFile(file) {
     if (!file || !file.type.startsWith("image/")) return;
     var reader = new FileReader();
@@ -383,7 +443,7 @@ window.initPrivacyBlur = function () {
     if (fileInput.files && fileInput.files[0]) loadFile(fileInput.files[0]);
   });
   undoBtn.addEventListener("click", function () { boxes.pop(); render(); });
-  clearBtn.addEventListener("click", function () { boxes = []; render(); });
+  clearBtn.addEventListener("click", function () { boxes = []; if (wmInput) wmInput.value = ""; render(); });
   downloadBtn.addEventListener("click", function () {
     if (!img) { alert("먼저 이미지를 업로드해 주세요."); return; }
     render();
@@ -391,7 +451,7 @@ window.initPrivacyBlur = function () {
       if (!blob) return;
       var a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = "utilkey-redacted.png";
+      a.download = "utilkey-safe-submit.png";
       a.click();
     }, "image/png");
   });

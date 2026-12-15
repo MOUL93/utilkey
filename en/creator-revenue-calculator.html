@@ -26,11 +26,11 @@
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="alternate" type="application/rss+xml" title="UtilKey Feed" href="https://utilkey.com/rss.xml" />
   <link rel="canonical" href="https://utilkey.com/en/creator-revenue-calculator" />
-  <link rel="stylesheet" href="/assets/ui.css?v=20261215c" />
+  <link rel="stylesheet" href="/assets/ui.css?v=20261215d" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2578674255294079" crossorigin="anonymous"></script>
-  <script defer src="/assets/site.js?v=20261215c"></script>
-  <script src="/assets/en-calc.js?v=20261215c"></script>
-  <script src="/assets/charts.js?v=20261215c"></script>
+  <script defer src="/assets/site.js?v=20261215d"></script>
+  <script src="/assets/en-calc.js?v=20261215d"></script>
+  <script src="/assets/charts.js?v=20261215d"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "YouTube, Newsletter & Creator Net Revenue Calculator", "description": "Calculate real monthly and annual creator take-home income from YouTube RPM, paid newsletters after Stripe/platform fees, and brand sponsorships.", "url": "https://utilkey.com/en/creator-revenue-calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "All", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "UtilKey", "url": "https://utilkey.com"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "UtilKey", "item": "https://utilkey.com/"}, {"@type": "ListItem", "position": 2, "name": "Global AI & SaaS", "item": "https://utilkey.com/en/"}, {"@type": "ListItem", "position": 3, "name": "YouTube, Newsletter & Creator Net Revenue Calculator", "item": "https://utilkey.com/en/creator-revenue-calculator"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between CPM and RPM?", "acceptedAnswer": {"@type": "Answer", "text": "CPM is what advertisers pay per 1,000 ad impressions before platform share. RPM is what you actually keep per 1,000 total views after YouTube's 45% cut (or AdSense's share)."}}, {"@type": "Question", "name": "Why does Stripe take more than 2.9% on $5 subscriptions?", "acceptedAnswer": {"@type": "Answer", "text": "Stripe charges 2.9% plus a fixed $0.30 per transaction. On a $5 monthly charge, that $0.30 alone equals 6%, making effective payment processing 8.9%—which is why annual plans dramatically improve margin."}}, {"@type": "Question", "name": "Are platform fees included in this calculation?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Select 0%, 5%, 10% (Substack/Patreon), or 30% (YouTube Channel Memberships) to deduct both the platform cut and Stripe processing fees automatically."}}, {"@type": "Question", "name": "Does this estimate include self-employment or income taxes?", "acceptedAnswer": {"@type": "Answer", "text": "No. Net revenue shown here is after platform and payment fees, before federal/state taxes. Use our US Freelance Rate Calculator to factor in tax reserves."}}]}]}</script>
 </head>
 <body>
@@ -127,7 +127,7 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <div>
-        <div style="font-weight:800;color:#0F172A;font-size:14px;">UtilKey (utilkey.com)</div>
+        <div style="font-weight:800;color:#111315;font-size:14px;">UtilKey (utilkey.com)</div>
         <p style="margin:4px 0 0;">100% browser-side calculators & privacy tools. No personal data or files leave your device.</p>
       </div>
       <div class="footer-links">
@@ -156,7 +156,7 @@
         UtilCharts.renderBar('chart-cr', [
           { label: 'Ad Revenue', value: r.adGross, display: fmtUSD(r.adGross), color: '#4338CA' },
           { label: 'Paid Subs (Net)', value: r.subNet, display: fmtUSD(r.subNet), color: '#047857' },
-          { label: 'Sponsorships', value: r.sponsorNet, display: fmtUSD(r.sponsorNet), color: '#1D4ED8' }
+          { label: 'Sponsorships', value: r.sponsorNet, display: fmtUSD(r.sponsorNet), color: '#0052FF' }
         ], { ariaLabel: 'Monthly creator net revenue breakdown' });
       }
       ['cr-views','cr-rpm','cr-subs','cr-price','cr-spon','cr-fee'].forEach(function(id){

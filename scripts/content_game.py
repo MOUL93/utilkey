@@ -56,7 +56,7 @@ GAME_PAGES = [
     </div>""",
         "article": """      <h2>소프트 천장(Soft Pity)을 반영해야 실제 확률이 보이는 이유</h2>
       <p>원신·붕괴: 스타레일·젠레스 존 제로의 기본 5성 확률은 0.6%로 표기되지만, <strong>74연차부터 매 뽑기마다 확률이 약 6%씩 급상승하는 소프트 천장</strong> 구간이 작동합니다(명조는 66연차부터 약 7%씩 상승). 따라서 실제 5성 획득의 대부분은 90연이 아니라 <strong>75~82연 구간</strong>에서 집중 발생합니다.</p>
-      <p>자세한 소프트 천장·반천장 수학적 원리는 <a href="/guides/gacha-pity-math-explained" style="color:#1D4ED8;text-decoration:underline;">가챠 소프트 천장과 50:50 확률 원리 가이드</a>에서 확인하세요.</p>""",
+      <p>자세한 소프트 천장·반천장 수학적 원리는 <a href="/guides/gacha-pity-math-explained" style="color:#0052FF;text-decoration:underline;">가챠 소프트 천장과 50:50 확률 원리 가이드</a>에서 확인하세요.</p>""",
         "faqs": [
             ("보유 뽑기 90회로 원신 반천장 픽업을 먹을 확률은 정확히 얼마인가요?", "0스택 반천장 기준 90회 이내 5성은 100% 나오지만 50:50을 뚫어야 하므로, 90회 시점 누적 픽업 성공 확률은 약 53~56%입니다(50:50 실패 후 남은 소수 뽑기에서 2차 조기 획득 포함)."),
             ("블루 아카이브와 니케는 왜 반천장 옵션이 영향이 없나요?", "블루 아카이브(200 모집 포인트)와 니케(200 골드 마일리지)는 50:50 픽뚫 후 확천장 구조가 아니라, 매 뽑기 독립 픽업 확률 + 200회 도달 시 확정 교환 구조이기 때문입니다."),
@@ -170,7 +170,7 @@ GAME_PAGES = [
         document.getElementById('ep-90-cost').textContent = '90% 컷 비용 ' + r.worst90Cost.toLocaleString('ko-KR');
         UtilCharts.renderBar('chart-ep', [
           { label: '중앙값 (50%)', value: r.tries50, display: r.tries50 + '회', color: '#047857' },
-          { label: '평균 (63%)', value: r.expectedTries, display: r.expectedTries + '회', color: '#1D4ED8' },
+          { label: '평균 (63%)', value: r.expectedTries, display: r.expectedTries + '회', color: '#0052FF' },
           { label: '억까 컷 (90%)', value: r.tries90, display: r.tries90 + '회', color: '#D97706' },
           { label: '극악 컷 (99%)', value: r.tries99, display: r.tries99 + '회', color: '#BE123C' }
         ], { ariaLabel: '확률 구간별 필요 시도 횟수' });

@@ -57,7 +57,7 @@ EN_PAGES = [
           </tbody>
         </table>
       </div>
-      <p>Read our deep dive on <a href="/guides/llm-api-pricing-and-optimization" style="color:#1D4ED8;text-decoration:underline;">cutting LLM API costs with prompt caching and model routing</a>.</p>""",
+      <p>Read our deep dive on <a href="/guides/llm-api-pricing-and-optimization" style="color:#0052FF;text-decoration:underline;">cutting LLM API costs with prompt caching and model routing</a>.</p>""",
         "faqs": [
             ("How many words is 1,000 tokens?", "In English prose, 1,000 tokens equals roughly 750 words. In Korean, Japanese, or dense source code, token counts per character are higher (roughly 400–600 Korean syllables per 1,000 tokens)."),
             ("How does prompt caching reduce input token costs?", "When repeated system prompts or large reference documents stay cached at the provider, cached input tokens are typically billed at 50% to 90% off standard input rates (modeled here at 75% average discount)."),
@@ -175,7 +175,7 @@ EN_PAGES = [
         UtilCharts.renderBar('chart-cr', [
           { label: 'Ad Revenue', value: r.adGross, display: fmtUSD(r.adGross), color: '#4338CA' },
           { label: 'Paid Subs (Net)', value: r.subNet, display: fmtUSD(r.subNet), color: '#047857' },
-          { label: 'Sponsorships', value: r.sponsorNet, display: fmtUSD(r.sponsorNet), color: '#1D4ED8' }
+          { label: 'Sponsorships', value: r.sponsorNet, display: fmtUSD(r.sponsorNet), color: '#0052FF' }
         ], { ariaLabel: 'Monthly creator net revenue breakdown' });
       }
       ['cr-views','cr-rpm','cr-subs','cr-price','cr-spon','cr-fee'].forEach(function(id){
@@ -330,7 +330,7 @@ EN_PAGES = [
     </div>""",
         "article": """      <h2>Why Every SaaS Business Hits a Mathematical Churn Ceiling</h2>
       <p>If your product adds $2,500 in new MRR every month while losing 5% of existing MRR to net churn, growth automatically stalls at <code>$2,500 ÷ 0.05 = $50,000 MRR</code>. Cutting monthly churn from 5% to 2.5%—or adding 2% monthly seat expansion—instantly doubles your steady-state revenue ceiling without spending an extra dollar on ads.</p>
-      <p>Explore unit economics benchmarks in our <a href="/guides/saas-churn-ltv-playbook" style="color:#1D4ED8;text-decoration:underline;">SaaS Churn Ceiling &amp; LTV:CAC Playbook</a>.</p>""",
+      <p>Explore unit economics benchmarks in our <a href="/guides/saas-churn-ltv-playbook" style="color:#0052FF;text-decoration:underline;">SaaS Churn Ceiling &amp; LTV:CAC Playbook</a>.</p>""",
         "faqs": [
             ("What is a healthy LTV:CAC ratio for SaaS?", "Investors and operators generally target 3:1 or higher with a CAC payback period under 12 months. Below 2:1 means paid acquisition is likely unprofitable after support and infrastructure overhead."),
             ("What happens when monthly expansion exceeds monthly churn?", "You achieve Net Negative Churn (Annual NRR > 100%). In that state there is no fixed MRR ceiling—existing cohorts grow on their own every month."),
@@ -415,7 +415,7 @@ EN_PAGES = [
       </div>
     </div>""",
         "article": """      <h2>Why Extra Principal Payments Work Like a Guaranteed Risk-Free Return</h2>
-      <p>Every extra dollar paid directly toward mortgage principal immediately stops accruing interest at your mortgage APR for every remaining month of the loan. On a $400,000 mortgage at 6.5% over 30 years, adding just <strong>$300/month</strong> saves over <strong>$120,000 in lifetime interest</strong> and pays off the home more than 6 years early. Read our full <a href="/guides/us-mortgage-extra-payment-strategy" style="color:#1D4ED8;text-decoration:underline;">US Mortgage Extra Principal vs Investing Guide</a>.</p>""",
+      <p>Every extra dollar paid directly toward mortgage principal immediately stops accruing interest at your mortgage APR for every remaining month of the loan. On a $400,000 mortgage at 6.5% over 30 years, adding just <strong>$300/month</strong> saves over <strong>$120,000 in lifetime interest</strong> and pays off the home more than 6 years early. Read our full <a href="/guides/us-mortgage-extra-payment-strategy" style="color:#0052FF;text-decoration:underline;">US Mortgage Extra Principal vs Investing Guide</a>.</p>""",
         "faqs": [
             ("Do I need to tell my lender to apply extra payments to principal?", "Yes. Always verify in your servicer's portal that extra payments are marked 'Principal Only' rather than advancing next month's scheduled payment."),
             ("Does this calculator include property tax and homeowners insurance (escrow)?", "This calculator models Principal & Interest (P&I) so you can see pure amortization savings clearly. Add your local property tax and insurance separately to estimate full PITI."),

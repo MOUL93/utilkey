@@ -26,10 +26,10 @@
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="alternate" type="application/rss+xml" title="UtilKey Feed" href="https://utilkey.com/rss.xml" />
   <link rel="canonical" href="https://utilkey.com/tools/qr-code-generator" />
-  <link rel="stylesheet" href="/assets/ui.css?v=20261215c" />
+  <link rel="stylesheet" href="/assets/ui.css?v=20261215d" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2578674255294079" crossorigin="anonymous"></script>
-  <script defer src="/assets/site.js?v=20261215c"></script>
-  <script src="/assets/browser-tools.js?v=20261215c"></script>
+  <script defer src="/assets/site.js?v=20261215d"></script>
+  <script src="/assets/browser-tools.js?v=20261215d"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "무료 영구 QR코드 생성기 (만료 없음 · 고해상도 PNG/SVG)", "description": "중간 추적 링크나 기간 만료 없이 평생 작동하는 고해상도 정적 QR코드를 브라우저에서 즉시 만들고 PNG·SVG 벡터로 다운로드하세요.", "url": "https://utilkey.com/tools/qr-code-generator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "All", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "UtilKey", "url": "https://utilkey.com"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "UtilKey", "item": "https://utilkey.com/"}, {"@type": "ListItem", "position": 2, "name": "로컬 파일 도구", "item": "https://utilkey.com/tools/"}, {"@type": "ListItem", "position": 3, "name": "무료 영구 QR코드 생성기 (만료 없음 · 고해상도 PNG/SVG)", "item": "https://utilkey.com/tools/qr-code-generator"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "정말 평생 무료이고 스캔 횟수 제한도 없나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 중간 서버를 거치지 않고 입력한 주소 자체가 QR 패턴에 직접 담기므로 만료 기간과 스캔 횟수 제한이 원천적으로 존재하지 않습니다."}}, {"@type": "Question", "name": "인쇄물(명함·현수막)에는 PNG와 SVG 중 어떤 걸 쓰면 좋나요?", "acceptedAnswer": {"@type": "Answer", "text": "확대해도 픽셀이 전혀 깨지지 않는 벡터 포맷인 'SVG'를 다운로드해 일러스트레이터·피그마·캔바에 올리는 것을 권장합니다."}}, {"@type": "Question", "name": "와이파이(Wi-Fi) 자동 접속 QR코드는 어떻게 만드나요?", "acceptedAnswer": {"@type": "Answer", "text": "입력창에 WIFI:T:WPA;S:와이파이이름;P:비밀번호;; 형식으로 입력하면 스마트폰 카메라로 찍자마자 자동 연결되는 Wi-Fi QR코드가 생성됩니다."}}, {"@type": "Question", "name": "어두운 배경에 밝은 QR코드를 써도 인식이 잘 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "일부 구형 카메라 앱은 반전 QR코드 인식이 느릴 수 있으므로, 가급적 밝은 배경(흰색) + 어두운 전경색(검정/네이비) 조합을 추천합니다."}}]}]}</script>
 </head>
 <body>
@@ -82,7 +82,7 @@
           </select>
         </div>
         <div class="field-row" style="margin-bottom:18px;">
-          <div><label for="qr-fg" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">전경(코드) 색상</label><input id="qr-fg" type="color" value="#0F172A" style="height:40px;padding:4px;" /></div>
+          <div><label for="qr-fg" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">전경(코드) 색상</label><input id="qr-fg" type="color" value="#111315" style="height:40px;padding:4px;" /></div>
           <div><label for="qr-bg" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">배경 색상</label><input id="qr-bg" type="color" value="#FFFFFF" style="height:40px;padding:4px;" /></div>
         </div>
         <div style="display:flex;gap:10px;">
@@ -106,21 +106,21 @@
 </div>
     </article>
     <div class="section-head"><h2>함께 쓰면 좋은 로컬 파일·문서 도구</h2></div>
-    <div class="grid-3"><a href="/tools/id-photo-cropper" class="card" style="padding:16px;"><span class="tag tag-emerald">서버 전송 0% · 로컬</span><h3 style="font-size:14.5px;margin:8px 0 4px;">여권·반명함 증명사진 규격 자동 맞춤기</h3><p style="font-size:12.5px;">한국 여권(3.5×4.5cm), 반명함·이력서(3×4cm), 미국 비자(5×5cm) 규격을 브라우저에서 서버 업로드 없이 즉시 크롭·저장합니다.</p></a><a href="/tools/image-compressor" class="card" style="padding:16px;"><span class="tag tag-blue">채용·관공서 제출용</span><h3 style="font-size:14.5px;margin:8px 0 4px;">목표 용량(KB/MB) 이미지 자동 압축·변환기</h3><p style="font-size:12.5px;">관공서·이력서·블로그 제출용으로 500KB, 1MB, 2MB 등 원하는 목표 용량 이하에 딱 맞춰 이진탐색으로 로컬 압축합니다.</p></a><a href="/tools/privacy-blur" class="card" style="padding:16px;"><span class="tag tag-rose">개인정보 보호 · 로컬</span><h3 style="font-size:14.5px;margin:8px 0 4px;">개인정보 이미지 모자이크·블랙마스킹 도구</h3><p style="font-size:12.5px;">신분증·통장사본·계약서·카톡 캡처에서 마우스/터치로 드래그해 주민번호·계좌·얼굴을 100% 로컬에서 영구 가림 처리합니다.</p></a></div>
+    <div class="grid-3"><a href="/tools/id-photo-cropper" class="card" style="padding:16px;"><span class="tag tag-emerald">서버 전송 0% · 로컬</span><h3 style="font-size:14.5px;margin:8px 0 4px;">여권·반명함 증명사진 규격 자동 맞춤기</h3><p style="font-size:12.5px;">한국 여권(3.5×4.5cm), 반명함·이력서(3×4cm), 미국 비자(5×5cm) 규격을 브라우저에서 서버 업로드 없이 즉시 크롭·저장합니다.</p></a><a href="/tools/image-compressor" class="card" style="padding:16px;"><span class="tag tag-blue">채용·관공서 제출용</span><h3 style="font-size:14.5px;margin:8px 0 4px;">목표 용량(KB/MB) 이미지 자동 압축·변환기</h3><p style="font-size:12.5px;">관공서·이력서·블로그 제출용으로 500KB, 1MB, 2MB 등 원하는 목표 용량 이하에 딱 맞춰 이진탐색으로 로컬 압축합니다.</p></a><a href="/tools/privacy-blur" class="card" style="padding:16px;"><span class="tag tag-rose">신분증·서류 안전 제출</span><h3 style="font-size:14.5px;margin:8px 0 4px;">신분증 모자이크 + 제출용 대각선 워터마크 도구</h3><p style="font-size:12.5px;">신분증·통장사본·계약서에서 주민번호·계좌를 로컬에서 영구 가림 처리하고 'OO은행 대출 제출용' 대각선 도용 방지 워터마크를 한 번에 입힙니다.</p></a></div>
   </main>
   <footer class="site-footer">
     <div class="footer-inner">
       <div>
-        <div style="font-weight:800;color:#0F172A;font-size:14px;">UtilKey (utilkey.com)</div>
+        <div style="font-weight:800;color:#111315;font-size:14px;">UtilKey (utilkey.com)</div>
         <p style="margin:4px 0 0;">모든 계산기와 파일 도구는 100% 브라우저 내부에서 동작하며, 입력값과 파일은 외부 서버로 전송되지 않습니다.</p>
       </div>
       <div class="footer-links">
-        <a href="/">전체 허브</a><a href="/kr/">세무·금융</a><a href="/tools/">로컬 파일도구</a><a href="/en/">Global</a><a href="/game/">게임 확률</a><a href="/about">소개</a><a href="/privacy">개인정보처리방침</a><a href="/terms">이용약관</a><a href="/contact">문의</a>
+        <a href="/">전체 허브</a><a href="/kr/">세무·건보·대출</a><a href="/tools/">로컬 프라이버시 도구</a><a href="/en/">Global AI</a><a href="/guides/">가이드</a><a href="/about">소개</a><a href="/privacy">개인정보처리방침</a><a href="/terms">이용약관</a><a href="/contact">문의</a>
       </div>
     </div>
   </footer>
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
-  <script src="/assets/pdf-qr-tools.js?v=20261215c"></script>
+  <script src="/assets/pdf-qr-tools.js?v=20261215d"></script>
   <script>document.addEventListener("DOMContentLoaded", function(){ initQrGenerator(); });</script>
 </body>
 </html>

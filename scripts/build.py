@@ -36,14 +36,14 @@ def render_page(
     # Context-aware vertical navigation (each vertical feels like a dedicated specialist site;
     # root hub '/' and footer connect all suites for unified SEO authority)
     if active_nav == "kr":
-        brand_sub = "한국 세무·급여·부동산 시뮬레이터"
+        brand_sub = "한국 세무·건보·대출·부동산 시뮬레이터"
         brand_href = "/kr/"
         nav_items = [
             ("kr_hub", "/kr/", "전체 계산기"),
-            ("kr_tax", "/kr/side-job-health-insurance", "부업·종소세"),
-            ("kr_wage", "/kr/minimum-wage", "최저임금·연봉"),
-            ("kr_re", "/kr/real-estate-acquisition-tax", "취득세·청약"),
-            ("kr_loan", "/kr/loan-refinance-calculator", "대환·퇴직IRP"),
+            ("kr_nhis", "/kr/nhis-dependent-eligibility", "건보·피부양자"),
+            ("kr_dsr", "/kr/stress-dsr-loan-limit", "DSR·대환대출"),
+            ("kr_tax", "/kr/freelancer-tax-refund", "프리랜서·간이"),
+            ("kr_irp", "/kr/severance-irp-tax", "퇴직IRP·연봉"),
             ("guides", "/guides/", "심층 가이드"),
         ]
     elif active_nav == "en":
@@ -79,14 +79,13 @@ def render_page(
             ("home", "/", "UtilKey 전체"),
         ]
     else:
-        brand_sub = "Free Finance, AI &amp; Privacy Web Tools" if lang == "en" else "금융·AI·로컬 프라이버시 웹 도구 허브"
+        brand_sub = "Free Finance, AI &amp; Privacy Web Tools" if lang == "en" else "세무·건보·대출·로컬 프라이버시 웹 도구"
         brand_href = "/"
         nav_items = [
             ("home", "/", "Home" if lang == "en" else "홈"),
-            ("kr", "/kr/", "KR Finance" if lang == "en" else "한국 세무·금융"),
-            ("en", "/en/", "Global AI &amp; Finance" if lang == "en" else "글로벌 AI·금융"),
-            ("tools", "/tools/", "Privacy Tools" if lang == "en" else "로컬 파일도구"),
-            ("game", "/game/", "Game Math" if lang == "en" else "게임 확률"),
+            ("kr", "/kr/", "KR Finance" if lang == "en" else "세무·건보·대출"),
+            ("tools", "/tools/", "Privacy Tools" if lang == "en" else "로컬 프라이버시 도구"),
+            ("en", "/en/ai-api-cost-calculator", "AI API Cost" if lang == "en" else "AI API 비용"),
             ("guides", "/guides/", "Guides" if lang == "en" else "심층 가이드"),
         ]
 
@@ -103,8 +102,8 @@ def render_page(
         '<a href="/">All Suites</a><a href="/en/">AI &amp; Finance</a><a href="/tools/">Privacy Tools</a>'
         '<a href="/about">About</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/contact">Contact</a>'
         if lang == "en"
-        else '<a href="/">전체 허브</a><a href="/kr/">세무·금융</a><a href="/tools/">로컬 파일도구</a><a href="/en/">Global</a><a href="/game/">게임 확률</a>'
-        '<a href="/about">소개</a><a href="/privacy">개인정보처리방침</a><a href="/terms">이용약관</a><a href="/contact">문의</a>'
+        else '<a href="/">전체 허브</a><a href="/kr/">세무·건보·대출</a><a href="/tools/">로컬 프라이버시 도구</a><a href="/en/">Global AI</a>'
+        '<a href="/guides/">가이드</a><a href="/about">소개</a><a href="/privacy">개인정보처리방침</a><a href="/terms">이용약관</a><a href="/contact">문의</a>'
     )
 
     ld_tag = ""
@@ -149,9 +148,9 @@ def render_page(
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="alternate" type="application/rss+xml" title="UtilKey Feed" href="{BASE_URL}/rss.xml" />
   <link rel="canonical" href="{canonical}" />
-  <link rel="stylesheet" href="/assets/ui.css?v=20261215c" />
+  <link rel="stylesheet" href="/assets/ui.css?v=20261215d" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_ID}" crossorigin="anonymous"></script>
-  <script defer src="/assets/site.js?v=20261215c"></script>{extra_head}{ld_tag}
+  <script defer src="/assets/site.js?v=20261215d"></script>{extra_head}{ld_tag}
 </head>
 <body>
   <header class="site-header">
@@ -180,7 +179,7 @@ def render_page(
   <footer class="site-footer">
     <div class="footer-inner">
       <div>
-        <div style="font-weight:800;color:#0F172A;font-size:14px;">UtilKey (utilkey.com)</div>
+        <div style="font-weight:800;color:#111315;font-size:14px;">UtilKey (utilkey.com)</div>
         <p style="margin:4px 0 0;">{footer_tagline}</p>
       </div>
       <div class="footer-links">
@@ -274,17 +273,15 @@ def main():
 
     sitemap_urls = []
 
-    # Build Home Page
+    # Build Home Page (Silo-focused: KR Finance + Local Privacy + Global AI; /game/ kept live at URL but isolated from YMYL home)
     home_cards_html = []
     all_tool_cards = []
     for p in KR_PAGES:
         all_tool_cards.append(("kr", p["tag"], p["tag_cls"], "/" + p["path"][:-5], p["card_title"], p["card_desc"]))
-    for p in EN_PAGES:
-        all_tool_cards.append(("en", p["tag"], p["tag_cls"], "/" + p["path"][:-5], p["card_title"], p["card_desc"]))
     for p in TOOL_PAGES:
         all_tool_cards.append(("tools", p["tag"], p["tag_cls"], "/" + p["path"][:-5], p["card_title"], p["card_desc"]))
-    for p in GAME_PAGES:
-        all_tool_cards.append(("game", p["tag"], p["tag_cls"], "/" + p["path"][:-5], p["card_title"], p["card_desc"]))
+    for p in EN_PAGES:
+        all_tool_cards.append(("en", p["tag"], p["tag_cls"], "/" + p["path"][:-5], p["card_title"], p["card_desc"]))
 
     for cat, tag, tag_cls, href, ctitle, cdesc in all_tool_cards:
         home_cards_html.append(
@@ -303,50 +300,42 @@ def main():
     home_body = f"""    <section class="hero">
       <div>
         <div class="hero-eyebrow"><span class="hero-dot"></span>2026–2027 공식 법령 기준 · 100% 브라우저 로컬 연산</div>
-        <h1>금융 계산부터 AI 비용·파일 처리까지,<br/>로그인 없이 바로 쓰는 정밀 웹 도구</h1>
-        <p>한국 2027 최저임금·세무·부동산 계산기, 글로벌 AI API·미국 모기지 시뮬레이터, 서버 전송 0% 로컬 PDF·이미지 도구를 한곳에 모았습니다.</p>
+        <h1>세금·건보·대출 의사결정부터<br/>신분증 안전 제출까지 한 번에</h1>
+        <p>피부양자 탈락·스트레스 DSR 3단계·대환대출·퇴직금 IRP·3.3% 환급 계산기와 서버 전송 0% 신분증 모자이크·워터마크 도구를 로그인 없이 바로 쓰세요.</p>
         <div class="hero-search">
           <svg class="hero-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <input type="text" id="uk-tool-search" placeholder="도구 검색 (취득세, 최저임금, 연말정산, AI API, PDF, 가챠...)" aria-label="도구 검색" />
+          <input type="text" id="uk-tool-search" placeholder="도구 검색 (피부양자, DSR, 건보료, 대환대출, 프리랜서, 모자이크, AI API...)" aria-label="도구 검색" />
           <span class="hero-kbd">⌘K</span>
         </div>
       </div>
       <div class="hero-visual">
-        <img src="/assets/img/hero-og.webp" alt="UtilKey 정밀 금융·AI·로컬 유틸리티 워크벤치" width="640" height="400" loading="eager" />
+        <img src="/assets/img/hero-og.webp" alt="UtilKey 정밀 금융·AI·로컬 프라이버시 워크벤치" width="640" height="400" loading="eager" />
       </div>
     </section>
 
-    <div class="suite-grid">
+    <div class="suites-grid-3">
       <a href="/kr/" class="suite-card">
-        <div class="suite-thumb"><img src="/assets/img/cat-kr-finance.webp" alt="한국 세무·급여·부동산 계산기" width="320" height="200" loading="lazy" /></div>
+        <div class="suite-thumb"><img src="/assets/img/cat-kr-finance.webp" alt="한국 세무·건보·대출·부동산 계산기" width="320" height="200" loading="lazy" /></div>
         <div class="suite-body">
           <span class="suite-kicker">KR FINANCE · {len(KR_PAGES)} TOOLS</span>
-          <h3>한국 세무·급여·부동산</h3>
-          <p>2027 최저임금, 연말정산, 건보료, 취득세, 대환대출, 퇴직금 IRP</p>
-        </div>
-      </a>
-      <a href="/en/" class="suite-card">
-        <div class="suite-thumb"><img src="/assets/img/cat-en-ai.webp" alt="Global AI, SaaS and US Finance Calculators" width="320" height="200" loading="lazy" /></div>
-        <div class="suite-body">
-          <span class="suite-kicker">GLOBAL AI &amp; FINANCE · {len(EN_PAGES)} TOOLS</span>
-          <h3>Global AI &amp; US Finance</h3>
-          <p>LLM API Cost, SaaS MRR, US Mortgage, FIRE Compound, Creator RPM</p>
+          <h3>한국 세무·건보·대출</h3>
+          <p>피부양자 탈락, 스트레스 DSR, 지역건보 vs 임의계속, 대환대출, 3.3% 환급, 퇴직금 IRP</p>
         </div>
       </a>
       <a href="/tools/" class="suite-card">
         <div class="suite-thumb"><img src="/assets/img/cat-tools.webp" alt="100% 로컬 프라이버시 파일 도구" width="320" height="200" loading="lazy" /></div>
         <div class="suite-body">
           <span class="suite-kicker">PRIVACY LOCAL · {len(TOOL_PAGES)} TOOLS</span>
-          <h3>로컬 파일·문서 도구</h3>
-          <p>여권사진, 용량 압축, 개인정보 모자이크, PDF 합치기, 견적서, QR</p>
+          <h3>로컬 프라이버시 도구</h3>
+          <p>신분증 모자이크+제출용 워터마크, 여권사진, 목표 용량 압축, PDF 합치기, 견적서</p>
         </div>
       </a>
-      <a href="/game/" class="suite-card">
-        <div class="suite-thumb"><img src="/assets/img/cat-game.webp" alt="게임 확률 시뮬레이터" width="320" height="200" loading="lazy" /></div>
+      <a href="/en/" class="suite-card">
+        <div class="suite-thumb"><img src="/assets/img/cat-en-ai.webp" alt="Global AI API and SaaS Calculators" width="320" height="200" loading="lazy" /></div>
         <div class="suite-body">
-          <span class="suite-kicker">GAME MATH · {len(GAME_PAGES)} TOOLS</span>
-          <h3>게임 가챠·강화 확률</h3>
-          <p>원신·스타레일·명조 소프트 천장 DP, RPG 강화 기댓값·억까 컷</p>
+          <span class="suite-kicker">GLOBAL AI &amp; DEV · {len(EN_PAGES)} TOOLS</span>
+          <h3>Global AI &amp; Finance</h3>
+          <p>LLM API Token Cost, SaaS MRR &amp; Churn, US Mortgage Extra Payment, FIRE Compound</p>
         </div>
       </a>
     </div>
@@ -356,10 +345,9 @@ def main():
     </div>
     <div class="filter-bar" role="tablist" aria-label="카테고리 필터">
       <button type="button" class="filter-btn active" data-filter="all">전체 ({len(all_tool_cards)})</button>
-      <button type="button" class="filter-btn" data-filter="kr">한국 세무·금융 ({len(KR_PAGES)})</button>
+      <button type="button" class="filter-btn" data-filter="kr">한국 세무·건보·대출 ({len(KR_PAGES)})</button>
+      <button type="button" class="filter-btn" data-filter="tools">로컬 프라이버시 도구 ({len(TOOL_PAGES)})</button>
       <button type="button" class="filter-btn" data-filter="en">Global AI &amp; Finance ({len(EN_PAGES)})</button>
-      <button type="button" class="filter-btn" data-filter="tools">로컬 파일·문서 ({len(TOOL_PAGES)})</button>
-      <button type="button" class="filter-btn" data-filter="game">게임 확률 ({len(GAME_PAGES)})</button>
     </div>
 
     <div class="grid-3">
@@ -528,7 +516,7 @@ def main():
                 + build_related_html(KR_PAGES, p["path"], "함께 쓰면 좋은 한국 세무·금융 계산기"),
                 active_nav="kr",
                 lang="ko",
-                extra_head='\n  <script src="/assets/kr-calc.js?v=20261215c"></script>\n  <script src="/assets/charts.js?v=20261215c"></script>',
+                extra_head='\n  <script src="/assets/kr-calc.js?v=20261215d"></script>\n  <script src="/assets/charts.js?v=20261215d"></script>',
                 extra_scripts=p["script"],
                 json_ld=tool_graph_schema(p["card_title"], p["desc"], url, "FinanceApplication", "한국 세무·급여", "/kr/", p["faqs"]),
             )
@@ -546,7 +534,7 @@ def main():
                 + build_related_html(EN_PAGES, p["path"], "Related Global Calculators"),
                 active_nav="en",
                 lang="en",
-                extra_head='\n  <script src="/assets/en-calc.js?v=20261215c"></script>\n  <script src="/assets/charts.js?v=20261215c"></script>',
+                extra_head='\n  <script src="/assets/en-calc.js?v=20261215d"></script>\n  <script src="/assets/charts.js?v=20261215d"></script>',
                 extra_scripts=p["script"],
                 json_ld=tool_graph_schema(p["card_title"], p["desc"], url, "FinanceApplication", "Global AI & SaaS", "/en/", p["faqs"]),
             )
@@ -564,7 +552,7 @@ def main():
                 + build_related_html(TOOL_PAGES, p["path"], "함께 쓰면 좋은 로컬 파일·문서 도구"),
                 active_nav="tools",
                 lang="ko",
-                extra_head='\n  <script src="/assets/browser-tools.js?v=20261215c"></script>',
+                extra_head='\n  <script src="/assets/browser-tools.js?v=20261215d"></script>',
                 extra_scripts=p["script"],
                 json_ld=tool_graph_schema(p["card_title"], p["desc"], url, "UtilitiesApplication", "로컬 파일 도구", "/tools/", p["faqs"]),
             )
@@ -582,7 +570,7 @@ def main():
                 + build_related_html(GAME_PAGES + KR_PAGES[:2], p["path"], "함께 쓰면 좋은 확률·계산 도구"),
                 active_nav="game",
                 lang="ko",
-                extra_head='\n  <script src="/assets/game-calc.js?v=20261215c"></script>\n  <script src="/assets/charts.js?v=20261215c"></script>',
+                extra_head='\n  <script src="/assets/game-calc.js?v=20261215d"></script>\n  <script src="/assets/charts.js?v=20261215d"></script>',
                 extra_scripts=p["script"],
                 json_ld=tool_graph_schema(p["card_title"], p["desc"], url, "GameApplication", "게임 확률 도구", "/game/", p["faqs"]),
             )
@@ -626,7 +614,7 @@ def main():
         <li><strong>공식 출처 교차 검증:</strong> 대한민국 고용노동부 최저임금·구직급여 고시, 보건복지부·국민건강보험공단 보험료율, 국세청 소득세법·부가가치세법 기준과 주요 AI 공급사(OpenAI, Anthropic, Google, DeepSeek) 공개 API 가격표를 참고합니다.</li>
       </ul>
       <h2>문의 및 오류 제보</h2>
-      <p>법령 개정 제보, 계산식 오류 신고, 신규 도구 제안은 <a href="/contact" style="color:#1D4ED8;text-decoration:underline;">문의하기 페이지</a>를 통해 언제든지 보내주실 수 있습니다.</p>
+      <p>법령 개정 제보, 계산식 오류 신고, 신규 도구 제안은 <a href="/contact" style="color:#0052FF;text-decoration:underline;">문의하기 페이지</a>를 통해 언제든지 보내주실 수 있습니다.</p>
     </article>""",
             active_nav="about",
             lang="ko",
@@ -647,13 +635,13 @@ def main():
       <h2>2. Google AdSense 및 제3자 광고 쿠키 안내</h2>
       <p>본 사이트는 무료 서비스 유지를 위해 Google AdSense 광고를 게재할 수 있습니다. Google을 포함한 제3자 광고 공급업체는 쿠키(Cookie)를 사용하여 이용자의 본 사이트 또는 타 웹사이트 이전 방문 기록을 기반으로 맞춤형 광고를 제공할 수 있습니다.</p>
       <ul>
-        <li>이용자는 <a href="https://adssettings.google.com" target="_blank" rel="noopener" style="color:#1D4ED8;text-decoration:underline;">Google 광고 설정</a>에서 맞춤형 광고를 언제든지 해제할 수 있습니다.</li>
-        <li>또는 <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener" style="color:#1D4ED8;text-decoration:underline;">aboutads.info</a>를 통해 제3자 공급업체의 맞춤형 광고 쿠키 사용을 거부할 수 있습니다.</li>
+        <li>이용자는 <a href="https://adssettings.google.com" target="_blank" rel="noopener" style="color:#0052FF;text-decoration:underline;">Google 광고 설정</a>에서 맞춤형 광고를 언제든지 해제할 수 있습니다.</li>
+        <li>또는 <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener" style="color:#0052FF;text-decoration:underline;">aboutads.info</a>를 통해 제3자 공급업체의 맞춤형 광고 쿠키 사용을 거부할 수 있습니다.</li>
       </ul>
       <h2>3. 접속 로그 및 보안</h2>
       <p>본 사이트는 정적 웹 호스팅 및 CDN(Cloudflare)을 통해 제공되며, 디도스 방어 및 트래픽 안정화 목적의 비식별 접속 메타데이터가 호스팅 제공자 정책에 따라 처리될 수 있습니다.</p>
       <h2>4. 개인정보 보호 문의</h2>
-      <p>개인정보처리방침과 관련한 문의는 <a href="/contact" style="color:#1D4ED8;text-decoration:underline;">문의하기</a> 페이지를 통해 접수해 주시기 바랍니다.</p>
+      <p>개인정보처리방침과 관련한 문의는 <a href="/contact" style="color:#0052FF;text-decoration:underline;">문의하기</a> 페이지를 통해 접수해 주시기 바랍니다.</p>
     </article>""",
             active_nav="about",
             lang="ko",

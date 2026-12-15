@@ -26,10 +26,10 @@
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="alternate" type="application/rss+xml" title="UtilKey Feed" href="https://utilkey.com/rss.xml" />
   <link rel="canonical" href="https://utilkey.com/tools/invoice-generator" />
-  <link rel="stylesheet" href="/assets/ui.css?v=20261215c" />
+  <link rel="stylesheet" href="/assets/ui.css?v=20261215d" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2578674255294079" crossorigin="anonymous"></script>
-  <script defer src="/assets/site.js?v=20261215c"></script>
-  <script src="/assets/browser-tools.js?v=20261215c"></script>
+  <script defer src="/assets/site.js?v=20261215d"></script>
+  <script src="/assets/browser-tools.js?v=20261215d"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "무료 견적서·거래명세서 즉시 PDF 발급기", "description": "프리랜서·1인 사업자를 위한 무료 온라인 견적서 및 거래명세서 작성기. 공급가액·부가가치세 자동 계산 후 A4 PDF 저장 및 인쇄 지원.", "url": "https://utilkey.com/tools/invoice-generator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "All", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "UtilKey", "url": "https://utilkey.com"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "UtilKey", "item": "https://utilkey.com/"}, {"@type": "ListItem", "position": 2, "name": "로컬 파일 도구", "item": "https://utilkey.com/tools/"}, {"@type": "ListItem", "position": 3, "name": "무료 견적서·거래명세서 즉시 PDF 발급기", "item": "https://utilkey.com/tools/invoice-generator"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "PDF 파일로 저장하려면 어떻게 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "상단 'A4 PDF 저장 / 인쇄' 버튼을 누른 뒤 새 창의 인쇄 다이얼로그에서 대상을 'PDF로 저장'으로 선택하면 깔끔한 A4 PDF가 즉시 저장됩니다."}}, {"@type": "Question", "name": "3.3% 프리랜서나 면세사업자는 부가세를 어떻게 설정하나요?", "acceptedAnswer": {"@type": "Answer", "text": "상단 드롭다운에서 '부가세 없음 (면세/프리랜서)'을 선택하면 부가세 0원으로 공급가액이 그대로 총 합계금액에 반영됩니다."}}, {"@type": "Question", "name": "입력한 거래처 정보나 계좌번호가 서버에 남지 않나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 어떠한 거래 정보도 외부 서버로 전송되지 않으며 브라우저 탭을 닫으면 즉시 삭제됩니다."}}, {"@type": "Question", "name": "품목을 여러 개 추가할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "'+ 품목 행 추가' 버튼으로 원하는 만큼 항목을 추가하고 개별 삭제할 수 있습니다."}}]}]}</script>
 </head>
 <body>
@@ -104,7 +104,7 @@
         <button type="button" id="inv-add-row" class="btn btn-secondary">+ 품목 행 추가</button>
         <div style="text-align:right;font-size:14px;line-height:1.8;">
           공급가액 합계: <strong id="inv-supply" class="tabular">0원</strong> · 부가세: <strong id="inv-vat" class="tabular">0원</strong><br/>
-          <span style="font-size:18px;font-weight:800;color:#1D4ED8;">총 합계금액: <span id="inv-grand" class="tabular">0원</span></span>
+          <span style="font-size:18px;font-weight:800;color:#0052FF;">총 합계금액: <span id="inv-grand" class="tabular">0원</span></span>
         </div>
       </div>
       <div style="margin-top:14px;">
@@ -123,20 +123,20 @@
 </div>
     </article>
     <div class="section-head"><h2>함께 쓰면 좋은 로컬 파일·문서 도구</h2></div>
-    <div class="grid-3"><a href="/tools/id-photo-cropper" class="card" style="padding:16px;"><span class="tag tag-emerald">서버 전송 0% · 로컬</span><h3 style="font-size:14.5px;margin:8px 0 4px;">여권·반명함 증명사진 규격 자동 맞춤기</h3><p style="font-size:12.5px;">한국 여권(3.5×4.5cm), 반명함·이력서(3×4cm), 미국 비자(5×5cm) 규격을 브라우저에서 서버 업로드 없이 즉시 크롭·저장합니다.</p></a><a href="/tools/image-compressor" class="card" style="padding:16px;"><span class="tag tag-blue">채용·관공서 제출용</span><h3 style="font-size:14.5px;margin:8px 0 4px;">목표 용량(KB/MB) 이미지 자동 압축·변환기</h3><p style="font-size:12.5px;">관공서·이력서·블로그 제출용으로 500KB, 1MB, 2MB 등 원하는 목표 용량 이하에 딱 맞춰 이진탐색으로 로컬 압축합니다.</p></a><a href="/tools/privacy-blur" class="card" style="padding:16px;"><span class="tag tag-rose">개인정보 보호 · 로컬</span><h3 style="font-size:14.5px;margin:8px 0 4px;">개인정보 이미지 모자이크·블랙마스킹 도구</h3><p style="font-size:12.5px;">신분증·통장사본·계약서·카톡 캡처에서 마우스/터치로 드래그해 주민번호·계좌·얼굴을 100% 로컬에서 영구 가림 처리합니다.</p></a></div>
+    <div class="grid-3"><a href="/tools/id-photo-cropper" class="card" style="padding:16px;"><span class="tag tag-emerald">서버 전송 0% · 로컬</span><h3 style="font-size:14.5px;margin:8px 0 4px;">여권·반명함 증명사진 규격 자동 맞춤기</h3><p style="font-size:12.5px;">한국 여권(3.5×4.5cm), 반명함·이력서(3×4cm), 미국 비자(5×5cm) 규격을 브라우저에서 서버 업로드 없이 즉시 크롭·저장합니다.</p></a><a href="/tools/image-compressor" class="card" style="padding:16px;"><span class="tag tag-blue">채용·관공서 제출용</span><h3 style="font-size:14.5px;margin:8px 0 4px;">목표 용량(KB/MB) 이미지 자동 압축·변환기</h3><p style="font-size:12.5px;">관공서·이력서·블로그 제출용으로 500KB, 1MB, 2MB 등 원하는 목표 용량 이하에 딱 맞춰 이진탐색으로 로컬 압축합니다.</p></a><a href="/tools/privacy-blur" class="card" style="padding:16px;"><span class="tag tag-rose">신분증·서류 안전 제출</span><h3 style="font-size:14.5px;margin:8px 0 4px;">신분증 모자이크 + 제출용 대각선 워터마크 도구</h3><p style="font-size:12.5px;">신분증·통장사본·계약서에서 주민번호·계좌를 로컬에서 영구 가림 처리하고 'OO은행 대출 제출용' 대각선 도용 방지 워터마크를 한 번에 입힙니다.</p></a></div>
   </main>
   <footer class="site-footer">
     <div class="footer-inner">
       <div>
-        <div style="font-weight:800;color:#0F172A;font-size:14px;">UtilKey (utilkey.com)</div>
+        <div style="font-weight:800;color:#111315;font-size:14px;">UtilKey (utilkey.com)</div>
         <p style="margin:4px 0 0;">모든 계산기와 파일 도구는 100% 브라우저 내부에서 동작하며, 입력값과 파일은 외부 서버로 전송되지 않습니다.</p>
       </div>
       <div class="footer-links">
-        <a href="/">전체 허브</a><a href="/kr/">세무·금융</a><a href="/tools/">로컬 파일도구</a><a href="/en/">Global</a><a href="/game/">게임 확률</a><a href="/about">소개</a><a href="/privacy">개인정보처리방침</a><a href="/terms">이용약관</a><a href="/contact">문의</a>
+        <a href="/">전체 허브</a><a href="/kr/">세무·건보·대출</a><a href="/tools/">로컬 프라이버시 도구</a><a href="/en/">Global AI</a><a href="/guides/">가이드</a><a href="/about">소개</a><a href="/privacy">개인정보처리방침</a><a href="/terms">이용약관</a><a href="/contact">문의</a>
       </div>
     </div>
   </footer>
-  <script src="/assets/invoice-tool.js?v=20261215c"></script>
+  <script src="/assets/invoice-tool.js?v=20261215d"></script>
   <script>document.addEventListener('DOMContentLoaded', function(){ initInvoiceGenerator(); });</script>
 </body>
 </html>

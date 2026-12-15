@@ -15,7 +15,7 @@ TOOL_PAGES = [
     <div class="tool-grid">
       <div class="panel">
         <div id="id-dropzone" class="dropzone" style="margin-bottom:16px;">
-          <div style="font-weight:800;font-size:14px;color:#0F172A;">사진을 클릭하거나 여기로 드래그하세요</div>
+          <div style="font-weight:800;font-size:14px;color:#111315;">사진을 클릭하거나 여기로 드래그하세요</div>
           <div style="font-size:12px;color:#64748B;margin-top:4px;">JPG · PNG · WebP 지원 · 100% 내 기기에서만 처리</div>
           <input id="id-file" type="file" accept="image/*" class="hidden" />
         </div>
@@ -67,7 +67,7 @@ TOOL_PAGES = [
           </tbody>
         </table>
       </div>
-      <p>저장한 JPG 파일 용량을 500KB 이하 등 특정 수치로 정확히 맞추고 싶다면 <a href="/tools/image-compressor" style="color:#1D4ED8;text-decoration:underline;">목표 용량 이미지 압축기</a>를 함께 사용해 보세요.</p>""",
+      <p>저장한 JPG 파일 용량을 500KB 이하 등 특정 수치로 정확히 맞추고 싶다면 <a href="/tools/image-compressor" style="color:#0052FF;text-decoration:underline;">목표 용량 이미지 압축기</a>를 함께 사용해 보세요.</p>""",
         "faqs": [
             ("파란색 타원 가이드선도 다운로드된 사진에 같이 찍히나요?", "아니요. 파란 점선은 얼굴 비율을 맞추기 위한 미리보기 전용 가이드이며, 다운로드 버튼 클릭 시 가이드선이 완전히 제거된 깨끗한 원본 규격 JPG가 저장됩니다."),
             ("업로드한 내 얼굴 사진이 서버에 남지 않나요?", "네. UtilKey의 모든 이미지 도구는 백엔드 서버 업로드를 전혀 사용하지 않으며 브라우저 메모리 안에서만 처리됩니다."),
@@ -90,7 +90,7 @@ TOOL_PAGES = [
     <div class="tool-grid">
       <div class="panel">
         <div id="cmp-dropzone" class="dropzone" style="margin-bottom:16px;">
-          <div style="font-weight:800;font-size:14px;color:#0F172A;">압축할 이미지를 클릭하거나 드래그하세요</div>
+          <div style="font-weight:800;font-size:14px;color:#111315;">압축할 이미지를 클릭하거나 드래그하세요</div>
           <div style="font-size:12px;color:#64748B;margin-top:4px;">JPG · PNG · WebP · 100% 브라우저 로컬 처리</div>
           <input id="cmp-file" type="file" accept="image/*" class="hidden" />
         </div>
@@ -123,7 +123,7 @@ TOOL_PAGES = [
           <div class="kpi"><div class="kpi-label">절감률 / 해상도</div><div id="cmp-ratio" class="kpi-num c-blue" style="font-size:16px;">-</div></div>
         </div>
         <div class="panel">
-          <div id="cmp-status" style="font-size:13px;font-weight:700;color:#1D4ED8;margin-bottom:12px;">이미지를 불러오면 자동으로 목표 용량에 맞춰 압축됩니다.</div>
+          <div id="cmp-status" style="font-size:13px;font-weight:700;color:#0052FF;margin-bottom:12px;">이미지를 불러오면 자동으로 목표 용량에 맞춰 압축됩니다.</div>
           <div class="canvas-stage" style="padding:12px;">
             <img id="cmp-preview" alt="압축 결과 미리보기" class="hidden" style="max-height:340px;border-radius:6px;" />
           </div>
@@ -142,54 +142,93 @@ TOOL_PAGES = [
     },
     {
         "path": "tools/privacy-blur.html",
-        "tag": "개인정보 보호 · 로컬",
+        "tag": "신분증·서류 안전 제출",
         "tag_cls": "tag-rose",
-        "card_title": "개인정보 이미지 모자이크·블랙마스킹 도구",
-        "card_desc": "신분증·통장사본·계약서·카톡 캡처에서 마우스/터치로 드래그해 주민번호·계좌·얼굴을 100% 로컬에서 영구 가림 처리합니다.",
-        "title": "개인정보 이미지 모자이크·가리기 무료 도구 (서버 전송 0%) | UtilKey",
-        "desc": "신분증 뒷자리, 계좌번호, 전화번호, 얼굴을 외부 서버 전송 없이 브라우저에서 드래그로 즉시 모자이크 또는 블랙박스 마스킹하세요.",
-        "body": """    <nav class="breadcrumb"><a href="/">홈</a> / <a href="/tools/">로컬 파일 도구</a> / <span>개인정보 모자이크 도구</span></nav>
-    <h1 class="page-title">개인정보 이미지 모자이크·블랙마스킹 도구</h1>
-    <p class="page-desc">신분증 사본이나 카톡·계약서 캡처를 절대로 모르는 온라인 편집 서버에 업로드하지 마세요. 브라우저 로컬에서 드래그로 즉시 마스킹하고 PNG로 저장합니다.</p>
+        "card_title": "신분증 모자이크 + 제출용 대각선 워터마크 도구",
+        "card_desc": "신분증·통장사본·계약서에서 주민번호·계좌를 로컬에서 영구 가림 처리하고 'OO은행 대출 제출용' 대각선 도용 방지 워터마크를 한 번에 입힙니다.",
+        "title": "신분증 모자이크 & 제출용 워터마크 무료 도구 (서버 전송 0% 오프라인) | UtilKey",
+        "desc": "신분증 뒷자리·계좌번호를 외부 서버 전송 없이 브라우저 로컬에서 블랙박스/모자이크 가리고, 대출·계약·입사 제출용 대각선 도용 방지 워터마크를 즉시 삽입하세요.",
+        "body": """    <nav class="breadcrumb"><a href="/">홈</a> / <a href="/tools/">로컬 파일 도구</a> / <span>신분증 모자이크·제출용 워터마크</span></nav>
+    <h1 class="page-title">신분증 모자이크 + 제출용 대각선 워터마크 도구</h1>
+    <p class="page-desc">대출·부동산·입사 서류용 신분증과 통장사본을 절대로 외부 서버에 올리지 마세요. 브라우저 메모리에서 주민번호 뒷자리를 영구 마스킹하고 도용 방지 워터마크까지 10초 만에 입혀 저장합니다.</p>
+    <div id="uk-offline-badge" class="offline-pill"><span class="live-dot"></span>로컬 엔진 준비 완료 · 서버 전송 <strong>0 Bytes</strong> (지금 와이파이를 꺼도 작동합니다)</div>
     <div class="tool-grid">
       <div class="panel">
         <div id="pb-dropzone" class="dropzone" style="margin-bottom:16px;">
-          <div style="font-weight:800;font-size:14px;color:#0F172A;">마스킹할 이미지를 클릭하거나 드래그하세요</div>
-          <div style="font-size:12px;color:#64748B;margin-top:4px;">100% 오프라인 로컬 처리 · 외부 전송 0%</div>
+          <div style="font-weight:800;font-size:14px;color:#111315;">신분증·서류 이미지를 클릭하거나 드래그하세요</div>
+          <div style="font-size:12px;color:#6B7280;margin-top:4px;">100% 브라우저 로컬 처리 · 원본 서버 업로드 0%</div>
           <input id="pb-file" type="file" accept="image/*" class="hidden" />
         </div>
         <div class="field">
-          <label for="pb-mode" style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;">가림 방식</label>
+          <label for="pb-mode" style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;">1단계 · 개인정보 가림 방식</label>
           <select id="pb-mode">
-            <option value="mosaic" selected>픽셀 모자이크 (자연스러운 블러)</option>
-            <option value="black">완전 블랙박스 마스킹 (복원 불가 최고 보안)</option>
+            <option value="black" selected>완전 블랙박스 마스킹 (AI 복원 불가 · 신분증 추천)</option>
+            <option value="mosaic">픽셀 모자이크 (얼굴·배경·차량번호 추천)</option>
           </select>
         </div>
         <div class="field">
           <div class="field-head"><label for="pb-strength">모자이크 블록 강도</label></div>
-          <input id="pb-strength" type="range" min="6" max="36" step="2" value="16" />
+          <input id="pb-strength" type="range" min="6" max="36" step="2" value="18" />
+        </div>
+        <div class="field" style="padding-top:12px;border-top:1px solid #E5E7EB;">
+          <label for="pb-wm-text" style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;">2단계 · 도용 방지 대각선 워터마크 (선택)</label>
+          <div class="preset-bar" style="margin-bottom:8px;">
+            <button type="button" class="preset-chip pb-wm-preset" data-wm="OO은행 대출 심사 제출용 · 타 용도 사용 금지">대출 제출용</button>
+            <button type="button" class="preset-chip pb-wm-preset" data-wm="부동산 임대차 계약 확인용 · 복사 금지">부동산 계약용</button>
+            <button type="button" class="preset-chip pb-wm-preset" data-wm="입사·채용 서류 제출용 · 타 용도 사용 금지">입사 서류용</button>
+            <button type="button" class="preset-chip pb-wm-preset" data-wm="관공서 민원 제출용 · 타 용도 사용 금지">관공서 민원용</button>
+            <button type="button" class="preset-chip pb-wm-preset" data-wm="">없음</button>
+          </div>
+          <input id="pb-wm-text" type="text" placeholder="예: OO은행 대출 제출용 · 타 용도 사용 금지" value="" />
+          <div class="field-row" style="margin-top:10px;">
+            <div>
+              <label for="pb-wm-opacity" style="display:block;font-size:12px;font-weight:600;color:#6B7280;margin-bottom:4px;">워터마크 진하기</label>
+              <input id="pb-wm-opacity" type="range" min="10" max="55" step="3" value="26" />
+            </div>
+            <div>
+              <label for="pb-wm-color" style="display:block;font-size:12px;font-weight:600;color:#6B7280;margin-bottom:4px;">글자 색상</label>
+              <input id="pb-wm-color" type="color" value="#111315" style="height:36px;padding:3px;" />
+            </div>
+          </div>
+          <label style="display:flex;align-items:center;gap:7px;font-size:12.5px;color:#374151;margin-top:10px;cursor:pointer;">
+            <input id="pb-wm-date" type="checkbox" checked style="width:auto;" />
+            워터마크 끝에 오늘 날짜 자동 표기 (예: 2026-12-15)
+          </label>
         </div>
         <div style="display:flex;gap:8px;margin-bottom:10px;">
-          <button type="button" id="pb-undo" class="btn btn-secondary" style="flex:1;">실행 취소</button>
+          <button type="button" id="pb-undo" class="btn btn-secondary" style="flex:1;">마지막 가림 취소</button>
           <button type="button" id="pb-clear" class="btn btn-secondary" style="flex:1;">전체 초기화</button>
         </div>
-        <button type="button" id="pb-download" class="btn btn-primary" style="width:100%;">마스킹 완료 PNG 저장</button>
-        <div id="pb-count" style="margin-top:10px;font-size:12.5px;color:#475569;text-align:center;font-weight:600;">0개 영역</div>
+        <button type="button" id="pb-download" class="btn btn-primary" style="width:100%;">안전 제출용 PNG 저장</button>
+        <div id="pb-count" style="margin-top:10px;font-size:12.5px;color:#6B7280;text-align:center;font-weight:600;">0개 영역</div>
       </div>
       <div class="panel">
-        <div style="font-size:13px;font-weight:700;color:#475569;margin-bottom:10px;">작업 영역 (가릴 부분을 마우스나 손가락으로 드래그하세요)</div>
+        <div style="font-size:13px;font-weight:700;color:#374151;margin-bottom:10px;">작업 영역 (주민번호 뒷자리·계좌번호 위를 마우스나 손가락으로 드래그하세요)</div>
         <div class="canvas-stage" style="padding:10px;">
-          <canvas id="pb-canvas" style="cursor:crosshair;max-height:480px;border-radius:6px;"></canvas>
+          <canvas id="pb-canvas" style="cursor:crosshair;max-height:500px;border-radius:6px;"></canvas>
+        </div>
+        <div class="cluster-strip" style="margin-top:14px;">
+          <a href="/tools/image-compressor" class="cluster-link">
+            <span class="cluster-kicker">다음 단계 · 용량 맞춤</span>
+            <span class="cluster-title">제출용 이미지 200KB·500KB 압축하기 →</span>
+            <span class="cluster-sub">정부24·채용사이트 업로드 용량 제한 즉시 맞추기</span>
+          </a>
+          <a href="/tools/pdf-merger-splitter" class="cluster-link">
+            <span class="cluster-kicker">다음 단계 · 서류 합치기</span>
+            <span class="cluster-title">통장사본·계약서 PDF 로컬 합치기 →</span>
+            <span class="cluster-sub">회사 보안망에서도 전송 0%로 PDF 병합</span>
+          </a>
         </div>
       </div>
     </div>""",
-        "article": """      <h2>주민등록번호·신분증 사본 가릴 때 모자이크 vs 블랙박스 선택법</h2>
-      <p>최근 AI 초해상도 복원 기술 때문에 약한 모자이크나 가우시안 블러로 가린 숫자는 복원 위험이 존재합니다. 주민등록번호 뒷자리, 신용카드 번호, 계좌번호처럼 <strong>절대 노출되면 안 되는 민감 텍스트는 '완전 블랙박스 마스킹'</strong>을 선택해 원본 픽셀 데이터를 완전히 덮어쓰는 것이 보안상 가장 안전합니다. 얼굴이나 배경 차량번호 등 시각적 부드러움이 필요할 때는 블록 강도 16 이상의 픽셀 모자이크를 권장합니다.</p>""",
+        "article": """      <h2>신분증 사본 제출 시 필수 보안 2단계: 블랙박스 마스킹 + 제출용 워터마크</h2>
+      <p>최근 AI 초해상도 복원 기술 때문에 약한 모자이크나 가우시안 블러로 가린 숫자는 복원 위험이 존재합니다. 주민등록번호 뒷자리, 운전면허번호, 계좌번호처럼 <strong>절대 노출되면 안 되는 민감 텍스트는 '완전 블랙박스 마스킹'</strong>을 선택해 원본 픽셀 데이터를 완전히 덮어쓰는 것이 가장 안전합니다.</p>
+      <p>또한 신분증 사본이 다른 대출·휴대폰 개통 등에 악용되는 것을 막으려면 <strong>"OO은행 대출 심사 제출용 · 타 용도 사용 금지 (제출일자)"</strong> 형태의 반투명 대각선 워터마크를 함께 입혀 보내는 것이 금융감독원 권장 실무입니다. UtilKey는 모든 처리를 기기 내 HTML5 Canvas로만 수행하므로 페이지를 연 뒤 와이파이·데이터를 꺼도 100% 동일하게 작동합니다.</p>""",
         "faqs": [
-            ("블랙박스로 가린 뒤 PNG로 저장하면 원본 글자가 파일에 남아있나요?", "아니요. HTML5 Canvas에 불투명 단색 픽셀로 완전히 덮어쓴 뒤 새 PNG 비트맵으로 렌더링하므로 레이어나 원본 문자가 전혀 남지 않습니다."),
-            ("여러 군데를 한 번에 가릴 수 있나요?", "네. 필요한 만큼 계속 드래그해서 여러 영역을 추가할 수 있으며, 잘못 그렸다면 '실행 취소' 버튼으로 마지막 영역만 지울 수 있습니다."),
-            ("스마트폰 터치 화면에서도 드래그가 되나요?", "네. 터치 이벤트를 지원해 모바일에서도 손가락으로 영역을 지정해 바로 가릴 수 있습니다."),
-            ("네트워크를 끊고 오프라인에서도 작동하나요?", "페이지가 로드된 이후에는 인터넷 연결을 꺼도 100% 동일하게 마스킹과 저장이 작동합니다."),
+            ("정말 외부 서버로 신분증 이미지가 전송되지 않나요?", "네. 브라우저 개발자도구(Network 탭)에서 확인하거나 지금 바로 와이파이·비행기 모드를 켠 상태에서도 마스킹, 워터마크 삽입, PNG 저장이 100% 동일하게 작동합니다."),
+            ("블랙박스로 가린 뒤 PNG로 저장하면 원본 글자가 파일에 남아있나요?", "아니요. HTML5 Canvas에 불투명 단색 픽셀로 완전히 덮어쓴 뒤 새 PNG 비트맵으로 렌더링하므로 레이어나 원본 문자가 전혀 복원되지 않습니다."),
+            ("대각선 워터마크 문구만 넣고 마스킹은 안 해도 되나요?", "네. 드래그 가림 없이 워터마크 문구만 입력하거나 프리셋 버튼을 누른 뒤 바로 저장하면 제출용 워터마크만 입혀진 PNG가 생성됩니다."),
+            ("스마트폰에서도 주민번호 가리기와 워터마크 삽입이 되나요?", "네. 모바일 터치 드래그를 완벽 지원해 스마트폰 카메라로 찍은 신분증도 앱 설치 없이 10초 만에 안전 제출용으로 저장할 수 있습니다."),
         ],
         "script": "  <script>document.addEventListener('DOMContentLoaded', function(){ initPrivacyBlur(); });</script>",
     },
@@ -241,7 +280,7 @@ TOOL_PAGES = [
         <button type="button" id="inv-add-row" class="btn btn-secondary">+ 품목 행 추가</button>
         <div style="text-align:right;font-size:14px;line-height:1.8;">
           공급가액 합계: <strong id="inv-supply" class="tabular">0원</strong> · 부가세: <strong id="inv-vat" class="tabular">0원</strong><br/>
-          <span style="font-size:18px;font-weight:800;color:#1D4ED8;">총 합계금액: <span id="inv-grand" class="tabular">0원</span></span>
+          <span style="font-size:18px;font-weight:800;color:#0052FF;">총 합계금액: <span id="inv-grand" class="tabular">0원</span></span>
         </div>
       </div>
       <div style="margin-top:14px;">
@@ -257,7 +296,7 @@ TOOL_PAGES = [
             ("입력한 거래처 정보나 계좌번호가 서버에 남지 않나요?", "네. 어떠한 거래 정보도 외부 서버로 전송되지 않으며 브라우저 탭을 닫으면 즉시 삭제됩니다."),
             ("품목을 여러 개 추가할 수 있나요?", "'+ 품목 행 추가' 버튼으로 원하는 만큼 항목을 추가하고 개별 삭제할 수 있습니다."),
         ],
-        "script": "  <script src=\"/assets/invoice-tool.js?v=20261215c\"></script>\n  <script>document.addEventListener('DOMContentLoaded', function(){ initInvoiceGenerator(); });</script>",
+        "script": "  <script src=\"/assets/invoice-tool.js?v=20261215d\"></script>\n  <script>document.addEventListener('DOMContentLoaded', function(){ initInvoiceGenerator(); });</script>",
     },
     {
         "path": "tools/pdf-merger-splitter.html",
@@ -283,7 +322,7 @@ TOOL_PAGES = [
           <button type="button" id="pdf-merge-run" class="btn btn-primary" style="flex:1;">PDF 하나로 합치기</button>
           <button type="button" id="pdf-merge-clear" class="btn btn-secondary">비우기</button>
         </div>
-        <div id="pdf-merge-status" style="margin-top:10px;font-size:12.5px;font-weight:700;color:#1D4ED8;"></div>
+        <div id="pdf-merge-status" style="margin-top:10px;font-size:12.5px;font-weight:700;color:#0052FF;"></div>
       </div>
       <div class="panel">
         <h2 style="margin:0 0 12px;font-size:17px;font-weight:800;">2. 원하는 페이지만 추출하기 (Split)</h2>
@@ -308,7 +347,7 @@ TOOL_PAGES = [
             ("원본 PDF의 텍스트 선택이나 벡터 품질이 깨지지 않나요?", "이미지로 재렌더링하지 않고 PDF 페이지 객체 자체를 그대로 복사하므로 텍스트 검색과 고해상도 인쇄 품질이 100% 유지됩니다."),
             ("모바일 아이폰·안드로이드에서도 작동하나요?", "네. 모바일 파일 앱에서 PDF를 선택해 바로 병합·추출한 뒤 저장할 수 있습니다."),
         ],
-        "script": '  <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>\n  <script src="/assets/pdf-qr-tools.js?v=20261215c"></script>\n  <script>document.addEventListener("DOMContentLoaded", function(){ initPdfTools(); });</script>',
+        "script": '  <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>\n  <script src="/assets/pdf-qr-tools.js?v=20261215d"></script>\n  <script>document.addEventListener("DOMContentLoaded", function(){ initPdfTools(); });</script>',
     },
     {
         "path": "tools/qr-code-generator.html",
@@ -336,7 +375,7 @@ TOOL_PAGES = [
           </select>
         </div>
         <div class="field-row" style="margin-bottom:18px;">
-          <div><label for="qr-fg" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">전경(코드) 색상</label><input id="qr-fg" type="color" value="#0F172A" style="height:40px;padding:4px;" /></div>
+          <div><label for="qr-fg" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">전경(코드) 색상</label><input id="qr-fg" type="color" value="#111315" style="height:40px;padding:4px;" /></div>
           <div><label for="qr-bg" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">배경 색상</label><input id="qr-bg" type="color" value="#FFFFFF" style="height:40px;padding:4px;" /></div>
         </div>
         <div style="display:flex;gap:10px;">
@@ -357,6 +396,6 @@ TOOL_PAGES = [
             ("와이파이(Wi-Fi) 자동 접속 QR코드는 어떻게 만드나요?", "입력창에 WIFI:T:WPA;S:와이파이이름;P:비밀번호;; 형식으로 입력하면 스마트폰 카메라로 찍자마자 자동 연결되는 Wi-Fi QR코드가 생성됩니다."),
             ("어두운 배경에 밝은 QR코드를 써도 인식이 잘 되나요?", "일부 구형 카메라 앱은 반전 QR코드 인식이 느릴 수 있으므로, 가급적 밝은 배경(흰색) + 어두운 전경색(검정/네이비) 조합을 추천합니다."),
         ],
-        "script": '  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>\n  <script src="/assets/pdf-qr-tools.js?v=20261215c"></script>\n  <script>document.addEventListener("DOMContentLoaded", function(){ initQrGenerator(); });</script>',
+        "script": '  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>\n  <script src="/assets/pdf-qr-tools.js?v=20261215d"></script>\n  <script>document.addEventListener("DOMContentLoaded", function(){ initQrGenerator(); });</script>',
     },
 ]

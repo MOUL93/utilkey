@@ -134,10 +134,18 @@ def render_page(
   <meta property="og:description" content="{description}" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="{canonical}" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="{BASE_URL}/assets/og-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="{title}" />
   <meta name="twitter:description" content="{description}" />
+  <meta name="twitter:image" content="{BASE_URL}/assets/og-cover.jpg" />
   <meta name="google-adsense-account" content="{ADSENSE_ID}" />
+  <meta name="naver-site-verification" content="a03603d15dfd5e1363d44794bef5d141061c4141" />
+  <meta name="msvalidate.01" content="6E91FA5B8F0F58510BE515BB56BBCAB8" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="alternate" type="application/rss+xml" title="UtilKey Feed" href="{BASE_URL}/rss.xml" />
   <link rel="canonical" href="{canonical}" />
@@ -293,18 +301,63 @@ def main():
     ]
 
     home_body = f"""    <section class="hero">
-      <div class="hero-pill">2026–2027 최신 기준 반영 · 100% 브라우저 로컬 연산 · 서버 전송 0%</div>
-      <h1>실무 금융·AI 비용·프라이버시 파일 도구,<br/>설치 없이 1초 만에 계산하고 처리하세요</h1>
-      <p>UtilKey는 한국 2026·2027 세무·급여 시뮬레이터, 글로벌 AI API·크리에이터 수익 계산기, 서버 업로드 없는 브라우저 이미지 도구를 무료로 제공합니다.</p>
-      <div class="hero-search">
-        <input type="text" id="uk-tool-search" placeholder="도구 검색 (예: 건보료, 최저임금, 퇴직금, 연말정산, AI API, 여권사진, 모자이크...)" aria-label="도구 검색" />
+      <div>
+        <div class="hero-eyebrow"><span class="hero-dot"></span>2026–2027 공식 법령 기준 · 100% 브라우저 로컬 연산</div>
+        <h1>금융 계산부터 AI 비용·파일 처리까지,<br/>로그인 없이 바로 쓰는 정밀 웹 도구</h1>
+        <p>한국 2027 최저임금·세무·부동산 계산기, 글로벌 AI API·미국 모기지 시뮬레이터, 서버 전송 0% 로컬 PDF·이미지 도구를 한곳에 모았습니다.</p>
+        <div class="hero-search">
+          <svg class="hero-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" id="uk-tool-search" placeholder="도구 검색 (취득세, 최저임금, 연말정산, AI API, PDF, 가챠...)" aria-label="도구 검색" />
+          <span class="hero-kbd">⌘K</span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="/assets/img/hero-og.webp" alt="UtilKey 정밀 금융·AI·로컬 유틸리티 워크벤치" width="640" height="400" loading="eager" />
       </div>
     </section>
 
+    <div class="suite-grid">
+      <a href="/kr/" class="suite-card">
+        <div class="suite-thumb"><img src="/assets/img/cat-kr-finance.webp" alt="한국 세무·급여·부동산 계산기" width="320" height="200" loading="lazy" /></div>
+        <div class="suite-body">
+          <span class="suite-kicker">KR FINANCE · {len(KR_PAGES)} TOOLS</span>
+          <h3>한국 세무·급여·부동산</h3>
+          <p>2027 최저임금, 연말정산, 건보료, 취득세, 대환대출, 퇴직금 IRP</p>
+        </div>
+      </a>
+      <a href="/en/" class="suite-card">
+        <div class="suite-thumb"><img src="/assets/img/cat-en-ai.webp" alt="Global AI, SaaS and US Finance Calculators" width="320" height="200" loading="lazy" /></div>
+        <div class="suite-body">
+          <span class="suite-kicker">GLOBAL AI &amp; FINANCE · {len(EN_PAGES)} TOOLS</span>
+          <h3>Global AI &amp; US Finance</h3>
+          <p>LLM API Cost, SaaS MRR, US Mortgage, FIRE Compound, Creator RPM</p>
+        </div>
+      </a>
+      <a href="/tools/" class="suite-card">
+        <div class="suite-thumb"><img src="/assets/img/cat-tools.webp" alt="100% 로컬 프라이버시 파일 도구" width="320" height="200" loading="lazy" /></div>
+        <div class="suite-body">
+          <span class="suite-kicker">PRIVACY LOCAL · {len(TOOL_PAGES)} TOOLS</span>
+          <h3>로컬 파일·문서 도구</h3>
+          <p>여권사진, 용량 압축, 개인정보 모자이크, PDF 합치기, 견적서, QR</p>
+        </div>
+      </a>
+      <a href="/game/" class="suite-card">
+        <div class="suite-thumb"><img src="/assets/img/cat-game.webp" alt="게임 확률 시뮬레이터" width="320" height="200" loading="lazy" /></div>
+        <div class="suite-body">
+          <span class="suite-kicker">GAME MATH · {len(GAME_PAGES)} TOOLS</span>
+          <h3>게임 가챠·강화 확률</h3>
+          <p>원신·스타레일·명조 소프트 천장 DP, RPG 강화 기댓값·억까 컷</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="section-head" style="margin-top:16px;">
+      <h2>전체 도구 디렉토리</h2>
+    </div>
     <div class="filter-bar" role="tablist" aria-label="카테고리 필터">
-      <button type="button" class="filter-btn active" data-filter="all">전체 도구 ({len(all_tool_cards)})</button>
+      <button type="button" class="filter-btn active" data-filter="all">전체 ({len(all_tool_cards)})</button>
       <button type="button" class="filter-btn" data-filter="kr">한국 세무·금융 ({len(KR_PAGES)})</button>
-      <button type="button" class="filter-btn" data-filter="en">Global AI &amp; SaaS ({len(EN_PAGES)})</button>
+      <button type="button" class="filter-btn" data-filter="en">Global AI &amp; Finance ({len(EN_PAGES)})</button>
       <button type="button" class="filter-btn" data-filter="tools">로컬 파일·문서 ({len(TOOL_PAGES)})</button>
       <button type="button" class="filter-btn" data-filter="game">게임 확률 ({len(GAME_PAGES)})</button>
     </div>
@@ -317,19 +370,19 @@ def main():
 
     <div class="section-head">
       <h2>실전 심층 가이드 &amp; 리서치</h2>
-      <a href="/guides/">전체 가이드 보기 →</a>
+      <a href="/guides/">전체 {len(GUIDE_PAGES)}편 보기 →</a>
     </div>
     <div class="grid-2">
       {"".join(guide_cards_html)}
     </div>
 
     <article class="article">
-      <h2>왜 UtilKey인가요?</h2>
-      <p>많은 무료 계산기·파일 변환 사이트가 구버전 요율을 그대로 방치하거나, 사용자의 급여·신분증 사진을 외부 서버로 업로드합니다. UtilKey는 세 가지 원칙으로 모든 도구를 설계합니다.</p>
+      <h2>설계 원칙: 정확성, 프라이버시, 속도</h2>
+      <p>UtilKey는 단순 추측치나 구버전 요율을 배제하고, 공식 고시 수치와 클라이언트 로컬 실행 원칙을 기준으로 모든 도구를 설계합니다.</p>
       <ul>
-        <li><strong>연도 비교 지원 (2026 vs 2027):</strong> 최저임금(10,320원 → 10,700원), 장기요양보험료율(13.14% → 13.90%), 실업급여 하한액(66,048원 → 68,480원) 등 최신 개정 법령을 선택·비교할 수 있습니다.</li>
-        <li><strong>100% 클라이언트 로컬 실행:</strong> 소득 정보, API 트래픽, 증명사진, 모자이크 대상 이미지는 절대 외부 서버로 전송되지 않고 이용자 기기의 브라우저 메모리에서만 즉시 처리됩니다.</li>
-        <li><strong>투명한 산식과 공식 출처 공개:</strong> 모든 도구 하단에 적용 공식, 구간표, 실제 계산 사례와 공식 기관 기준을 함께 명시합니다.</li>
+        <li><strong>연도 비교 지원 (2026 vs 2027):</strong> 최저임금(10,320원 → 10,700원), 장기요양보험료율(13.14% → 13.90%), 실업급여 하한액(66,048원 → 68,480원) 등 최신 개정 법령을 즉시 대조합니다.</li>
+        <li><strong>100% 브라우저 로컬 연산:</strong> 급여·세금 입력값, 여권사진, 계약서 PDF, 모자이크 대상 이미지는 외부 서버로 전송되지 않고 기기 메모리 안에서만 처리됩니다.</li>
+        <li><strong>투명한 산식과 출처 공개:</strong> 모든 도구 하단에 적용 공식, 구간표, 실제 계산 사례와 공식 기관 기준을 명시합니다.</li>
       </ul>
     </article>"""
 
@@ -359,11 +412,16 @@ def main():
     sitemap_urls.append(
         render_page(
             "kr/index.html",
-            "한국 2026·2027 세무·급여·실업급여 계산기 모음 | UtilKey",
-            "2027년 최저임금 10,700원, 장기요양 13.90%, 직장인 부업 건보료, 3.3% 종소세 환급, 간이 vs 일반 부가세, 퇴직금 IRP, 연말정산 카드 환급 계산기.",
-            f"""    <nav class="breadcrumb"><a href="/">홈</a> / <span>한국 세무·급여 계산기</span></nav>
-    <h1 class="page-title">한국 2026·2027 세무·급여·실무 계산기 ({len(KR_PAGES)}종)</h1>
-    <p class="page-desc">직장인 N잡러, 3.3% 프리랜서, 개인사업자, 퇴사·이직 예정자가 2026년과 2027년 최신 법령 기준으로 세금과 수령액을 직접 비교할 수 있습니다.</p>
+            "한국 2026·2027 세무·급여·부동산 계산기 모음 | UtilKey",
+            "2027년 최저임금 10,700원, 장기요양 13.90%, 직장인 부업 건보료, 3.3% 종소세 환급, 아파트 취득세, 대환대출, 퇴직금 IRP, 연말정산 계산기.",
+            f"""    <nav class="breadcrumb"><a href="/">UtilKey</a> / <span>한국 세무·급여·부동산</span></nav>
+    <div class="hub-banner">
+      <div>
+        <h1 class="page-title">한국 2026·2027 세무·급여·부동산 계산기 ({len(KR_PAGES)}종)</h1>
+        <p class="page-desc" style="margin-bottom:0;">직장인, N잡러, 프리랜서, 주택 매수·퇴사 예정자가 2026년과 2027년 공식 고시 기준으로 세금과 실수령액을 즉시 대조할 수 있습니다.</p>
+      </div>
+      <div class="hub-banner-art"><img src="/assets/img/cat-kr-finance.webp" alt="한국 세무·금융 계산기" width="180" height="180" /></div>
+    </div>
     <div class="grid-2">{kr_cards}</div>""",
             active_nav="kr",
             lang="ko",
@@ -378,11 +436,16 @@ def main():
     sitemap_urls.append(
         render_page(
             "en/index.html",
-            "Global AI API, Creator Revenue & Freelance Rate Calculators | UtilKey",
-            "Free browser-side calculators for LLM API token costs (OpenAI, Claude, Gemini, DeepSeek), YouTube/Substack net revenue, and US freelance hourly rates.",
-            f"""    <nav class="breadcrumb"><a href="/">Home</a> / <span>Global AI &amp; Creator Calculators</span></nav>
-    <h1 class="page-title">Global AI, Creator &amp; Freelance Calculators ({len(EN_PAGES)} Tools)</h1>
-    <p class="page-desc">Fast, transparent financial calculators built for indie developers, creators, and US freelancers. Instant client-side math with zero login required.</p>
+            "Global AI API, SaaS & US Personal Finance Calculators | UtilKey",
+            "Free browser-side calculators for LLM API token costs, SaaS MRR & churn, US mortgage extra payments, FIRE compound interest, and freelance rates.",
+            f"""    <nav class="breadcrumb"><a href="/">UtilKey</a> / <span>AI, SaaS &amp; US Finance</span></nav>
+    <div class="hub-banner">
+      <div>
+        <h1 class="page-title">AI, SaaS &amp; Personal Finance Calculators ({len(EN_PAGES)} Tools)</h1>
+        <p class="page-desc" style="margin-bottom:0;">Fast, transparent financial calculators built for indie developers, founders, creators, and US homeowners. 100% client-side with zero login.</p>
+      </div>
+      <div class="hub-banner-art"><img src="/assets/img/cat-en-ai.webp" alt="AI and Personal Finance Calculators" width="180" height="180" /></div>
+    </div>
     <div class="grid-3">{en_cards}</div>""",
             active_nav="en",
             lang="en",
@@ -397,11 +460,16 @@ def main():
     sitemap_urls.append(
         render_page(
             "tools/index.html",
-            "100% 브라우저 로컬 파일·이미지 도구 (서버 전송 0%) | UtilKey",
-            "외부 서버 업로드 없이 브라우저 안에서 즉시 처리되는 한국 여권·증명사진 크롭, 목표 용량 이미지 압축, 개인정보 모자이크·블러 무료 도구.",
-            f"""    <nav class="breadcrumb"><a href="/">홈</a> / <span>로컬 브라우저 도구</span></nav>
-    <h1 class="page-title">100% 로컬 처리 브라우저 이미지 도구 ({len(TOOL_PAGES)}종)</h1>
-    <p class="page-desc">민감한 여권사진, 이력서 사진, 신분증·계약서 캡처를 외부 서버에 올리지 마세요. 모든 처리는 HTML5 Canvas로 내 기기 내부에서만 실행됩니다.</p>
+            "100% 브라우저 로컬 파일·이미지·PDF 도구 (서버 전송 0%) | UtilKey",
+            "외부 서버 업로드 없이 브라우저 안에서 즉시 처리되는 한국 여권·증명사진 크롭, 목표 용량 압축, 개인정보 모자이크, PDF 합치기, 견적서·QR 무료 도구.",
+            f"""    <nav class="breadcrumb"><a href="/">UtilKey</a> / <span>로컬 파일·문서 도구</span></nav>
+    <div class="hub-banner">
+      <div>
+        <h1 class="page-title">100% 로컬 처리 브라우저 파일·문서 도구 ({len(TOOL_PAGES)}종)</h1>
+        <p class="page-desc" style="margin-bottom:0;">민감한 여권사진, 계약서 PDF, 신분증 사본을 외부 서버에 올리지 마세요. 모든 처리는 내 기기 브라우저 메모리에서만 안전하게 실행됩니다.</p>
+      </div>
+      <div class="hub-banner-art"><img src="/assets/img/cat-tools.webp" alt="로컬 프라이버시 파일 도구" width="180" height="180" /></div>
+    </div>
     <div class="grid-3">{tool_cards}</div>""",
             active_nav="tools",
             lang="ko",
@@ -418,9 +486,14 @@ def main():
             "game/index.html",
             "게임 가챠 천장·강화 확률 시뮬레이터 모음 | UtilKey",
             "원신·스타레일·명조·ZZZ·블루 아카이브·니케 가챠 천장 확률 및 RPG 강화 기댓값·억까 비용 계산기.",
-            f"""    <nav class="breadcrumb"><a href="/">홈</a> / <span>게임 확률 도구</span></nav>
-    <h1 class="page-title">게임 가챠·강화 확률 시뮬레이터 ({len(GAME_PAGES)}종)</h1>
-    <p class="page-desc">단순 추측이 아닌 정확한 마르코프 DP와 기하분포 수식으로 뽑기 성공 확률, 천장 과금 예산, 강화 90% 안전 컷을 즉시 계산합니다.</p>
+            f"""    <nav class="breadcrumb"><a href="/">UtilKey</a> / <span>게임 확률 도구</span></nav>
+    <div class="hub-banner">
+      <div>
+        <h1 class="page-title">게임 가챠·강화 확률 시뮬레이터 ({len(GAME_PAGES)}종)</h1>
+        <p class="page-desc" style="margin-bottom:0;">단순 추측이 아닌 정확한 마르코프 DP와 기하분포 수식으로 뽑기 성공 확률, 천장 과금 예산, 강화 90% 안전 컷을 즉시 계산합니다.</p>
+      </div>
+      <div class="hub-banner-art"><img src="/assets/img/cat-game.webp" alt="게임 확률 시뮬레이터" width="180" height="180" /></div>
+    </div>
     <div class="grid-2">{game_cards}</div>""",
             active_nav="game",
             lang="ko",
@@ -612,20 +685,48 @@ def main():
         render_page(
             "contact.html",
             "문의하기 및 오류 제보 (Contact) | UtilKey",
-            "UtilKey 법령 업데이트 제보, 계산기 버그 신고, 신규 도구 제안 및 제휴 문의 안내.",
-            """    <nav class="breadcrumb"><a href="/">홈</a> / <span>문의하기</span></nav>
-    <article class="article" style="margin-top:0;max-width:720px;">
-      <h1 class="page-title">문의하기 및 오류 제보 (Contact)</h1>
-      <p>법령·요율 변경 제보, 계산기 버그 신고, 새로 추가되었으면 하는 유틸리티 제안, 광고·제휴 문의는 아래 이메일로 보내주세요. 확인 후 순차적으로 답변드립니다.</p>
-      <div class="callout">
-        <strong>공식 이메일:</strong> <a id="uk-contact-email" href="mailto:moospacecontact@gmail.com" style="color:#1D4ED8;font-weight:700;text-decoration:underline;">moospacecontact@gmail.com</a>
+            "UtilKey 법령 업데이트 제보, 계산기 버그 신고, 신규 도구 제안 및 제휴 문의를 웹 폼으로 바로 접수하세요.",
+            """    <nav class="breadcrumb"><a href="/">UtilKey</a> / <span>문의하기</span></nav>
+    <div class="panel" style="max-width:680px;">
+      <h1 class="page-title">문의하기 및 오류 제보</h1>
+      <p class="page-desc" style="margin-bottom:20px;">법령·요율 변경 제보, 계산기 오류 신고, 신규 도구 제안 및 제휴 문의를 아래 양식으로 남겨주시면 담당 메일로 안전하게 전달됩니다.</p>
+      <div id="uk-contact-sent" class="callout callout-emerald hidden" style="margin-bottom:18px;">
+        <strong>문의가 정상적으로 접수되었습니다.</strong> 확인 후 입력하신 이메일로 순차 회신드리겠습니다.
       </div>
-      <h2>빠른 처리를 위해 함께 보내주시면 좋은 정보</h2>
-      <ul>
-        <li>오류가 발생한 페이지 주소(URL) 및 입력하신 수치 예시</li>
-        <li>법령·가격 변경 제보 시 공식 기관 공고 또는 가격표 링크</li>
-      </ul>
-    </article>""",
+      <form action="https://formsubmit.co/contact@utilkey.com" method="POST">
+        <input type="hidden" name="_subject" value="[UtilKey 문의] 새 메시지가 도착했습니다" />
+        <input type="hidden" name="_next" value="https://utilkey.com/contact?sent=1" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+        <div class="field-row" style="margin-bottom:16px;">
+          <div>
+            <label for="ct-type" style="display:block;font-size:12.5px;font-weight:600;margin-bottom:6px;color:#374151;">문의 유형</label>
+            <select id="ct-type" name="category">
+              <option value="법령·요율 업데이트 제보">법령·요율 업데이트 제보</option>
+              <option value="계산기 오류·버그 신고">계산기 오류·버그 신고</option>
+              <option value="신규 도구 제안">신규 도구 제안</option>
+              <option value="광고·제휴 문의">광고·제휴 문의</option>
+            </select>
+          </div>
+          <div>
+            <label for="ct-email" style="display:block;font-size:12.5px;font-weight:600;margin-bottom:6px;color:#374151;">회신받을 이메일</label>
+            <input id="ct-email" name="email" type="email" required placeholder="you@example.com" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="ct-page" style="display:block;font-size:12.5px;font-weight:600;margin-bottom:6px;color:#374151;">관련 페이지 주소 (선택)</label>
+          <input id="ct-page" name="page_url" type="text" placeholder="예: https://utilkey.com/kr/minimum-wage" />
+        </div>
+        <div class="field">
+          <label for="ct-msg" style="display:block;font-size:12.5px;font-weight:600;margin-bottom:6px;color:#374151;">문의 내용</label>
+          <textarea id="ct-msg" name="message" rows="5" required placeholder="오류 상황, 제안 내용 또는 문의 사항을 자유롭게 적어주세요." style="width:100%;padding:10px 12px;border-radius:8px;border:1px solid #D1D5DB;font-family:inherit;font-size:14px;resize:vertical;"></textarea>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:8px;">
+          <span style="font-size:12px;color:#6B7280;">회신 이메일은 답변 발송 목적 외에 보관·활용되지 않습니다.</span>
+          <button type="submit" class="btn btn-primary">문의 보내기</button>
+        </div>
+      </form>
+    </div>""",
             active_nav="about",
             lang="ko",
         )

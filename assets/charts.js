@@ -20,18 +20,18 @@ window.UtilCharts = (function () {
     // Horizontal grid lines
     for (var g = 0; g <= 3; g++) {
       var gy = padT + (plotH * g) / 3;
-      svg += '<line x1="' + padL + '" y1="' + gy + '" x2="' + (W - padR) + '" y2="' + gy + '" stroke="#E2E8F0" stroke-dasharray="3,3"/>';
+      svg += '<line x1="' + padL + '" y1="' + gy + '" x2="' + (W - padR) + '" y2="' + gy + '" stroke="#E5E7EB" stroke-dasharray="3,3"/>';
     }
     items.forEach(function (d, i) {
       var val = Math.max(0, d.value);
       var h = Math.max(4, (val / maxVal) * plotH);
       var x = padL + i * slotW + (slotW - barW) / 2;
       var y = padT + plotH - h;
-      var color = d.color || "#1D4ED8";
+      var color = d.color || "#0052FF";
       var labelVal = d.display != null ? d.display : (Math.round(val).toLocaleString() + unit);
-      svg += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="8" fill="' + color + '"/>';
-      svg += '<text x="' + (x + barW / 2).toFixed(1) + '" y="' + (y - 7).toFixed(1) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#0F172A">' + esc(labelVal) + '</text>';
-      svg += '<text x="' + (x + barW / 2).toFixed(1) + '" y="' + (H - 14) + '" text-anchor="middle" font-size="12" font-weight="600" fill="#475569">' + esc(d.label) + '</text>';
+      svg += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="6" fill="' + color + '"/>';
+      svg += '<text x="' + (x + barW / 2).toFixed(1) + '" y="' + (y - 7).toFixed(1) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#111315">' + esc(labelVal) + '</text>';
+      svg += '<text x="' + (x + barW / 2).toFixed(1) + '" y="' + (H - 14) + '" text-anchor="middle" font-size="12" font-weight="600" fill="#6B7280">' + esc(d.label) + '</text>';
     });
     svg += "</svg>";
     el.innerHTML = svg;
@@ -63,19 +63,19 @@ window.UtilCharts = (function () {
     for (var g = 0; g <= 3; g++) {
       var val = maxVal - (range * g) / 3;
       var gy = padT + (plotH * g) / 3;
-      svg += '<line x1="' + padL + '" y1="' + gy.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + gy.toFixed(1) + '" stroke="#E2E8F0" stroke-dasharray="3,3"/>';
-      svg += '<text x="' + (padL - 8) + '" y="' + (gy + 4).toFixed(1) + '" text-anchor="end" font-size="11" fill="#64748B">' + esc(Math.round(val).toLocaleString()) + '</text>';
+      svg += '<line x1="' + padL + '" y1="' + gy.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + gy.toFixed(1) + '" stroke="#E5E7EB" stroke-dasharray="3,3"/>';
+      svg += '<text x="' + (padL - 8) + '" y="' + (gy + 4).toFixed(1) + '" text-anchor="end" font-size="11" fill="#6B7280">' + esc(Math.round(val).toLocaleString()) + '</text>';
     }
     // Legend
     var lx = padL;
     seriesList.forEach(function (s) {
-      svg += '<rect x="' + lx + '" y="6" width="10" height="10" rx="3" fill="' + (s.color || "#1D4ED8") + '"/>';
-      svg += '<text x="' + (lx + 15) + '" y="15" font-size="11.5" font-weight="700" fill="#334155">' + esc(s.label) + '</text>';
+      svg += '<rect x="' + lx + '" y="6" width="10" height="10" rx="3" fill="' + (s.color || "#0052FF") + '"/>';
+      svg += '<text x="' + (lx + 15) + '" y="15" font-size="11.5" font-weight="700" fill="#111315">' + esc(s.label) + '</text>';
       lx += Math.max(85, s.label.length * 8 + 32);
     });
     // Lines & dots
     seriesList.forEach(function (s) {
-      var color = s.color || "#1D4ED8";
+      var color = s.color || "#0052FF";
       var pts = s.data.map(function (v, idx) { return xOf(idx).toFixed(1) + "," + yOf(v).toFixed(1); }).join(" ");
       if (s.fill) {
         var area = pts + " " + xOf(labels.length - 1).toFixed(1) + "," + yOf(minVal).toFixed(1) + " " + xOf(0).toFixed(1) + "," + yOf(minVal).toFixed(1);
@@ -88,7 +88,7 @@ window.UtilCharts = (function () {
     });
     // X labels
     labels.forEach(function (lb, idx) {
-      svg += '<text x="' + xOf(idx).toFixed(1) + '" y="' + (H - 14) + '" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">' + esc(lb) + '</text>';
+      svg += '<text x="' + xOf(idx).toFixed(1) + '" y="' + (H - 14) + '" text-anchor="middle" font-size="11" font-weight="600" fill="#6B7280">' + esc(lb) + '</text>';
     });
     svg += "</svg>";
     el.innerHTML = svg;

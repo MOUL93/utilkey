@@ -4,8 +4,7 @@ window.UTILKEY_CONFIG = {
   SITE_URL: "https://utilkey.com",
   ADSENSE_CLIENT_ID: "ca-pub-2578674255294079",
   ADSENSE_SLOT_TOP: "",
-  ADSENSE_SLOT_MID: "",
-  CONTACT_EMAIL: "moospacecontact@gmail.com"
+  ADSENSE_SLOT_MID: ""
 };
 
 (function () {
@@ -20,11 +19,10 @@ window.UTILKEY_CONFIG = {
       });
     }
 
-    // Contact email hydration
-    var emailEl = document.getElementById("uk-contact-email");
-    if (emailEl && window.UTILKEY_CONFIG.CONTACT_EMAIL) {
-      emailEl.textContent = window.UTILKEY_CONFIG.CONTACT_EMAIL;
-      emailEl.href = "mailto:" + window.UTILKEY_CONFIG.CONTACT_EMAIL;
+    // Contact form confirmation state (?sent=1)
+    var sentBanner = document.getElementById("uk-contact-sent");
+    if (sentBanner && location.search.indexOf("sent=1") !== -1) {
+      sentBanner.classList.remove("hidden");
     }
 
     // Home/Hub search & category filtering
@@ -46,6 +44,14 @@ window.UTILKEY_CONFIG = {
 
     if (searchInput) {
       searchInput.addEventListener("input", applyFilter);
+      // Cmd+K / Ctrl+K / '/' shortcut focuses tool search (Linear / Raycast UX)
+      document.addEventListener("keydown", function (e) {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
+      });
     }
     filterBtns.forEach(function (b) {
       b.addEventListener("click", function () {

@@ -1119,3 +1119,26 @@ details.receipt-box[open] summary::after { content: "접기 ▴"; }
   border-color: #FECACA;
   color: #991B1B;
 }
+
+/* ?embed=1 Clean Blog Widget Mode */
+html.is-embed body { background: #FFFFFF; }
+html.is-embed .site-header,
+html.is-embed .site-footer,
+html.is-embed .breadcrumb,
+html.is-embed .article,
+html.is-embed .cluster-strip,
+html.is-embed .uk-ad-slot,
+html.is-embed .section-head,
+html.is-embed .section-head + .grid-3 { display: none !important; }
+html.is-embed .container { padding: 16px 14px 20px; max-width: 100%; }
+html.is-embed .page-title { font-size: 20px; }
+html.is-embed .page-desc { font-size: 13px; margin-bottom: 14px; }
+.embed-credit {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--ink-muted);
+  text-align: right;
+}
+.embed-credit a { color: var(--accent); font-weight: 700; }

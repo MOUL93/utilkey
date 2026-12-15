@@ -8,7 +8,21 @@ window.UTILKEY_CONFIG = {
 };
 
 (function () {
+  // Instant ?embed=1 widget mode before paint (for blog iframe embeds)
+  if (location.search.indexOf("embed=1") !== -1) {
+    document.documentElement.classList.add("is-embed");
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
+    // Inject clean attribution bar in ?embed=1 mode
+    if (document.documentElement.classList.contains("is-embed")) {
+      var credit = document.createElement("div");
+      credit.className = "embed-credit";
+      credit.innerHTML = '계산기 제공: <a href="' + location.origin + location.pathname + '" target="_blank" rel="noopener">UtilKey (' + location.host + ') — 전체 해설·가이드 보기 ↗</a>';
+      var main = document.querySelector("main.container");
+      if (main) main.appendChild(credit);
+    }
+
     // Mobile menu toggle
     var btn = document.getElementById("uk-mobile-btn");
     var nav = document.getElementById("uk-mobile-nav");
@@ -180,6 +194,26 @@ window.UtilShare = (function () {
         var body = opts.getSummary();
         copyText(body + "\n상세 계산: " + location.href, sumBtn, "✓ 요약 텍스트 복사됨");
       });
+    }
+    // Auto-inject 1-click blog iframe embed button into every share-bar
+    var actions = document.querySelector(".share-bar .share-actions");
+    if (actions && !document.getElementById("uk-copy-embed")) {
+      var embBtn = document.createElement("button");
+      embBtn.type = "button";
+      embBtn.id = "uk-copy-embed";
+      embBtn.className = "btn btn-secondary btn-sm";
+      embBtn.textContent = "블로그 퍼가기 (HTML)";
+      embBtn.addEventListener("click", function () {
+        var cleanUrl = location.origin + location.pathname;
+        var title = (document.querySelector("h1.page-title")?.textContent || "UtilKey 계산기").trim();
+        var snippet =
+          '<iframe src="' + cleanUrl + '?embed=1" title="' + title.replace(/"/g, "") +
+          '" style="width:100%;min-height:680px;border:1px solid #E5E7EB;border-radius:14px;" loading="lazy"></iframe>\n' +
+          '<p style="font-size:12px;color:#6B7280;margin:6px 0 0;">계산기 제공: <a href="' + cleanUrl +
+          '" target="_blank" rel="noopener">' + title + ' (UtilKey)</a></p>';
+        copyText(snippet, embBtn, "✓ 임베드 HTML 복사됨");
+      });
+      actions.appendChild(embBtn);
     }
   }
 

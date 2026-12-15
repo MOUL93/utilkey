@@ -148,9 +148,9 @@ def render_page(
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="alternate" type="application/rss+xml" title="UtilKey Feed" href="{BASE_URL}/rss.xml" />
   <link rel="canonical" href="{canonical}" />
-  <link rel="stylesheet" href="/assets/ui.css?v=20261215d" />
+  <link rel="stylesheet" href="/assets/ui.css?v=20261215f" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_ID}" crossorigin="anonymous"></script>
-  <script src="/assets/site.js?v=20261215e"></script>{extra_head}{ld_tag}
+  <script src="/assets/site.js?v=20261215f"></script>{extra_head}{ld_tag}
 </head>
 <body>
   <header class="site-header">
@@ -270,6 +270,7 @@ def main():
     from content_tools import TOOL_PAGES
     from content_game import GAME_PAGES
     from content_guides import GUIDE_PAGES
+    from content_programmatic import PROGRAMMATIC_PAGES
 
     sitemap_urls = []
 
@@ -397,20 +398,40 @@ def main():
         f'<a href="/{p["path"][:-5]}" class="card"><span class="tag {p["tag_cls"]}">{p["tag"]}</span><h3>{p["card_title"]}</h3><p>{p["card_desc"]}</p></a>'
         for p in KR_PAGES
     )
+    prog_groups = [
+        ("2027 연봉 구간별 실수령액표", [p for p in PROGRAMMATIC_PAGES if p["path"].startswith("kr/salary/")]),
+        ("2027 최저임금 근무시간별 월급표", [p for p in PROGRAMMATIC_PAGES if p["path"].startswith("kr/minimum-wage/")]),
+        ("스트레스 DSR 3단계 연소득별 한도표", [p for p in PROGRAMMATIC_PAGES if p["path"].startswith("kr/stress-dsr/")]),
+        ("아파트 가격대별 취득세·복비표", [p for p in PROGRAMMATIC_PAGES if p["path"].startswith("kr/acquisition-tax/")]),
+        ("부업 건보료 · 퇴직금 IRP 구간표", [p for p in PROGRAMMATIC_PAGES if p["path"].startswith("kr/side-job-nhis/") or p["path"].startswith("kr/severance/")]),
+    ]
+    prog_html = "".join(
+        f'<div class="panel" style="padding:18px 20px;margin-bottom:12px;">'
+        f'<div style="font-size:13.5px;font-weight:700;color:#111315;margin-bottom:10px;">{gtitle}</div>'
+        f'<div class="preset-bar" style="margin-bottom:0;">'
+        + "".join(
+            f'<a href="/{p["path"][:-5]}" class="preset-chip">{p["card_title"].replace(" 실수령액 · 월급 공제표","").replace(" 월급·주휴수당 실수령액","").replace(" 스트레스 DSR 3단계 주담대 최대 한도표","").replace(" 아파트 취득세·생애최초·중개보수 총비용표","").replace(" 추가 건보료 계산표","").replace(" 세금 & IRP 연금 절세 비교표","")}</a>'
+            for p in items
+        )
+        + "</div></div>"
+        for gtitle, items in prog_groups
+    )
     sitemap_urls.append(
         render_page(
             "kr/index.html",
             "한국 2026·2027 세무·급여·부동산 계산기 모음 | UtilKey",
-            "2027년 최저임금 10,700원, 장기요양 13.90%, 직장인 부업 건보료, 3.3% 종소세 환급, 아파트 취득세, 대환대출, 퇴직금 IRP, 연말정산 계산기.",
+            "2027년 최저임금 10,700원, 장기요양 13.90%, 피부양자 탈락, 스트레스 DSR 3단계, 직장인 부업 건보료, 3.3% 종소세 환급, 아파트 취득세, 대환대출, 퇴직금 IRP 계산기.",
             f"""    <nav class="breadcrumb"><a href="/">UtilKey</a> / <span>한국 세무·급여·부동산</span></nav>
     <div class="hub-banner">
       <div>
-        <h1 class="page-title">한국 2026·2027 세무·급여·부동산 계산기 ({len(KR_PAGES)}종)</h1>
+        <h1 class="page-title">한국 2026·2027 세무·건보·대출 계산기 ({len(KR_PAGES)}종)</h1>
         <p class="page-desc" style="margin-bottom:0;">직장인, N잡러, 프리랜서, 주택 매수·퇴사 예정자가 2026년과 2027년 공식 고시 기준으로 세금과 실수령액을 즉시 대조할 수 있습니다.</p>
       </div>
       <div class="hub-banner-art"><img src="/assets/img/cat-kr-finance.webp" alt="한국 세무·금융 계산기" width="180" height="180" /></div>
     </div>
-    <div class="grid-2">{kr_cards}</div>""",
+    <div class="grid-2">{kr_cards}</div>
+    <div class="section-head"><h2>2027 구간별 핵심 계산표 바로 보기 ({len(PROGRAMMATIC_PAGES)}편)</h2></div>
+    {prog_html}""",
             active_nav="kr",
             lang="ko",
         )
@@ -573,6 +594,21 @@ def main():
                 extra_head='\n  <script src="/assets/game-calc.js?v=20261215d"></script>\n  <script src="/assets/charts.js?v=20261215d"></script>',
                 extra_scripts=p["script"],
                 json_ld=tool_graph_schema(p["card_title"], p["desc"], url, "GameApplication", "게임 확률 도구", "/game/", p["faqs"]),
+            )
+        )
+
+    for p in PROGRAMMATIC_PAGES:
+        url = BASE_URL + "/" + p["path"][:-5]
+        faq_block = f'\n    <article class="article"><h3>자주 묻는 질문 (FAQ)</h3>{build_faq_html(p["faqs"])}</article>' if p.get("faqs") else ""
+        sitemap_urls.append(
+            render_page(
+                p["path"],
+                p["title"],
+                p["desc"],
+                p["body"] + faq_block,
+                active_nav="kr",
+                lang="ko",
+                json_ld=tool_graph_schema(p["card_title"], p["desc"], url, "FinanceApplication", "한국 세무·급여", "/kr/", p["faqs"]),
             )
         )
 
@@ -770,6 +806,21 @@ def main():
     for p in GAME_PAGES:
         llms_lines.append(f'- [{p["card_title"]}]({BASE_URL}/{p["path"][:-5]}): {p["card_desc"]}')
     llms_lines += ["", "## Deep Guides & Methodology (/guides/)"]
+    for p in PROGRAMMATIC_PAGES:
+        url = BASE_URL + "/" + p["path"][:-5]
+        faq_block = f'\n    <article class="article"><h3>자주 묻는 질문 (FAQ)</h3>{build_faq_html(p["faqs"])}</article>' if p.get("faqs") else ""
+        sitemap_urls.append(
+            render_page(
+                p["path"],
+                p["title"],
+                p["desc"],
+                p["body"] + faq_block,
+                active_nav="kr",
+                lang="ko",
+                json_ld=tool_graph_schema(p["card_title"], p["desc"], url, "FinanceApplication", "한국 세무·급여", "/kr/", p["faqs"]),
+            )
+        )
+
     for g in GUIDE_PAGES:
         llms_lines.append(f'- [{g["card_title"]}]({BASE_URL}/{g["path"][:-5]}): {g["card_desc"]}')
     with open(os.path.join(ROOT, "llms.txt"), "w", encoding="utf-8") as f:

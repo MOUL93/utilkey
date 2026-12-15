@@ -33,22 +33,78 @@ def render_page(
         clean_path = "/" + rel_path
     canonical = BASE_URL + clean_path
 
-    nav_items = [
-        ("home", "/", "Home" if lang == "en" else "홈"),
-        ("kr", "/kr/", "KR Finance" if lang == "en" else "한국 세무·급여"),
-        ("en", "/en/", "Global AI & SaaS" if lang == "en" else "글로벌 AI·SaaS"),
-        ("tools", "/tools/", "Browser Tools" if lang == "en" else "로컬 파일도구"),
-        ("game", "/game/", "Game Math" if lang == "en" else "게임 확률"),
-        ("guides", "/guides/", "Guides" if lang == "en" else "심층 가이드"),
-    ]
+    # Context-aware vertical navigation (each vertical feels like a dedicated specialist site;
+    # root hub '/' and footer connect all suites for unified SEO authority)
+    if active_nav == "kr":
+        brand_sub = "한국 세무·급여·부동산 시뮬레이터"
+        brand_href = "/kr/"
+        nav_items = [
+            ("kr_hub", "/kr/", "전체 계산기"),
+            ("kr_tax", "/kr/side-job-health-insurance", "부업·종소세"),
+            ("kr_wage", "/kr/minimum-wage", "최저임금·연봉"),
+            ("kr_re", "/kr/real-estate-acquisition-tax", "취득세·청약"),
+            ("kr_loan", "/kr/loan-refinance-calculator", "대환·퇴직IRP"),
+            ("guides", "/guides/", "심층 가이드"),
+        ]
+    elif active_nav == "en":
+        brand_sub = "AI, SaaS &amp; Personal Finance Calculators"
+        brand_href = "/en/"
+        nav_items = [
+            ("en_hub", "/en/", "All Calculators"),
+            ("en_ai", "/en/ai-api-cost-calculator", "AI API Cost"),
+            ("en_saas", "/en/saas-mrr-churn-calculator", "SaaS MRR"),
+            ("en_mtg", "/en/us-mortgage-extra-payment", "US Mortgage"),
+            ("en_fire", "/en/compound-interest-fire", "FIRE &amp; Compound"),
+            ("en_fl", "/en/freelance-rate-calculator", "Freelance Rate"),
+        ]
+    elif active_nav == "tools":
+        brand_sub = "100% 로컬 프라이버시 파일·문서 도구"
+        brand_href = "/tools/"
+        nav_items = [
+            ("t_hub", "/tools/", "전체 도구"),
+            ("t_id", "/tools/id-photo-cropper", "여권·증명사진"),
+            ("t_cmp", "/tools/image-compressor", "용량 압축"),
+            ("t_blur", "/tools/privacy-blur", "모자이크"),
+            ("t_pdf", "/tools/pdf-merger-splitter", "PDF 합치기"),
+            ("t_inv", "/tools/invoice-generator", "견적서·QR"),
+        ]
+    elif active_nav == "game":
+        brand_sub = "게임 확률·천장·강화 시뮬레이터"
+        brand_href = "/game/"
+        nav_items = [
+            ("g_hub", "/game/", "게임 도구 홈"),
+            ("g_gacha", "/game/gacha-pity-calculator", "가챠 천장 계산기"),
+            ("g_enh", "/game/enhancement-probability", "RPG 강화 확률"),
+            ("g_guide", "/guides/gacha-pity-math-explained", "확률 원리 가이드"),
+            ("home", "/", "UtilKey 전체"),
+        ]
+    else:
+        brand_sub = "Free Finance, AI &amp; Privacy Web Tools" if lang == "en" else "금융·AI·로컬 프라이버시 웹 도구 허브"
+        brand_href = "/"
+        nav_items = [
+            ("home", "/", "Home" if lang == "en" else "홈"),
+            ("kr", "/kr/", "KR Finance" if lang == "en" else "한국 세무·금융"),
+            ("en", "/en/", "Global AI &amp; Finance" if lang == "en" else "글로벌 AI·금융"),
+            ("tools", "/tools/", "Privacy Tools" if lang == "en" else "로컬 파일도구"),
+            ("game", "/game/", "Game Math" if lang == "en" else "게임 확률"),
+            ("guides", "/guides/", "Guides" if lang == "en" else "심층 가이드"),
+        ]
 
     desktop_links = "\n        ".join(
-        f'<a href="{href}" class="nav-link{" active" if key == active_nav else ""}">{label}</a>'
+        f'<a href="{href}" class="nav-link{" active" if (href == clean_path or key == active_nav) else ""}">{label}</a>'
         for key, href, label in nav_items
     )
     mobile_links = "\n      ".join(
-        f'<a href="{href}" class="{"active" if key == active_nav else ""}">{label}</a>'
+        f'<a href="{href}" class="{"active" if (href == clean_path or key == active_nav) else ""}">{label}</a>'
         for key, href, label in nav_items
+    )
+
+    footer_links_html = (
+        '<a href="/">All Suites</a><a href="/en/">AI &amp; Finance</a><a href="/tools/">Privacy Tools</a>'
+        '<a href="/about">About</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/contact">Contact</a>'
+        if lang == "en"
+        else '<a href="/">전체 허브</a><a href="/kr/">세무·금융</a><a href="/tools/">로컬 파일도구</a><a href="/en/">Global</a><a href="/game/">게임 확률</a>'
+        '<a href="/about">소개</a><a href="/privacy">개인정보처리방침</a><a href="/terms">이용약관</a><a href="/contact">문의</a>'
     )
 
     ld_tag = ""
@@ -92,11 +148,11 @@ def render_page(
 <body>
   <header class="site-header">
     <div class="header-inner">
-      <a href="/" class="brand">
+      <a href="{brand_href}" class="brand">
         <span class="brand-badge">UK</span>
         <span>
           <span class="brand-name">UtilKey</span>
-          <span class="brand-sub">Finance · AI · Privacy Tools</span>
+          <span class="brand-sub">{brand_sub}</span>
         </span>
       </a>
       <nav class="nav-desktop" aria-label="Main navigation">
@@ -120,10 +176,7 @@ def render_page(
         <p style="margin:4px 0 0;">{footer_tagline}</p>
       </div>
       <div class="footer-links">
-        <a href="/about">소개 · About</a>
-        <a href="/privacy">개인정보처리방침 · Privacy</a>
-        <a href="/terms">이용약관 · Terms</a>
-        <a href="/contact">문의 · Contact</a>
+        {footer_links_html}
       </div>
     </div>
   </footer>

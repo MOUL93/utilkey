@@ -257,7 +257,7 @@ TOOL_PAGES = [
             ("입력한 거래처 정보나 계좌번호가 서버에 남지 않나요?", "네. 어떠한 거래 정보도 외부 서버로 전송되지 않으며 브라우저 탭을 닫으면 즉시 삭제됩니다."),
             ("품목을 여러 개 추가할 수 있나요?", "'+ 품목 행 추가' 버튼으로 원하는 만큼 항목을 추가하고 개별 삭제할 수 있습니다."),
         ],
-        "script": "  <script src=\"/assets/invoice-tool.js\"></script>\n  <script>document.addEventListener('DOMContentLoaded', function(){ initInvoiceGenerator(); });</script>",
+        "script": "  <script src=\"/assets/invoice-tool.js?v=20261215c\"></script>\n  <script>document.addEventListener('DOMContentLoaded', function(){ initInvoiceGenerator(); });</script>",
     },
     {
         "path": "tools/pdf-merger-splitter.html",
@@ -308,7 +308,7 @@ TOOL_PAGES = [
             ("원본 PDF의 텍스트 선택이나 벡터 품질이 깨지지 않나요?", "이미지로 재렌더링하지 않고 PDF 페이지 객체 자체를 그대로 복사하므로 텍스트 검색과 고해상도 인쇄 품질이 100% 유지됩니다."),
             ("모바일 아이폰·안드로이드에서도 작동하나요?", "네. 모바일 파일 앱에서 PDF를 선택해 바로 병합·추출한 뒤 저장할 수 있습니다."),
         ],
-        "script": '  <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>\n  <script src="/assets/pdf-qr-tools.js"></script>\n  <script>document.addEventListener("DOMContentLoaded", function(){ initPdfTools(); });</script>',
+        "script": '  <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>\n  <script src="/assets/pdf-qr-tools.js?v=20261215c"></script>\n  <script>document.addEventListener("DOMContentLoaded", function(){ initPdfTools(); });</script>',
     },
     {
         "path": "tools/qr-code-generator.html",
@@ -357,6 +357,6 @@ TOOL_PAGES = [
             ("와이파이(Wi-Fi) 자동 접속 QR코드는 어떻게 만드나요?", "입력창에 WIFI:T:WPA;S:와이파이이름;P:비밀번호;; 형식으로 입력하면 스마트폰 카메라로 찍자마자 자동 연결되는 Wi-Fi QR코드가 생성됩니다."),
             ("어두운 배경에 밝은 QR코드를 써도 인식이 잘 되나요?", "일부 구형 카메라 앱은 반전 QR코드 인식이 느릴 수 있으므로, 가급적 밝은 배경(흰색) + 어두운 전경색(검정/네이비) 조합을 추천합니다."),
         ],
-        "script": '  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>\n  <script src="/assets/pdf-qr-tools.js"></script>\n  <script>document.addEventListener("DOMContentLoaded", function(){ initQrGenerator(); });</script>',
+        "script": '  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>\n  <script src="/assets/pdf-qr-tools.js?v=20261215c"></script>\n  <script>document.addEventListener("DOMContentLoaded", function(){ initQrGenerator(); });</script>',
     },
 ]

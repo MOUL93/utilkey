@@ -573,7 +573,13 @@ input[type="range"]::-moz-range-thumb {
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.16);
 }
 
-input[type="number"], input[type="text"], select {
+input[type="number"],
+input[type="text"],
+input[type="email"],
+input[type="url"],
+input[type="search"],
+textarea,
+select {
   width: 100%;
   padding: 9px 12px;
   border-radius: 8px;
@@ -584,10 +590,23 @@ input[type="number"], input[type="text"], select {
   font-family: inherit;
   transition: border-color 0.12s, box-shadow 0.12s;
 }
-input[type="number"]:focus, input[type="text"]:focus, select:focus {
+input[type="number"]:focus,
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="url"]:focus,
+input[type="search"]:focus,
+textarea:focus,
+select:focus {
   outline: none;
   border-color: var(--accent);
   box-shadow: 0 0 0 3px rgba(0, 82, 255, 0.11);
+}
+input[type="color"] {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  background: #fff;
+  cursor: pointer;
 }
 
 /* Year Segmented Switch */

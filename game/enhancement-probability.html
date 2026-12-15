@@ -26,11 +26,11 @@
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="alternate" type="application/rss+xml" title="UtilKey Feed" href="https://utilkey.com/rss.xml" />
   <link rel="canonical" href="https://utilkey.com/game/enhancement-probability" />
-  <link rel="stylesheet" href="/assets/ui.css?v=20261215b" />
+  <link rel="stylesheet" href="/assets/ui.css?v=20261215c" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2578674255294079" crossorigin="anonymous"></script>
-  <script defer src="/assets/site.js?v=20261215"></script>
-  <script src="/assets/game-calc.js"></script>
-  <script src="/assets/charts.js?v=20261215"></script>
+  <script defer src="/assets/site.js?v=20261215c"></script>
+  <script src="/assets/game-calc.js?v=20261215c"></script>
+  <script src="/assets/charts.js?v=20261215c"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "RPG 강화·합성 확률 & 억까(상위 10%) 비용 계산기", "description": "메이플·로스트아크·던파·스팀 RPG 강화 확률(0.1%~90%) 기준 N회 시도 성공 확률, 기댓값, 90%·99% 안전 시도 횟수와 비용을 계산합니다.", "url": "https://utilkey.com/game/enhancement-probability", "applicationCategory": "GameApplication", "operatingSystem": "All", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "UtilKey", "url": "https://utilkey.com"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "UtilKey", "item": "https://utilkey.com/"}, {"@type": "ListItem", "position": 2, "name": "게임 확률 도구", "item": "https://utilkey.com/game/"}, {"@type": "ListItem", "position": 3, "name": "RPG 강화·합성 확률 & 억까(상위 10%) 비용 계산기", "item": "https://utilkey.com/game/enhancement-probability"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "확률 1% 강화를 100번 누르면 성공 확률이 100% 아닌가요?", "acceptedAnswer": {"@type": "Answer", "text": "아닙니다. 1% 독립 시행을 100번 시도하면 성공 확률은 1 - (0.99)^100 = 63.4%이며, 100명 중 약 36~37명은 100번 다 실패합니다."}}, {"@type": "Question", "name": "90% 안전 컷(상위 10% 억까)은 어떻게 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "실패 확률이 10% 이하로 떨어지는 지점인 ln(0.1) / ln(1 - p)를 올림하여 구합니다. 보통 평균 기댓값(1/p)의 약 2.3배입니다."}}, {"@type": "Question", "name": "강화 실패 시 확률이 조금씩 오르는 보정 시스템에도 쓸 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "보정이나 천장이 있는 게임은 이 계산기보다 실제 소모 비용이 적게 들므로, 본 결과를 '최악의 상한선(Worst Case)' 기준으로 참고하시면 좋습니다."}}, {"@type": "Question", "name": "비용 단위는 골드, 메소, 현금 중 어떤 걸 넣어야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "어떤 재화 단위든 상관없이 1회 소모 숫자만 넣으면 평균·90% 안전 필요 재화량이 동일 단위로 자동 계산됩니다."}}]}]}</script>
 </head>
 <body>

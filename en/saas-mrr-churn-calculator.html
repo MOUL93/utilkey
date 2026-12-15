@@ -26,9 +26,9 @@
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="alternate" type="application/rss+xml" title="UtilKey Feed" href="https://utilkey.com/rss.xml" />
   <link rel="canonical" href="https://utilkey.com/en/saas-mrr-churn-calculator" />
-  <link rel="stylesheet" href="/assets/ui.css?v=20261216" />
+  <link rel="stylesheet" href="/assets/ui.css?v=20261216b" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2578674255294079" crossorigin="anonymous"></script>
-  <script src="/assets/site.js?v=20261216"></script>
+  <script src="/assets/site.js?v=20261216b"></script>
   <script src="/assets/en-calc.js?v=20261216"></script>
   <script src="/assets/charts.js?v=20261216"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "SaaS MRR, Churn Ceiling & LTV:CAC Simulator", "description": "Free interactive SaaS financial modeler for 24-month MRR projections, monthly churn ceiling, LTV:CAC ratio, CAC payback period, and Net Revenue Retention.", "url": "https://utilkey.com/en/saas-mrr-churn-calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "All", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "UtilKey", "url": "https://utilkey.com"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "UtilKey", "item": "https://utilkey.com/"}, {"@type": "ListItem", "position": 2, "name": "Global AI & SaaS", "item": "https://utilkey.com/en/"}, {"@type": "ListItem", "position": 3, "name": "SaaS MRR, Churn Ceiling & LTV:CAC Simulator", "item": "https://utilkey.com/en/saas-mrr-churn-calculator"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a healthy LTV:CAC ratio for SaaS?", "acceptedAnswer": {"@type": "Answer", "text": "Investors and operators generally target 3:1 or higher with a CAC payback period under 12 months. Below 2:1 means paid acquisition is likely unprofitable after support and infrastructure overhead."}}, {"@type": "Question", "name": "What happens when monthly expansion exceeds monthly churn?", "acceptedAnswer": {"@type": "Answer", "text": "You achieve Net Negative Churn (Annual NRR > 100%). In that state there is no fixed MRR ceiling—existing cohorts grow on their own every month."}}, {"@type": "Question", "name": "Does 5% monthly churn sound small?", "acceptedAnswer": {"@type": "Answer", "text": "5% monthly churn compounds to 1 - (0.95)^12 = 46% annual revenue loss—meaning you have to replace nearly half your entire business every year just to stay flat."}}, {"@type": "Question", "name": "How is simple LTV calculated here?", "acceptedAnswer": {"@type": "Answer", "text": "LTV is modeled as ARPU divided by monthly churn rate (e.g., $49 ÷ 0.05 = $980). For gross-margin adjusted LTV, multiply by your gross margin percentage (typically 75–85% for SaaS)."}}]}]}</script>
@@ -67,6 +67,14 @@
   <main class="container">
     <nav class="breadcrumb"><a href="/">Home</a> / <a href="/en/">Global AI &amp; Creator</a> / <span>SaaS MRR &amp; Churn Simulator</span></nav>
     <h1 class="page-title">SaaS MRR, Churn Ceiling &amp; LTV:CAC Simulator</h1>
+    <details class="uk-guide-bar">
+      <summary>New to SaaS Metrics? 30-Sec Guide &amp; Where to Find Your Numbers</summary>
+      <ul class="uk-guide-list">
+        <li><strong>MRR &amp; Churn %:</strong> Export directly from Stripe Billing Analytics, Paddle, or ChartMogul (pre-launch? Keep the $5K default to test scenarios).</li>
+        <li><strong>ARPU &amp; CAC:</strong> ARPU = Monthly Revenue ÷ Active Customers; CAC = Monthly Sales &amp; Ad Spend ÷ New Customers Added.</li>
+        <li><strong>Healthy Target:</strong> Aim for LTV:CAC ≥ 3.0x and CAC payback under 12 months.</li>
+      </ul>
+    </details>
     <p class="page-desc">Model how monthly logo churn and expansion revenue compound over 24 months, and see the exact MRR ceiling where churn cancels out new customer growth.</p>
     <div class="tool-grid">
       <div class="panel">
@@ -81,20 +89,20 @@
           </div>
         </div>
         <div class="field">
-          <div class="field-head"><label for="sm-churn">Monthly Revenue Churn (%)</label><span id="sm-churn-val" class="field-val">5.0%</span></div>
+          <div class="field-head"><label for="sm-churn">Monthly Revenue Churn (%)<button type="button" class="uk-tip" data-tip="% of existing MRR lost to cancellations or downgrades each month. Even 5% monthly churn compounds to 46% annual revenue loss." aria-label="Explain monthly churn">?</button></label><span id="sm-churn-val" class="field-val">5.0%</span></div>
           <input id="sm-churn" type="range" min="0.5" max="20" step="0.5" value="5" />
         </div>
         <div class="field">
-          <div class="field-head"><label for="sm-exp">Monthly Expansion MRR (%)</label><span id="sm-exp-val" class="field-val">1.5%</span></div>
+          <div class="field-head"><label for="sm-exp">Monthly Expansion MRR (%)<button type="button" class="uk-tip" data-tip="Extra revenue from existing customers upgrading plans or adding seats. When Expansion exceeds Churn, you reach Net Negative Churn." aria-label="Explain expansion MRR">?</button></label><span id="sm-exp-val" class="field-val">1.5%</span></div>
           <input id="sm-exp" type="range" min="0" max="10" step="0.5" value="1.5" />
         </div>
         <div class="field-row">
           <div>
-            <label for="sm-arpu" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">Avg ARPU ($/mo)</label>
+            <label for="sm-arpu" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">Avg ARPU ($/mo)<button type="button" class="uk-tip" data-tip="Average Revenue Per User per month (Total MRR divided by active paying accounts)." aria-label="Explain ARPU">?</button></label>
             <input id="sm-arpu" type="number" min="5" max="10000" step="5" value="49" />
           </div>
           <div>
-            <label for="sm-cac" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">Customer CAC ($)</label>
+            <label for="sm-cac" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">Customer CAC ($)<button type="button" class="uk-tip" data-tip="Customer Acquisition Cost: total marketing + sales spend divided by new paying customers acquired in the same period." aria-label="Explain CAC">?</button></label>
             <input id="sm-cac" type="number" min="1" max="50000" step="10" value="200" />
           </div>
         </div>
@@ -109,6 +117,7 @@
           <div class="chart-title">24-Month Compounding MRR Trajectory (USD)</div>
           <div id="chart-sm" class="chart-svg-wrap"></div>
         </div>
+        <div id="sm-next" class="uk-next-action" hidden></div>
       </div>
     </div>
     <article class="article">      <h2>Why Every SaaS Business Hits a Mathematical Churn Ceiling</h2>
@@ -160,6 +169,29 @@
         UtilCharts.renderLine('chart-sm', marks.map(function(m){ return 'M' + m; }), [
           { label: 'Projected MRR ($)', color: '#4338CA', fill: true, data: marks.map(function(m){ return r.series[m].mrr; }) }
         ], { ariaLabel: '24 month SaaS MRR projection' });
+        if (ch >= 5) {
+          var halfCh = Math.max(0.5, +(ch / 2).toFixed(1));
+          UtilGuide.setNextAction('sm-next', {
+            tone: 'warn',
+            text: '<strong>Churn Ceiling Alert:</strong> At ' + ch.toFixed(1) + '% monthly churn, growth stalls near ' + (Number.isFinite(r.mrrCeiling) ? fmtUSD(r.mrrCeiling) : 'high scale') + '. See what happens if you cut churn in half.',
+            ctaLabel: 'Simulate ' + halfCh + '% Churn',
+            onCtaClick: function(){ document.getElementById('sm-churn').value = halfCh; run(); }
+          });
+        } else if (r.ltvCacRatio < 3) {
+          UtilGuide.setNextAction('sm-next', {
+            tone: 'warn',
+            text: '<strong>Unit Economics Warning:</strong> LTV:CAC is ' + r.ltvCacRatio.toFixed(1) + 'x (below 3.0x target). Raise ARPU via annual plans or trim paid CAC before scaling ads.',
+            ctaLabel: 'Read LTV:CAC Playbook →',
+            ctaHref: '/guides/saas-churn-ltv-playbook'
+          });
+        } else {
+          UtilGuide.setNextAction('sm-next', {
+            tone: 'good',
+            text: '<strong>Healthy SaaS Engine:</strong> LTV:CAC is ' + r.ltvCacRatio.toFixed(1) + 'x with ' + r.paybackMonths.toFixed(1) + '-month payback. Focus on expansion MRR to lift NRR above 100%.',
+            ctaLabel: 'Read SaaS Playbook →',
+            ctaHref: '/guides/saas-churn-ltv-playbook'
+          });
+        }
       }
       ['sm-start','sm-add','sm-churn','sm-exp','sm-arpu','sm-cac'].forEach(function(id){
         document.getElementById(id).addEventListener('input', run);

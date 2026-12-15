@@ -26,9 +26,9 @@
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="alternate" type="application/rss+xml" title="UtilKey Feed" href="https://utilkey.com/rss.xml" />
   <link rel="canonical" href="https://utilkey.com/kr/regional-vs-voluntary-nhis" />
-  <link rel="stylesheet" href="/assets/ui.css?v=20261216" />
+  <link rel="stylesheet" href="/assets/ui.css?v=20261216b" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2578674255294079" crossorigin="anonymous"></script>
-  <script src="/assets/site.js?v=20261216"></script>
+  <script src="/assets/site.js?v=20261216b"></script>
   <script src="/assets/kr-calc.js?v=20261216"></script>
   <script src="/assets/charts.js?v=20261216"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "퇴사 후 지역가입자 건보료 vs 임의계속가입 36개월 비교기", "description": "퇴사 전 급여, 퇴사 후 소득, 주택 시세(과세표준 자동 추정) 및 전·월세 보증금을 입력해 지역건강보험료와 임의계속가입 중 유리한 선택을 즉시 비교하세요.", "url": "https://utilkey.com/kr/regional-vs-voluntary-nhis", "applicationCategory": "FinanceApplication", "operatingSystem": "All", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "UtilKey", "url": "https://utilkey.com"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "UtilKey", "item": "https://utilkey.com/"}, {"@type": "ListItem", "position": 2, "name": "한국 세무·급여", "item": "https://utilkey.com/kr/"}, {"@type": "ListItem", "position": 3, "name": "퇴사 후 지역가입자 건보료 vs 임의계속가입 36개월 비교기", "item": "https://utilkey.com/kr/regional-vs-voluntary-nhis"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "임의계속가입을 신청했다가 지역건보료가 더 싸지면 중도 해지할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 임의계속가입은 언제든지 본인이 원할 때 탈퇴해 일반 지역가입자로 전환할 수 있으며, 반대로 한 번 탈퇴하면 같은 퇴사 건으로 재가입은 불가능합니다."}}, {"@type": "Question", "name": "전세·월세 보증금도 지역건보료에 포함되나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 무주택 임차인의 전·월세 보증금은 30%로 평가한 뒤 기본공제 1억 원을 빼고 초과분에만 부과됩니다. 따라서 전세보증금이 약 3억 3,300만 원 이하이면 재산 점수는 0원입니다."}}, {"@type": "Question", "name": "배우자 직장건강보험 피부양자로 들어가는 것과 어떤 게 유리한가요?", "acceptedAnswer": {"@type": "Answer", "text": "소득(연 2,000만 원 이하)과 재산(과세표준 5.4억 이하 등) 요건을 충족해 가족의 피부양자로 등재될 수 있다면 보험료가 0원이므로 피부양자 등재가 최우선입니다."}}, {"@type": "Question", "name": "신청 기한인 '최초 지역보험료 납부기한 + 2개월'을 놓치면 어떻게 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "법정 기한을 하루라도 넘기면 임의계속가입 신청이 불가능하므로 퇴사 후 첫 지역고지서를 받자마자 바로 비교·신청해야 합니다."}}]}]}</script>
@@ -68,7 +68,15 @@
     <nav class="breadcrumb"><a href="/">홈</a> / <a href="/kr/">한국 세무·급여</a> / <span>지역건보료 vs 임의계속가입 비교기</span></nav>
     <h1 class="page-title">퇴사 후 지역가입자 건보료 vs 임의계속가입 36개월 비교기</h1>
     <p class="page-desc">재산세 과세표준을 외울 필요가 없습니다. 아파트 매매 시세를 넣으면 과세표준을 자동 추정하고, 무주택자 전·월세 보증금(30% 평가)까지 반영해 임의계속가입 36개월 절감액을 비교합니다.</p>
-    <div class="source-stamp"><span class="stamp-dot"></span><strong>2027 건보료 7.19% · 장기요양 13.90% · 1억 기본공제 반영</strong> · 검증 2026.12.15 · 출처: 국민건강보험공단</div>
+    <div class="source-stamp"><span class="stamp-dot"></span><strong>2027 건보료 7.19% · 장기요양 13.90% · 1억 기본공제 · 211.5원/점 반영</strong> · 검증 2026.12.16 · 출처: 국민건강보험공단</div>
+    <details class="uk-guide-bar">
+      <summary>처음이신가요? 30초 입력 가이드 · 내 숫자 어디서 찾나요?</summary>
+      <ul class="uk-guide-list">
+        <li><strong>퇴사 전 월 보수:</strong> The건강보험 앱 [자격·보험료 조회] 또는 급여명세서의 세전 월급(상여 포함 평균)을 입력하세요.</li>
+        <li><strong>재산세 과세표준:</strong> 위택스 재산세 고지서 금액입니다. 모르면 아래 <strong>매매 시세 자동 추정</strong> 칸에 집값만 입력하면 자동 환산됩니다.</li>
+        <li><strong>신청 골든타임:</strong> 임의계속가입이 유리하면 <strong>최초 지역건보료 고지서 납부기한 + 2개월 이내</strong>에 공단(1577-1000)에 신청해야 합니다.</li>
+      </ul>
+    </details>
     <div class="tool-grid">
       <div class="panel">
         <div class="year-switch" role="group" aria-label="적용 연도">
@@ -82,7 +90,7 @@
           <button type="button" class="preset-chip rv-preset" data-prev="650" data-inc="3600" data-prop="55000" data-js="0">고연봉 퇴사·창업</button>
         </div>
         <div class="field">
-          <div class="field-head"><label for="rv-prev">퇴사 전 12개월 평균 월 보수</label><span id="rv-prev-val" class="field-val">400만 원</span></div>
+          <div class="field-head"><label for="rv-prev">퇴사 전 12개월 평균 월 보수<button type="button" class="uk-tip" data-tip="임의계속가입 시 기준이 되는 세전 월급입니다. 퇴사 전 18개월 중 직장가입자 경력이 1년(365일) 이상이어야 신청할 수 있습니다." aria-label="퇴사 전 월 보수 설명">?</button></label><span id="rv-prev-val" class="field-val">400만 원</span></div>
           <input id="rv-prev" type="range" min="200" max="1200" step="10" value="400" />
         </div>
         <div class="field">
@@ -90,7 +98,7 @@
           <input id="rv-inc" type="range" min="0" max="10000" step="100" value="1200" />
         </div>
         <div class="field">
-          <div class="field-head"><label for="rv-prop">자가 주택·토지 재산세 과세표준</label><span id="rv-prop-val" class="field-val">3.5억 원</span></div>
+          <div class="field-head"><label for="rv-prop">자가 주택·토지 재산세 과세표준<button type="button" class="uk-tip" data-tip="집 시세가 아니라 공시가격의 약 60%(매매가의 약 42%) 수준인 재산세 고지서 과세표준입니다. 기본공제 1억 원을 빼고 211.5원/점으로 부과됩니다." aria-label="재산세 과세표준 설명">?</button></label><span id="rv-prop-val" class="field-val">3.5억 원</span></div>
           <input id="rv-prop" type="range" min="0" max="120000" step="1000" value="35000" />
           <div class="helper-box">
             <strong>과세표준을 모르시나요?</strong> 아파트 매매 시세(만 원)를 입력하면 <code>시세 × 70% × 60%</code>로 자동 추정해 넣습니다.
@@ -115,6 +123,7 @@
           <div class="chart-title">월 건강보험료 + 장기요양보험료 비교 (원)</div>
           <div id="chart-rv" class="chart-svg-wrap"></div>
         </div>
+        <div id="rv-next" class="uk-next-action" hidden></div>
         <details class="receipt-box">
           <summary>이 숫자가 나온 계산 과정 영수증 (지역 vs 임의계속 산식)</summary>
           <div id="rv-receipt" class="receipt-body"></div>
@@ -215,6 +224,21 @@
           { label: '지역가입자 월 보험료', value: r.regMonthly, display: fmtKRW(r.regMonthly), color: '#DC2626' },
           { label: '임의계속 월 보험료', value: r.volMonthly, display: fmtKRW(r.volMonthly), color: '#0052FF' }
         ], { ariaLabel: '지역가입자 vs 임의계속가입 월 건보료 비교' });
+        if (r.betterOption === 'voluntary') {
+          UtilGuide.setNextAction('rv-next', {
+            tone: 'good',
+            text: '<strong>임의계속가입 추천:</strong> 매월 ' + fmtKRW(r.monthlySavings) + ' 절약됩니다. 최초 지역고지서 납부기한 + 2개월 이내에 공단(1577-1000)에 신청하세요.',
+            ctaLabel: '신청 방법·체크리스트 →',
+            ctaHref: '/guides/regional-nhis-vs-voluntary-36m'
+          });
+        } else {
+          UtilGuide.setNextAction('rv-next', {
+            tone: 'info',
+            text: '<strong>지역가입이 월 ' + fmtKRW(Math.abs(r.monthlySavings)) + ' 저렴합니다.</strong> 만약 직장 다니는 배우자·자녀가 있다면 보험료 0원인 피부양자 등재부터 먼저 확인하세요.',
+            ctaLabel: '피부양자 자격 진단 →',
+            ctaHref: '/kr/nhis-dependent-eligibility'
+          });
+        }
         UtilShare.sync(ids, { yr: curYear });
       }
       document.getElementById('rv-mkt-apply').addEventListener('click', function(){

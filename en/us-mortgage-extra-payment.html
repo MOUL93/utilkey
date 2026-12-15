@@ -26,9 +26,9 @@
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="alternate" type="application/rss+xml" title="UtilKey Feed" href="https://utilkey.com/rss.xml" />
   <link rel="canonical" href="https://utilkey.com/en/us-mortgage-extra-payment" />
-  <link rel="stylesheet" href="/assets/ui.css?v=20261216" />
+  <link rel="stylesheet" href="/assets/ui.css?v=20261216b" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2578674255294079" crossorigin="anonymous"></script>
-  <script src="/assets/site.js?v=20261216"></script>
+  <script src="/assets/site.js?v=20261216b"></script>
   <script src="/assets/en-calc.js?v=20261216"></script>
   <script src="/assets/charts.js?v=20261216"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "US Mortgage & Extra Principal Payoff Calculator", "description": "Calculate monthly mortgage P&I payment, total interest saved, and years eliminated by making extra monthly principal payments on a US home loan.", "url": "https://utilkey.com/en/us-mortgage-extra-payment", "applicationCategory": "FinanceApplication", "operatingSystem": "All", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "UtilKey", "url": "https://utilkey.com"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "UtilKey", "item": "https://utilkey.com/"}, {"@type": "ListItem", "position": 2, "name": "Global AI & SaaS", "item": "https://utilkey.com/en/"}, {"@type": "ListItem", "position": 3, "name": "US Mortgage & Extra Principal Payoff Calculator", "item": "https://utilkey.com/en/us-mortgage-extra-payment"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need to tell my lender to apply extra payments to principal?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Always verify in your servicer's portal that extra payments are marked 'Principal Only' rather than advancing next month's scheduled payment."}}, {"@type": "Question", "name": "Does this calculator include property tax and homeowners insurance (escrow)?", "acceptedAnswer": {"@type": "Answer", "text": "This calculator models Principal & Interest (P&I) so you can see pure amortization savings clearly. Add your local property tax and insurance separately to estimate full PITI."}}, {"@type": "Question", "name": "Is paying extra principal better than investing in an S&P 500 index fund?", "acceptedAnswer": {"@type": "Answer", "text": "Paying off a 6.5%–7% mortgage delivers a guaranteed, tax-free equivalent return of 6.5%–7%. If your mortgage rate is under 4%, long-term investing historically beats prepayment."}}, {"@type": "Question", "name": "Are there prepayment penalties on standard US residential mortgages?", "acceptedAnswer": {"@type": "Answer", "text": "Almost all standard conforming Fannie Mae / Freddie Mac and FHA mortgages carry zero prepayment penalty, though you should always confirm in your Closing Disclosure."}}]}]}</script>
@@ -67,6 +67,14 @@
   <main class="container">
     <nav class="breadcrumb"><a href="/">Home</a> / <a href="/en/">Global AI &amp; SaaS</a> / <span>US Mortgage Payoff Calculator</span></nav>
     <h1 class="page-title">US Mortgage &amp; Extra Principal Payoff Calculator</h1>
+    <details class="uk-guide-bar">
+      <summary>First Time Calculating? 30-Sec Guide &amp; Where to Find Your Numbers</summary>
+      <ul class="uk-guide-list">
+        <li><strong>Loan Amount &amp; APR:</strong> Check Page 1 of your Closing Disclosure or your lender portal's current Principal Balance and Note Rate.</li>
+        <li><strong>P&amp;I Only:</strong> Results reflect Principal &amp; Interest (excluding property tax &amp; homeowners insurance escrow).</li>
+        <li><strong>Servicer Tip:</strong> When making extra payments, always select <strong>"Apply to Principal Only"</strong> so the lender does not just pre-pay next month's interest.</li>
+      </ul>
+    </details>
     <p class="page-desc">On a 30-year fixed mortgage, early payments are heavily front-loaded with interest. Adding even $200–$400/month toward principal can save tens of thousands of dollars and eliminate years of debt.</p>
     <div class="tool-grid">
       <div class="panel">
@@ -85,7 +93,7 @@
           </div>
         </div>
         <div class="field">
-          <div class="field-head"><label for="mg-extra">Extra Monthly Principal Payment</label><span id="mg-extra-val" class="field-val">$300 / mo</span></div>
+          <div class="field-head"><label for="mg-extra">Extra Monthly Principal Payment<button type="button" class="uk-tip" data-tip="Additional dollars paid straight toward loan principal every month on top of your required P&I payment. Every extra dollar earns a guaranteed risk-free return equal to your mortgage APR." aria-label="Explain extra monthly principal">?</button></label><span id="mg-extra-val" class="field-val">$300 / mo</span></div>
           <input id="mg-extra" type="range" min="0" max="3000" step="50" value="300" />
         </div>
       </div>
@@ -99,6 +107,7 @@
           <div class="chart-title">Total Lifetime Interest: Standard vs Extra Payment (USD)</div>
           <div id="chart-mg" class="chart-svg-wrap"></div>
         </div>
+        <div id="mg-next" class="uk-next-action" hidden></div>
       </div>
     </div>
     <article class="article">      <h2>Why Extra Principal Payments Work Like a Guaranteed Risk-Free Return</h2>
@@ -144,6 +153,21 @@
           { label: 'Standard Interest', value: r.baseTotalInterest, display: fmtUSD(r.baseTotalInterest), color: '#94A3B8' },
           { label: 'With Extra Principal', value: r.totalInterestExtra, display: fmtUSD(r.totalInterestExtra), color: '#047857' }
         ], { ariaLabel: 'Lifetime mortgage interest comparison' });
+        if (extra === 0) {
+          UtilGuide.setNextAction('mg-next', {
+            tone: 'info',
+            text: '<strong>See the Impact:</strong> Adding even $250/month toward principal immediately cuts years and tens of thousands in interest.',
+            ctaLabel: 'Try +$250/mo Principal',
+            onCtaClick: function(){ document.getElementById('mg-extra').value = 250; run(); }
+          });
+        } else {
+          UtilGuide.setNextAction('mg-next', {
+            tone: 'good',
+            text: '<strong>Next Step:</strong> Paying +' + fmtUSD(extra) + '/mo saves <strong>' + fmtUSD(r.interestSaved) + '</strong> (' + r.yearsSaved + ' yrs faster). Confirm your servicer applies it to <strong>Principal Only</strong>.',
+            ctaLabel: 'Extra Principal vs Investing →',
+            ctaHref: '/guides/us-mortgage-extra-payment-strategy'
+          });
+        }
       }
       ['mg-loan','mg-rate','mg-term','mg-extra'].forEach(function(id){
         document.getElementById(id).addEventListener('input', run);

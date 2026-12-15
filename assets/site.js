@@ -226,3 +226,107 @@ window.UtilShare = (function () {
 
   return { hydrate: hydrate, sync: sync, copyText: copyText, bindBar: bindBar };
 })();
+
+// Global 3-Layer Onboarding Helper (Inline ? Popover + Dynamic Next Action Banner)
+window.UtilGuide = (function () {
+  var pop = null;
+  var activeBtn = null;
+
+  function ensurePopover() {
+    if (pop) return pop;
+    pop = document.createElement("div");
+    pop.className = "uk-popover";
+    pop.setAttribute("role", "tooltip");
+    pop.hidden = true;
+    document.body.appendChild(pop);
+    return pop;
+  }
+
+  function closeTip() {
+    if (activeBtn) {
+      activeBtn.setAttribute("aria-expanded", "false");
+      activeBtn = null;
+    }
+    if (pop) pop.hidden = true;
+  }
+
+  function openTip(btn) {
+    var text = btn.getAttribute("data-tip");
+    if (!text) return;
+    if (activeBtn === btn && pop && !pop.hidden) {
+      closeTip();
+      return;
+    }
+    closeTip();
+    var el = ensurePopover();
+    el.textContent = text;
+    el.hidden = false;
+    activeBtn = btn;
+    btn.setAttribute("aria-expanded", "true");
+
+    var rect = btn.getBoundingClientRect();
+    var pw = el.offsetWidth;
+    var ph = el.offsetHeight;
+    var margin = 12;
+    var left = rect.left + rect.width / 2 - pw / 2;
+    left = Math.max(margin, Math.min(window.innerWidth - pw - margin, left));
+    var top = rect.top - ph - 8;
+    if (top < margin) top = rect.bottom + 8;
+    el.style.left = Math.round(left) + "px";
+    el.style.top = Math.round(top) + "px";
+  }
+
+  document.addEventListener("click", function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest(".uk-tip[data-tip]") : null;
+    if (btn) {
+      e.preventDefault();
+      e.stopPropagation();
+      openTip(btn);
+      return;
+    }
+    if (pop && !pop.hidden && !pop.contains(e.target)) {
+      closeTip();
+    }
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeTip();
+  });
+
+  window.addEventListener("scroll", closeTip, { passive: true });
+  window.addEventListener("resize", closeTip, { passive: true });
+
+  function setNextAction(id, cfg) {
+    var box = document.getElementById(id);
+    if (!box) return;
+    if (!cfg || !cfg.text) {
+      box.hidden = true;
+      return;
+    }
+    box.hidden = false;
+    box.className = "uk-next-action" + (cfg.tone === "good" ? " is-good" : cfg.tone === "warn" ? " is-warn" : "");
+    box.innerHTML = "";
+    var msg = document.createElement("div");
+    msg.className = "uk-next-msg";
+    msg.innerHTML = cfg.text;
+    box.appendChild(msg);
+    if (cfg.ctaLabel) {
+      if (typeof cfg.onCtaClick === "function") {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "uk-next-cta";
+        btn.textContent = cfg.ctaLabel;
+        btn.addEventListener("click", cfg.onCtaClick);
+        box.appendChild(btn);
+      } else if (cfg.ctaHref) {
+        var a = document.createElement("a");
+        a.className = "uk-next-cta";
+        a.href = cfg.ctaHref;
+        a.textContent = cfg.ctaLabel;
+        box.appendChild(a);
+      }
+    }
+  }
+
+  return { setNextAction: setNextAction, closeTip: closeTip };
+})();

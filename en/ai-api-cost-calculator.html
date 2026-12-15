@@ -26,9 +26,9 @@
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="alternate" type="application/rss+xml" title="UtilKey Feed" href="https://utilkey.com/rss.xml" />
   <link rel="canonical" href="https://utilkey.com/en/ai-api-cost-calculator" />
-  <link rel="stylesheet" href="/assets/ui.css?v=20261216" />
+  <link rel="stylesheet" href="/assets/ui.css?v=20261216b" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2578674255294079" crossorigin="anonymous"></script>
-  <script src="/assets/site.js?v=20261216"></script>
+  <script src="/assets/site.js?v=20261216b"></script>
   <script src="/assets/en-calc.js?v=20261216"></script>
   <script src="/assets/charts.js?v=20261216"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "LLM & AI API Token Cost Calculator", "description": "Estimate monthly and annual LLM API costs across 10 Dec 2026 models plus custom pricing using daily requests, input/output tokens, prompt caching, and Batch API 50% OFF.", "url": "https://utilkey.com/en/ai-api-cost-calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "All", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "UtilKey", "url": "https://utilkey.com"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "UtilKey", "item": "https://utilkey.com/"}, {"@type": "ListItem", "position": 2, "name": "Global AI & SaaS", "item": "https://utilkey.com/en/"}, {"@type": "ListItem", "position": 3, "name": "LLM & AI API Token Cost Calculator", "item": "https://utilkey.com/en/ai-api-cost-calculator"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many words is 1,000 tokens?", "acceptedAnswer": {"@type": "Answer", "text": "In English prose, 1,000 tokens equals roughly 750 words. In Korean, Japanese, or dense source code, token density is higher (roughly 400–600 Korean syllables per 1,000 tokens)."}}, {"@type": "Question", "name": "How does prompt caching reduce input token costs?", "acceptedAnswer": {"@type": "Answer", "text": "When repeated system prompts, tool schemas, or reference docs stay warm in the provider's cache, cached input tokens are billed at 90% to 98% off standard input rates (for example, $0.10 vs $2.00 on GPT-6.2 Sol, or $0.003 vs $0.15 on DeepSeek V4.1-Flash Off-Peak)."}}, {"@type": "Question", "name": "How does the Batch API 50% OFF toggle work?", "acceptedAnswer": {"@type": "Answer", "text": "OpenAI, Anthropic, and Google Gemini offer asynchronous Batch APIs that process queued jobs within 24 hours at 50% off both input and output token rates. Enable the checkbox above to compare batch-eligible pipelines like nightly ETL, evaluations, or bulk translation."}}, {"@type": "Question", "name": "What changes for Gemini 3.8 Flash on January 1, 2027?", "acceptedAnswer": {"@type": "Answer", "text": "Google's introductory Dec 2026 rate for Gemini 3.8 Flash ($0.75 input / $3.75 output per 1M tokens) is scheduled to step up to $1.50 input / $7.50 output on January 1, 2027. You can already simulate the post-Jan 2027 rate using the Custom Model input fields."}}, {"@type": "Question", "name": "Is my usage data sent to any server?", "acceptedAnswer": {"@type": "Answer", "text": "Never. All token calculations run instantaneously in your browser."}}]}]}</script>
@@ -68,6 +68,14 @@
     <nav class="breadcrumb"><a href="/">Home</a> / <a href="/en/">Global AI &amp; Creator</a> / <span>LLM API Cost Calculator</span></nav>
     <h1 class="page-title">LLM &amp; AI API Token Cost Calculator</h1>
     <div class="source-stamp"><span class="stamp-dot"></span><strong>Updated Dec 2026 Pricing</strong> · OpenAI GPT-6.2 · Claude 5.5 · Gemini 4 · DeepSeek V4.1 · Batch API 50% OFF &amp; Custom Model</div>
+    <details class="uk-guide-bar">
+      <summary>New to AI APIs? 30-Sec Guide &amp; Where to Find Your Numbers</summary>
+      <ul class="uk-guide-list">
+        <li><strong>Tokens:</strong> 1,000 tokens ≈ 750 English words (~1.5 pages). Not sure yet? Click one of the workload presets below to start.</li>
+        <li><strong>Cache Hit %:</strong> Check your OpenAI / Anthropic / Google AI Studio Usage Dashboard (leave at 0% if you do not reuse system prompts).</li>
+        <li><strong>Batch API:</strong> Turn ON only for non-realtime async pipelines (evaluations, nightly ETL, bulk translation) for a flat 50% discount.</li>
+      </ul>
+    </details>
     <p class="page-desc">Model your monthly and annual inference budget across OpenAI, Anthropic, Google Gemini, DeepSeek, or your own custom $/1M rates—complete with prompt caching and asynchronous Batch API discounts.</p>
     <div class="preset-row">
       <button type="button" class="preset-chip ai-preset" data-req="1500" data-in="1500" data-out="400" data-cache="30" data-batch="0">Indie Chatbot (1.5K/day)</button>
@@ -82,21 +90,21 @@
           <input id="ai-req" type="range" min="100" max="50000" step="100" value="2000" />
         </div>
         <div class="field">
-          <div class="field-head"><label for="ai-in">Avg Input Tokens per Request</label><span id="ai-in-val" class="field-val">2,000 tokens</span></div>
+          <div class="field-head"><label for="ai-in">Avg Input Tokens per Request<button type="button" class="uk-tip" data-tip="Total prompt sent to the model (system instructions + conversation history + retrieved docs). 2,000 tokens is roughly 1,500 English words or 2-3 pages of code." aria-label="Explain input tokens">?</button></label><span id="ai-in-val" class="field-val">2,000 tokens</span></div>
           <input id="ai-in" type="range" min="100" max="32000" step="100" value="2000" />
         </div>
         <div class="field">
-          <div class="field-head"><label for="ai-out">Avg Output Tokens per Request</label><span id="ai-out-val" class="field-val">500 tokens</span></div>
+          <div class="field-head"><label for="ai-out">Avg Output Tokens per Request<button type="button" class="uk-tip" data-tip="Tokens generated in the reply (including hidden reasoning tokens on reasoning models). Output tokens cost 4x to 5x more than input tokens." aria-label="Explain output tokens">?</button></label><span id="ai-out-val" class="field-val">500 tokens</span></div>
           <input id="ai-out" type="range" min="50" max="4000" step="50" value="500" />
         </div>
         <div class="field">
-          <div class="field-head"><label for="ai-cache">Prompt Cache Hit Rate (Input)</label><span id="ai-cache-val" class="field-val">40%</span></div>
+          <div class="field-head"><label for="ai-cache">Prompt Cache Hit Rate (Input)<button type="button" class="uk-tip" data-tip="Share of input tokens served from provider prompt cache (repeated system prompts or docs). Cached input tokens cost 90% to 98% less." aria-label="Explain prompt cache hit rate">?</button></label><span id="ai-cache-val" class="field-val">40%</span></div>
           <input id="ai-cache" type="range" min="0" max="90" step="5" value="40" />
         </div>
         <div class="field" style="padding:12px 14px;background:#F8FAFC;border:1px solid #E5E7EB;border-radius:10px;margin-bottom:14px;">
           <label for="ai-batch" style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:13.5px;font-weight:700;color:#111827;">
             <input id="ai-batch" type="checkbox" style="width:17px;height:17px;accent-color:#0052FF;" />
-            <span>Enable Async Batch API (50% OFF Input &amp; Output)</span>
+            <span>Enable Async Batch API (50% OFF Input &amp; Output)<button type="button" class="uk-tip" data-tip="Queue non-urgent jobs for 24-hour asynchronous completion at 50% off both input and output tokens on OpenAI, Anthropic, and Google Gemini." aria-label="Explain Batch API">?</button></span>
           </label>
           <p style="font-size:12px;color:#6B7280;margin:4px 0 0 27px;">Applies 24-hour asynchronous batch discount offered by OpenAI, Anthropic, and Google Gemini.</p>
         </div>
@@ -125,6 +133,7 @@
           <div class="chart-title">Estimated Monthly Spend by Model Tier (USD)</div>
           <div id="chart-ai" class="chart-svg-wrap"></div>
         </div>
+        <div id="ai-next" class="uk-next-action" hidden></div>
         <details class="receipt-box" open>
           <summary>Full 10-Model + Custom Pricing Breakdown (Monthly &amp; Annual)</summary>
           <div id="ai-receipt" class="receipt-body"></div>
@@ -228,6 +237,32 @@
         }).join('');
         html += '<div class="receipt-row receipt-total"><span>Monthly Volume (' + (useBatch ? 'Batch 50% OFF Active' : 'Standard Sync Rates') + ')</span><strong>' + r.reqMonth.toLocaleString('en-US') + ' reqs · ' + r.totalInM.toFixed(1) + 'M in / ' + r.totalOutM.toFixed(1) + 'M out</strong></div>';
         document.getElementById('ai-receipt').innerHTML = html;
+        if (cache < 30 && r.totalInM >= 5) {
+          var withCache = calcAiApiCost(req, inTok, outTok, 50, useBatch, null);
+          var solNow = r.breakdown.find(function(x){ return x.id === 'gpt-6.2-sol'; });
+          var solC = withCache.breakdown.find(function(x){ return x.id === 'gpt-6.2-sol'; });
+          var cacheSave = solNow && solC ? (solNow.monthly - solC.monthly) : 0;
+          UtilGuide.setNextAction('ai-next', {
+            tone: 'info',
+            text: '<strong>Quick Win:</strong> Enabling 50% Prompt Caching cuts Flagship (GPT-6.2 Sol) spend by <strong>' + fmtUSD(cacheSave) + '/mo</strong> with zero quality drop.',
+            ctaLabel: 'Apply 50% Cache Hit',
+            onCtaClick: function(){ document.getElementById('ai-cache').value = 50; run(); }
+          });
+        } else if (!useBatch && r.frontier.monthly >= 250) {
+          UtilGuide.setNextAction('ai-next', {
+            tone: 'warn',
+            text: '<strong>High Monthly Spend:</strong> If part of your workload is offline (evals, summaries, ETL), Async Batch API cuts costs by a flat 50%.',
+            ctaLabel: 'Preview Batch 50% OFF',
+            onCtaClick: function(){ document.getElementById('ai-batch').checked = true; run(); }
+          });
+        } else {
+          UtilGuide.setNextAction('ai-next', {
+            tone: 'good',
+            text: '<strong>Optimized Stack:</strong> Routing 80% of traffic to Ultra-Budget tiers saves up to ' + fmtUSD(r.potentialSavingsMonthly) + '/mo vs Max Reasoning.',
+            ctaLabel: 'Read Optimization Guide →',
+            ctaHref: '/guides/llm-api-pricing-and-optimization'
+          });
+        }
         UtilShare.sync(ids);
       }
       ids.forEach(function(id){

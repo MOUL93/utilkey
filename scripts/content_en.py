@@ -12,6 +12,14 @@ EN_PAGES = [
         "body": """    <nav class="breadcrumb"><a href="/">Home</a> / <a href="/en/">Global AI &amp; Creator</a> / <span>LLM API Cost Calculator</span></nav>
     <h1 class="page-title">LLM &amp; AI API Token Cost Calculator</h1>
     <div class="source-stamp"><span class="stamp-dot"></span><strong>Updated Dec 2026 Pricing</strong> · OpenAI GPT-6.2 · Claude 5.5 · Gemini 4 · DeepSeek V4.1 · Batch API 50% OFF &amp; Custom Model</div>
+    <details class="uk-guide-bar">
+      <summary>New to AI APIs? 30-Sec Guide &amp; Where to Find Your Numbers</summary>
+      <ul class="uk-guide-list">
+        <li><strong>Tokens:</strong> 1,000 tokens ≈ 750 English words (~1.5 pages). Not sure yet? Click one of the workload presets below to start.</li>
+        <li><strong>Cache Hit %:</strong> Check your OpenAI / Anthropic / Google AI Studio Usage Dashboard (leave at 0% if you do not reuse system prompts).</li>
+        <li><strong>Batch API:</strong> Turn ON only for non-realtime async pipelines (evaluations, nightly ETL, bulk translation) for a flat 50% discount.</li>
+      </ul>
+    </details>
     <p class="page-desc">Model your monthly and annual inference budget across OpenAI, Anthropic, Google Gemini, DeepSeek, or your own custom $/1M rates—complete with prompt caching and asynchronous Batch API discounts.</p>
     <div class="preset-row">
       <button type="button" class="preset-chip ai-preset" data-req="1500" data-in="1500" data-out="400" data-cache="30" data-batch="0">Indie Chatbot (1.5K/day)</button>
@@ -26,21 +34,21 @@ EN_PAGES = [
           <input id="ai-req" type="range" min="100" max="50000" step="100" value="2000" />
         </div>
         <div class="field">
-          <div class="field-head"><label for="ai-in">Avg Input Tokens per Request</label><span id="ai-in-val" class="field-val">2,000 tokens</span></div>
+          <div class="field-head"><label for="ai-in">Avg Input Tokens per Request<button type="button" class="uk-tip" data-tip="Total prompt sent to the model (system instructions + conversation history + retrieved docs). 2,000 tokens is roughly 1,500 English words or 2-3 pages of code." aria-label="Explain input tokens">?</button></label><span id="ai-in-val" class="field-val">2,000 tokens</span></div>
           <input id="ai-in" type="range" min="100" max="32000" step="100" value="2000" />
         </div>
         <div class="field">
-          <div class="field-head"><label for="ai-out">Avg Output Tokens per Request</label><span id="ai-out-val" class="field-val">500 tokens</span></div>
+          <div class="field-head"><label for="ai-out">Avg Output Tokens per Request<button type="button" class="uk-tip" data-tip="Tokens generated in the reply (including hidden reasoning tokens on reasoning models). Output tokens cost 4x to 5x more than input tokens." aria-label="Explain output tokens">?</button></label><span id="ai-out-val" class="field-val">500 tokens</span></div>
           <input id="ai-out" type="range" min="50" max="4000" step="50" value="500" />
         </div>
         <div class="field">
-          <div class="field-head"><label for="ai-cache">Prompt Cache Hit Rate (Input)</label><span id="ai-cache-val" class="field-val">40%</span></div>
+          <div class="field-head"><label for="ai-cache">Prompt Cache Hit Rate (Input)<button type="button" class="uk-tip" data-tip="Share of input tokens served from provider prompt cache (repeated system prompts or docs). Cached input tokens cost 90% to 98% less." aria-label="Explain prompt cache hit rate">?</button></label><span id="ai-cache-val" class="field-val">40%</span></div>
           <input id="ai-cache" type="range" min="0" max="90" step="5" value="40" />
         </div>
         <div class="field" style="padding:12px 14px;background:#F8FAFC;border:1px solid #E5E7EB;border-radius:10px;margin-bottom:14px;">
           <label for="ai-batch" style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:13.5px;font-weight:700;color:#111827;">
             <input id="ai-batch" type="checkbox" style="width:17px;height:17px;accent-color:#0052FF;" />
-            <span>Enable Async Batch API (50% OFF Input &amp; Output)</span>
+            <span>Enable Async Batch API (50% OFF Input &amp; Output)<button type="button" class="uk-tip" data-tip="Queue non-urgent jobs for 24-hour asynchronous completion at 50% off both input and output tokens on OpenAI, Anthropic, and Google Gemini." aria-label="Explain Batch API">?</button></span>
           </label>
           <p style="font-size:12px;color:#6B7280;margin:4px 0 0 27px;">Applies 24-hour asynchronous batch discount offered by OpenAI, Anthropic, and Google Gemini.</p>
         </div>
@@ -69,6 +77,7 @@ EN_PAGES = [
           <div class="chart-title">Estimated Monthly Spend by Model Tier (USD)</div>
           <div id="chart-ai" class="chart-svg-wrap"></div>
         </div>
+        <div id="ai-next" class="uk-next-action" hidden></div>
         <details class="receipt-box" open>
           <summary>Full 10-Model + Custom Pricing Breakdown (Monthly &amp; Annual)</summary>
           <div id="ai-receipt" class="receipt-body"></div>
@@ -156,6 +165,32 @@ EN_PAGES = [
         }).join('');
         html += '<div class="receipt-row receipt-total"><span>Monthly Volume (' + (useBatch ? 'Batch 50% OFF Active' : 'Standard Sync Rates') + ')</span><strong>' + r.reqMonth.toLocaleString('en-US') + ' reqs · ' + r.totalInM.toFixed(1) + 'M in / ' + r.totalOutM.toFixed(1) + 'M out</strong></div>';
         document.getElementById('ai-receipt').innerHTML = html;
+        if (cache < 30 && r.totalInM >= 5) {
+          var withCache = calcAiApiCost(req, inTok, outTok, 50, useBatch, null);
+          var solNow = r.breakdown.find(function(x){ return x.id === 'gpt-6.2-sol'; });
+          var solC = withCache.breakdown.find(function(x){ return x.id === 'gpt-6.2-sol'; });
+          var cacheSave = solNow && solC ? (solNow.monthly - solC.monthly) : 0;
+          UtilGuide.setNextAction('ai-next', {
+            tone: 'info',
+            text: '<strong>Quick Win:</strong> Enabling 50% Prompt Caching cuts Flagship (GPT-6.2 Sol) spend by <strong>' + fmtUSD(cacheSave) + '/mo</strong> with zero quality drop.',
+            ctaLabel: 'Apply 50% Cache Hit',
+            onCtaClick: function(){ document.getElementById('ai-cache').value = 50; run(); }
+          });
+        } else if (!useBatch && r.frontier.monthly >= 250) {
+          UtilGuide.setNextAction('ai-next', {
+            tone: 'warn',
+            text: '<strong>High Monthly Spend:</strong> If part of your workload is offline (evals, summaries, ETL), Async Batch API cuts costs by a flat 50%.',
+            ctaLabel: 'Preview Batch 50% OFF',
+            onCtaClick: function(){ document.getElementById('ai-batch').checked = true; run(); }
+          });
+        } else {
+          UtilGuide.setNextAction('ai-next', {
+            tone: 'good',
+            text: '<strong>Optimized Stack:</strong> Routing 80% of traffic to Ultra-Budget tiers saves up to ' + fmtUSD(r.potentialSavingsMonthly) + '/mo vs Max Reasoning.',
+            ctaLabel: 'Read Optimization Guide →',
+            ctaHref: '/guides/llm-api-pricing-and-optimization'
+          });
+        }
         UtilShare.sync(ids);
       }
       ids.forEach(function(id){
@@ -380,6 +415,14 @@ EN_PAGES = [
         "desc": "Free interactive SaaS financial modeler for 24-month MRR projections, monthly churn ceiling, LTV:CAC ratio, CAC payback period, and Net Revenue Retention.",
         "body": """    <nav class="breadcrumb"><a href="/">Home</a> / <a href="/en/">Global AI &amp; Creator</a> / <span>SaaS MRR &amp; Churn Simulator</span></nav>
     <h1 class="page-title">SaaS MRR, Churn Ceiling &amp; LTV:CAC Simulator</h1>
+    <details class="uk-guide-bar">
+      <summary>New to SaaS Metrics? 30-Sec Guide &amp; Where to Find Your Numbers</summary>
+      <ul class="uk-guide-list">
+        <li><strong>MRR &amp; Churn %:</strong> Export directly from Stripe Billing Analytics, Paddle, or ChartMogul (pre-launch? Keep the $5K default to test scenarios).</li>
+        <li><strong>ARPU &amp; CAC:</strong> ARPU = Monthly Revenue ÷ Active Customers; CAC = Monthly Sales &amp; Ad Spend ÷ New Customers Added.</li>
+        <li><strong>Healthy Target:</strong> Aim for LTV:CAC ≥ 3.0x and CAC payback under 12 months.</li>
+      </ul>
+    </details>
     <p class="page-desc">Model how monthly logo churn and expansion revenue compound over 24 months, and see the exact MRR ceiling where churn cancels out new customer growth.</p>
     <div class="tool-grid">
       <div class="panel">
@@ -394,20 +437,20 @@ EN_PAGES = [
           </div>
         </div>
         <div class="field">
-          <div class="field-head"><label for="sm-churn">Monthly Revenue Churn (%)</label><span id="sm-churn-val" class="field-val">5.0%</span></div>
+          <div class="field-head"><label for="sm-churn">Monthly Revenue Churn (%)<button type="button" class="uk-tip" data-tip="% of existing MRR lost to cancellations or downgrades each month. Even 5% monthly churn compounds to 46% annual revenue loss." aria-label="Explain monthly churn">?</button></label><span id="sm-churn-val" class="field-val">5.0%</span></div>
           <input id="sm-churn" type="range" min="0.5" max="20" step="0.5" value="5" />
         </div>
         <div class="field">
-          <div class="field-head"><label for="sm-exp">Monthly Expansion MRR (%)</label><span id="sm-exp-val" class="field-val">1.5%</span></div>
+          <div class="field-head"><label for="sm-exp">Monthly Expansion MRR (%)<button type="button" class="uk-tip" data-tip="Extra revenue from existing customers upgrading plans or adding seats. When Expansion exceeds Churn, you reach Net Negative Churn." aria-label="Explain expansion MRR">?</button></label><span id="sm-exp-val" class="field-val">1.5%</span></div>
           <input id="sm-exp" type="range" min="0" max="10" step="0.5" value="1.5" />
         </div>
         <div class="field-row">
           <div>
-            <label for="sm-arpu" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">Avg ARPU ($/mo)</label>
+            <label for="sm-arpu" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">Avg ARPU ($/mo)<button type="button" class="uk-tip" data-tip="Average Revenue Per User per month (Total MRR divided by active paying accounts)." aria-label="Explain ARPU">?</button></label>
             <input id="sm-arpu" type="number" min="5" max="10000" step="5" value="49" />
           </div>
           <div>
-            <label for="sm-cac" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">Customer CAC ($)</label>
+            <label for="sm-cac" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">Customer CAC ($)<button type="button" class="uk-tip" data-tip="Customer Acquisition Cost: total marketing + sales spend divided by new paying customers acquired in the same period." aria-label="Explain CAC">?</button></label>
             <input id="sm-cac" type="number" min="1" max="50000" step="10" value="200" />
           </div>
         </div>
@@ -422,6 +465,7 @@ EN_PAGES = [
           <div class="chart-title">24-Month Compounding MRR Trajectory (USD)</div>
           <div id="chart-sm" class="chart-svg-wrap"></div>
         </div>
+        <div id="sm-next" class="uk-next-action" hidden></div>
       </div>
     </div>""",
         "article": """      <h2>Why Every SaaS Business Hits a Mathematical Churn Ceiling</h2>
@@ -457,6 +501,29 @@ EN_PAGES = [
         UtilCharts.renderLine('chart-sm', marks.map(function(m){ return 'M' + m; }), [
           { label: 'Projected MRR ($)', color: '#4338CA', fill: true, data: marks.map(function(m){ return r.series[m].mrr; }) }
         ], { ariaLabel: '24 month SaaS MRR projection' });
+        if (ch >= 5) {
+          var halfCh = Math.max(0.5, +(ch / 2).toFixed(1));
+          UtilGuide.setNextAction('sm-next', {
+            tone: 'warn',
+            text: '<strong>Churn Ceiling Alert:</strong> At ' + ch.toFixed(1) + '% monthly churn, growth stalls near ' + (Number.isFinite(r.mrrCeiling) ? fmtUSD(r.mrrCeiling) : 'high scale') + '. See what happens if you cut churn in half.',
+            ctaLabel: 'Simulate ' + halfCh + '% Churn',
+            onCtaClick: function(){ document.getElementById('sm-churn').value = halfCh; run(); }
+          });
+        } else if (r.ltvCacRatio < 3) {
+          UtilGuide.setNextAction('sm-next', {
+            tone: 'warn',
+            text: '<strong>Unit Economics Warning:</strong> LTV:CAC is ' + r.ltvCacRatio.toFixed(1) + 'x (below 3.0x target). Raise ARPU via annual plans or trim paid CAC before scaling ads.',
+            ctaLabel: 'Read LTV:CAC Playbook →',
+            ctaHref: '/guides/saas-churn-ltv-playbook'
+          });
+        } else {
+          UtilGuide.setNextAction('sm-next', {
+            tone: 'good',
+            text: '<strong>Healthy SaaS Engine:</strong> LTV:CAC is ' + r.ltvCacRatio.toFixed(1) + 'x with ' + r.paybackMonths.toFixed(1) + '-month payback. Focus on expansion MRR to lift NRR above 100%.',
+            ctaLabel: 'Read SaaS Playbook →',
+            ctaHref: '/guides/saas-churn-ltv-playbook'
+          });
+        }
       }
       ['sm-start','sm-add','sm-churn','sm-exp','sm-arpu','sm-cac'].forEach(function(id){
         document.getElementById(id).addEventListener('input', run);
@@ -476,6 +543,14 @@ EN_PAGES = [
         "desc": "Calculate monthly mortgage P&I payment, total interest saved, and years eliminated by making extra monthly principal payments on a US home loan.",
         "body": """    <nav class="breadcrumb"><a href="/">Home</a> / <a href="/en/">Global AI &amp; SaaS</a> / <span>US Mortgage Payoff Calculator</span></nav>
     <h1 class="page-title">US Mortgage &amp; Extra Principal Payoff Calculator</h1>
+    <details class="uk-guide-bar">
+      <summary>First Time Calculating? 30-Sec Guide &amp; Where to Find Your Numbers</summary>
+      <ul class="uk-guide-list">
+        <li><strong>Loan Amount &amp; APR:</strong> Check Page 1 of your Closing Disclosure or your lender portal's current Principal Balance and Note Rate.</li>
+        <li><strong>P&amp;I Only:</strong> Results reflect Principal &amp; Interest (excluding property tax &amp; homeowners insurance escrow).</li>
+        <li><strong>Servicer Tip:</strong> When making extra payments, always select <strong>"Apply to Principal Only"</strong> so the lender does not just pre-pay next month's interest.</li>
+      </ul>
+    </details>
     <p class="page-desc">On a 30-year fixed mortgage, early payments are heavily front-loaded with interest. Adding even $200–$400/month toward principal can save tens of thousands of dollars and eliminate years of debt.</p>
     <div class="tool-grid">
       <div class="panel">
@@ -494,7 +569,7 @@ EN_PAGES = [
           </div>
         </div>
         <div class="field">
-          <div class="field-head"><label for="mg-extra">Extra Monthly Principal Payment</label><span id="mg-extra-val" class="field-val">$300 / mo</span></div>
+          <div class="field-head"><label for="mg-extra">Extra Monthly Principal Payment<button type="button" class="uk-tip" data-tip="Additional dollars paid straight toward loan principal every month on top of your required P&I payment. Every extra dollar earns a guaranteed risk-free return equal to your mortgage APR." aria-label="Explain extra monthly principal">?</button></label><span id="mg-extra-val" class="field-val">$300 / mo</span></div>
           <input id="mg-extra" type="range" min="0" max="3000" step="50" value="300" />
         </div>
       </div>
@@ -508,6 +583,7 @@ EN_PAGES = [
           <div class="chart-title">Total Lifetime Interest: Standard vs Extra Payment (USD)</div>
           <div id="chart-mg" class="chart-svg-wrap"></div>
         </div>
+        <div id="mg-next" class="uk-next-action" hidden></div>
       </div>
     </div>""",
         "article": """      <h2>Why Extra Principal Payments Work Like a Guaranteed Risk-Free Return</h2>
@@ -537,6 +613,21 @@ EN_PAGES = [
           { label: 'Standard Interest', value: r.baseTotalInterest, display: fmtUSD(r.baseTotalInterest), color: '#94A3B8' },
           { label: 'With Extra Principal', value: r.totalInterestExtra, display: fmtUSD(r.totalInterestExtra), color: '#047857' }
         ], { ariaLabel: 'Lifetime mortgage interest comparison' });
+        if (extra === 0) {
+          UtilGuide.setNextAction('mg-next', {
+            tone: 'info',
+            text: '<strong>See the Impact:</strong> Adding even $250/month toward principal immediately cuts years and tens of thousands in interest.',
+            ctaLabel: 'Try +$250/mo Principal',
+            onCtaClick: function(){ document.getElementById('mg-extra').value = 250; run(); }
+          });
+        } else {
+          UtilGuide.setNextAction('mg-next', {
+            tone: 'good',
+            text: '<strong>Next Step:</strong> Paying +' + fmtUSD(extra) + '/mo saves <strong>' + fmtUSD(r.interestSaved) + '</strong> (' + r.yearsSaved + ' yrs faster). Confirm your servicer applies it to <strong>Principal Only</strong>.',
+            ctaLabel: 'Extra Principal vs Investing →',
+            ctaHref: '/guides/us-mortgage-extra-payment-strategy'
+          });
+        }
       }
       ['mg-loan','mg-rate','mg-term','mg-extra'].forEach(function(id){
         document.getElementById(id).addEventListener('input', run);

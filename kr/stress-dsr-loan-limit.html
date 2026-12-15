@@ -26,9 +26,9 @@
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="alternate" type="application/rss+xml" title="UtilKey Feed" href="https://utilkey.com/rss.xml" />
   <link rel="canonical" href="https://utilkey.com/kr/stress-dsr-loan-limit" />
-  <link rel="stylesheet" href="/assets/ui.css?v=20261216" />
+  <link rel="stylesheet" href="/assets/ui.css?v=20261216b" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2578674255294079" crossorigin="anonymous"></script>
-  <script src="/assets/site.js?v=20261216"></script>
+  <script src="/assets/site.js?v=20261216b"></script>
   <script src="/assets/kr-calc.js?v=20261216"></script>
   <script src="/assets/charts.js?v=20261216"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "스트레스 DSR 3단계 주담대 최대 한도 계산기", "description": "연봉, 기존 대출 상환액, 수도권/비수도권, 변동형·혼합형·주기형 선택 시 스트레스 DSR 3단계 적용 전후 최대 대출 가능 한도와 감소액을 즉시 계산합니다.", "url": "https://utilkey.com/kr/stress-dsr-loan-limit", "applicationCategory": "FinanceApplication", "operatingSystem": "All", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "UtilKey", "url": "https://utilkey.com"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "UtilKey", "item": "https://utilkey.com/"}, {"@type": "ListItem", "position": 2, "name": "한국 세무·급여", "item": "https://utilkey.com/kr/"}, {"@type": "ListItem", "position": 3, "name": "스트레스 DSR 3단계 주담대 최대 한도 계산기", "item": "https://utilkey.com/kr/stress-dsr-loan-limit"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "스트레스 DSR 금리가 실제로 매달 내는 이자에 추가되나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 스트레스 가산금리는 '최대 대출 가능 한도'를 산정할 때만 가상으로 더하는 심사 금리이며, 실제 월 원리금은 은행과 계약한 약정 금리로만 납부합니다."}}, {"@type": "Question", "name": "혼합형(5년 고정)과 주기형(5년 주기)의 차이는 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "혼합형은 5년 고정 후 남은 기간 동안 6개월마다 금리가 바뀌는 변동금리로 전환되지만, 주기형은 5년마다 한 번씩만 금리가 재산정되어 금리 변동 위험이 낮기 때문에 스트레스 DSR 적용비율이 더 낮아 한도가 유리합니다."}}, {"@type": "Question", "name": "기존 전세대출 이자도 DSR에 포함되나요?", "acceptedAnswer": {"@type": "Answer", "text": "일반적으로 무주택자의 전세대출은 DSR 산정에서 원금 상환액이 제외되지만, 1주택자 보유 상태에서 전세대출을 이용하거나 일부 유주택 규제 조건에서는 이자 상환액이 DSR에 반영될 수 있습니다."}}, {"@type": "Question", "name": "마이너스통장을 안 쓰고 비워두면 DSR에서 빠지나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 마이너스통장은 실제 사용 잔액이 아니라 개설된 '총 한도 금액' 전체가 신용대출로 잡혀 DSR 한도를 깎아먹습니다."}}]}]}</script>
@@ -69,6 +69,14 @@
     <h1 class="page-title">스트레스 DSR 3단계 주담대 최대 한도 계산기</h1>
     <p class="page-desc">같은 연봉이라도 지역(수도권 vs 지방)과 금리유형(변동형·혼합형·주기형)에 따라 대출 한도가 수천만 원에서 1억 원 이상 차이 납니다. 스트레스 DSR 적용 전후 최대 한도를 비교하세요.</p>
     <div class="source-stamp"><span class="stamp-dot"></span><strong>금융위원회 스트레스 DSR 3단계(2025.7~2026) 기준 반영</strong> · 검증 2026.12.15 · 은행권 DSR 40% / 2금융 50%</div>
+    <details class="uk-guide-bar">
+      <summary>처음이신가요? 30초 입력 가이드 · 내 숫자 어디서 찾나요?</summary>
+      <ul class="uk-guide-list">
+        <li><strong>세전 연소득:</strong> 홈택스 [근로소득 원천징수영수증]의 총급여(맞벌이는 부부 합산)를 입력하세요.</li>
+        <li><strong>기존 대출 상환액:</strong> 신용대출·자동차할부·마이너스통장(실사용액 아닌 <strong>총 한도 기준</strong>)의 연간 원리금 합계입니다.</li>
+        <li><strong>한도 늘리는 핵심:</strong> 변동형보다 <strong>5년 주기형</strong>을 고르면 스트레스 가산금리가 40%만 적용되어 한도가 크게 늘어납니다.</li>
+      </ul>
+    </details>
     <div class="tool-grid">
       <div class="panel">
         <div class="preset-bar">
@@ -82,12 +90,12 @@
           <input id="dsr-inc" type="range" min="2500" max="30000" step="200" value="9000" />
         </div>
         <div class="field">
-          <div class="field-head"><label for="dsr-debt">기존 신용·전세·자동차대출 연간 원리금 상환액</label><span id="dsr-debt-val" class="field-val">600만 원</span></div>
+          <div class="field-head"><label for="dsr-debt">기존 신용·전세·자동차대출 연간 원리금 상환액<button type="button" class="uk-tip" data-tip="신용대출·마이너스통장은 잔액이 아니라 개설된 '총 한도'를 5년 분할상환하는 것으로 계산됩니다. 안 쓰는 마통을 해지하면 주담대 한도가 늘어납니다." aria-label="기존 대출 상환액 설명">?</button></label><span id="dsr-debt-val" class="field-val">600만 원</span></div>
           <input id="dsr-debt" type="range" min="0" max="6000" step="100" value="600" />
         </div>
         <div class="field-row" style="margin-bottom:14px;">
           <div>
-            <label for="dsr-region" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">주택 소재 지역 (가산금리)</label>
+            <label for="dsr-region" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">주택 소재 지역 (가산금리)<button type="button" class="uk-tip" data-tip="실제 내는 이자가 아니라 은행 한도 심사 시에만 가상으로 얹는 금리입니다. 수도권·규제지역일수록 가산금리가 높아 한도가 줄어듭니다." aria-label="스트레스 가산금리 설명">?</button></label>
             <select id="dsr-region">
               <option value="metro" selected>수도권 일반 (1.50%)</option>
               <option value="metro_strict">수도권 규제강화 (3.00%)</option>
@@ -95,7 +103,7 @@
             </select>
           </div>
           <div>
-            <label for="dsr-type" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">주담대 금리 유형 (적용비율)</label>
+            <label for="dsr-type" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">주담대 금리 유형 (적용비율)<button type="button" class="uk-tip" data-tip="변동형은 가산금리 100%, 5년 혼합형은 80%, 5년 주기형은 40%만 반영됩니다. 한도가 부족하면 주기형이 가장 유리합니다." aria-label="금리 유형 설명">?</button></label>
             <select id="dsr-type">
               <option value="variable">변동형 (100% 적용)</option>
               <option value="mixed_5y" selected>혼합형 5년고정 (80% 적용)</option>
@@ -129,6 +137,7 @@
           <div class="chart-title">같은 조건에서 금리유형별 최대 대출 한도 비교 (억 원)</div>
           <div id="chart-dsr" class="chart-svg-wrap"></div>
         </div>
+        <div id="dsr-next" class="uk-next-action" hidden></div>
         <details class="receipt-box">
           <summary>이 한도가 나온 계산 과정 영수증 (DSR 역산 산식)</summary>
           <div id="dsr-receipt" class="receipt-body"></div>
@@ -228,6 +237,29 @@
           { label: '주기5년(40%)', value: r.byType.periodic_5y/100000000, display: (r.byType.periodic_5y/100000000).toFixed(2)+'억', color: '#0052FF' },
           { label: '순수고정(0%)', value: r.byType.fixed/100000000, display: (r.byType.fixed/100000000).toFixed(2)+'억', color: '#059669' }
         ], { ariaLabel: '금리유형별 스트레스 DSR 최대 대출 한도 비교' });
+        var periodicGain = r.byType.periodic_5y - r.maxLoanWithStress;
+        if ((type === 'variable' || type === 'mixed_5y') && periodicGain >= 15000000) {
+          UtilGuide.setNextAction('dsr-next', {
+            tone: 'info',
+            text: '<strong>한도 확대 팁:</strong> 같은 연봉에서 <strong>5년 주기형</strong>으로 바꾸면 대출 한도가 약 <strong>+' + fmtMan(periodicGain) + '</strong> 늘어납니다.',
+            ctaLabel: '5년 주기형 바로 적용',
+            onCtaClick: function(){ document.getElementById('dsr-type').value = 'periodic_5y'; run(); }
+          });
+        } else if (debt >= 500) {
+          UtilGuide.setNextAction('dsr-next', {
+            tone: 'warn',
+            text: '<strong>기존 대출 영향:</strong> 연간 기존 원리금(' + debt.toLocaleString() + '만)을 정리하면 주담대 한도가 즉시 회복됩니다. 매수 시 취득세·복비도 함께 체크하세요.',
+            ctaLabel: '취득세·복비 계산 →',
+            ctaHref: '/kr/real-estate-acquisition-tax'
+          });
+        } else {
+          UtilGuide.setNextAction('dsr-next', {
+            tone: 'good',
+            text: '<strong>유리한 금리유형 적용 중:</strong> 최대 한도 ' + fmtMan(r.maxLoanWithStress) + ' 외에 매수 잔금일 취득세·중개보수 현금 여력까지 확인하세요.',
+            ctaLabel: '취득세·복비 계산 →',
+            ctaHref: '/kr/real-estate-acquisition-tax'
+          });
+        }
         UtilShare.sync(ids);
       }
       document.querySelectorAll('.dsr-preset').forEach(function(b){

@@ -13,6 +13,14 @@ KR_PAGES = [
     <h1 class="page-title">건강보험 피부양자 탈락 자가진단 &amp; 지역건보료 계산기</h1>
     <p class="page-desc">은퇴 부모님·배우자가 피부양자 자격을 유지할 수 있는지 소득(2,000만)·재산과표(5.4억/9억)·사업자등록(1원/500만) 3대 요건을 한 번에 진단하고, 탈락 시 지역건보료 부담액까지 계산합니다.</p>
     <div class="source-stamp"><span class="stamp-dot"></span><strong>국민건강보험법 시행규칙(2026–2027) 반영</strong> · 검증 2026.12.15 · 출처: 국민건강보험공단</div>
+    <details class="uk-guide-bar">
+      <summary>처음이신가요? 30초 입력 가이드 · 내 숫자 어디서 찾나요?</summary>
+      <ul class="uk-guide-list">
+        <li><strong>공적연금·금융·사업소득:</strong> 홈택스 [소득금액증명원] 또는 The건강보험 앱 [자격·보험료 조회]에서 연간 합계를 확인하세요.</li>
+        <li><strong>재산세 과세표준:</strong> 위택스 재산세 고지서의 '과세표준' 금액입니다. 모르면 아래 <strong>매매 시세 자동 추정</strong> 칸에 집값만 입력하세요.</li>
+        <li><strong>빠른 시작:</strong> 숫자가 헷갈리면 아래 [자주 묻는 사례] 버튼 중 본인 상황에 가까운 카드를 먼저 눌러보세요.</li>
+      </ul>
+    </details>
     <div class="tool-grid">
       <div class="panel">
         <div class="preset-bar">
@@ -27,11 +35,11 @@ KR_PAGES = [
           <input id="dp-wp" type="range" min="0" max="5000" step="50" value="1400" />
         </div>
         <div class="field">
-          <div class="field-head"><label for="dp-fin">연간 이자·배당 금융소득 (1,000만 초과 시 전액 합산)</label><span id="dp-fin-val" class="field-val">800만 원</span></div>
+          <div class="field-head"><label for="dp-fin">연간 이자·배당 금융소득 (1,000만 초과 시 전액 합산)<button type="button" class="uk-tip" data-tip="일반 예적금 이자·주식 배당 합계입니다. 1,000만 원 이하는 0원 처리되지만 1,001만 원부터 전액 합산됩니다. ISA·연금계좌 수익은 제외됩니다." aria-label="금융소득 설명">?</button></label><span id="dp-fin-val" class="field-val">800만 원</span></div>
           <input id="dp-fin" type="range" min="0" max="4000" step="50" value="800" />
         </div>
         <div class="field">
-          <div class="field-head"><label for="dp-biz">연간 사업소득금액 (매출 − 필요경비)</label><span id="dp-biz-val" class="field-val">0만 원</span></div>
+          <div class="field-head"><label for="dp-biz">연간 사업소득금액 (매출 − 필요경비)<button type="button" class="uk-tip" data-tip="매출 전체가 아니라 경비를 뺀 순소득입니다. 사업자등록이 있으면 1원만 발생해도 탈락, 미등록 3.3% 프리랜서는 연 500만 원 초과 시 탈락합니다." aria-label="사업소득금액 설명">?</button></label><span id="dp-biz-val" class="field-val">0만 원</span></div>
           <input id="dp-biz" type="range" min="0" max="3000" step="50" value="0" />
         </div>
         <div class="field-row" style="margin-bottom:14px;">
@@ -43,7 +51,7 @@ KR_PAGES = [
           </label>
         </div>
         <div class="field">
-          <div class="field-head"><label for="dp-prop">주택·토지 재산세 과세표준</label><span id="dp-prop-val" class="field-val">3.8억 원</span></div>
+          <div class="field-head"><label for="dp-prop">주택·토지 재산세 과세표준<button type="button" class="uk-tip" data-tip="매매 시세가 아니라 재산세 고지서의 과세표준(보통 시세의 약 40~45%)입니다. 5.4억 초과 시 연소득 상한이 1,000만 원으로 줄고, 9억 초과 시 무조건 탈락합니다." aria-label="재산세 과세표준 설명">?</button></label><span id="dp-prop-val" class="field-val">3.8억 원</span></div>
           <input id="dp-prop" type="range" min="0" max="120000" step="1000" value="38000" />
           <div class="helper-box">
             <strong>과세표준을 모르시나요?</strong> 매매 시세(만 원)를 넣으면 <code>시세 × 70% × 60%</code>로 자동 추정해 반영합니다.
@@ -69,6 +77,7 @@ KR_PAGES = [
           <div class="chart-title">소득·재산 기준 상한 대비 현재 위치 (%)</div>
           <div id="chart-dp" class="chart-svg-wrap"></div>
         </div>
+        <div id="dp-next" class="uk-next-action" hidden></div>
         <details class="receipt-box">
           <summary>이 진단이 나온 3대 요건 판정 영수증</summary>
           <div id="dp-receipt" class="receipt-body"></div>
@@ -163,6 +172,28 @@ KR_PAGES = [
           { label: '금융1천만 대비', value: finPct, display: finPct + '%', color: finPct > 100 ? '#DC2626' : '#059669' },
           { label: '과표9억 대비', value: propPct, display: propPct + '%', color: propPct > 100 ? '#DC2626' : (prop > 54000 ? '#D97706' : '#6B7280') }
         ], { ariaLabel: '피부양자 탈락 기준 대비 비율' });
+        if (!r.eligible) {
+          UtilGuide.setNextAction('dp-next', {
+            tone: 'warn',
+            text: '<strong>다음 행동:</strong> 탈락 시 월 ' + fmtKRW(r.estRegionalMonthly) + ' 고지가 예상됩니다. 최근 퇴사했다면 36개월 임의계속가입과 먼저 비교해 보세요.',
+            ctaLabel: '임의계속가입 비교 →',
+            ctaHref: '/kr/regional-vs-voluntary-nhis'
+          });
+        } else if (fin >= 800 || prop >= 50000) {
+          UtilGuide.setNextAction('dp-next', {
+            tone: 'warn',
+            text: '<strong>안전하지만 경계선 주의:</strong> 배당·이자(1,000만)나 과세표준(5.4억)이 조금만 올라도 탈락할 수 있습니다. 여유 자금은 ISA·연금계좌로 분산하세요.',
+            ctaLabel: '건보료 절세 가이드 →',
+            ctaHref: '/guides/side-job-nhis-and-tax-playbook'
+          });
+        } else {
+          UtilGuide.setNextAction('dp-next', {
+            tone: 'good',
+            text: '<strong>유지 안전 구간:</strong> 현재 조건은 피부양자(보험료 0원) 유지가 가능합니다. 5월 종소세 신고·6월 재산세 변동 시 다시 점검하세요.',
+            ctaLabel: '부업 건보료 점검 →',
+            ctaHref: '/kr/side-job-health-insurance'
+          });
+        }
         UtilShare.sync(ids);
       }
       document.getElementById('dp-mkt-apply').addEventListener('click', function(){
@@ -210,6 +241,14 @@ KR_PAGES = [
     <h1 class="page-title">스트레스 DSR 3단계 주담대 최대 한도 계산기</h1>
     <p class="page-desc">같은 연봉이라도 지역(수도권 vs 지방)과 금리유형(변동형·혼합형·주기형)에 따라 대출 한도가 수천만 원에서 1억 원 이상 차이 납니다. 스트레스 DSR 적용 전후 최대 한도를 비교하세요.</p>
     <div class="source-stamp"><span class="stamp-dot"></span><strong>금융위원회 스트레스 DSR 3단계(2025.7~2026) 기준 반영</strong> · 검증 2026.12.15 · 은행권 DSR 40% / 2금융 50%</div>
+    <details class="uk-guide-bar">
+      <summary>처음이신가요? 30초 입력 가이드 · 내 숫자 어디서 찾나요?</summary>
+      <ul class="uk-guide-list">
+        <li><strong>세전 연소득:</strong> 홈택스 [근로소득 원천징수영수증]의 총급여(맞벌이는 부부 합산)를 입력하세요.</li>
+        <li><strong>기존 대출 상환액:</strong> 신용대출·자동차할부·마이너스통장(실사용액 아닌 <strong>총 한도 기준</strong>)의 연간 원리금 합계입니다.</li>
+        <li><strong>한도 늘리는 핵심:</strong> 변동형보다 <strong>5년 주기형</strong>을 고르면 스트레스 가산금리가 40%만 적용되어 한도가 크게 늘어납니다.</li>
+      </ul>
+    </details>
     <div class="tool-grid">
       <div class="panel">
         <div class="preset-bar">
@@ -223,12 +262,12 @@ KR_PAGES = [
           <input id="dsr-inc" type="range" min="2500" max="30000" step="200" value="9000" />
         </div>
         <div class="field">
-          <div class="field-head"><label for="dsr-debt">기존 신용·전세·자동차대출 연간 원리금 상환액</label><span id="dsr-debt-val" class="field-val">600만 원</span></div>
+          <div class="field-head"><label for="dsr-debt">기존 신용·전세·자동차대출 연간 원리금 상환액<button type="button" class="uk-tip" data-tip="신용대출·마이너스통장은 잔액이 아니라 개설된 '총 한도'를 5년 분할상환하는 것으로 계산됩니다. 안 쓰는 마통을 해지하면 주담대 한도가 늘어납니다." aria-label="기존 대출 상환액 설명">?</button></label><span id="dsr-debt-val" class="field-val">600만 원</span></div>
           <input id="dsr-debt" type="range" min="0" max="6000" step="100" value="600" />
         </div>
         <div class="field-row" style="margin-bottom:14px;">
           <div>
-            <label for="dsr-region" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">주택 소재 지역 (가산금리)</label>
+            <label for="dsr-region" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">주택 소재 지역 (가산금리)<button type="button" class="uk-tip" data-tip="실제 내는 이자가 아니라 은행 한도 심사 시에만 가상으로 얹는 금리입니다. 수도권·규제지역일수록 가산금리가 높아 한도가 줄어듭니다." aria-label="스트레스 가산금리 설명">?</button></label>
             <select id="dsr-region">
               <option value="metro" selected>수도권 일반 (1.50%)</option>
               <option value="metro_strict">수도권 규제강화 (3.00%)</option>
@@ -236,7 +275,7 @@ KR_PAGES = [
             </select>
           </div>
           <div>
-            <label for="dsr-type" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">주담대 금리 유형 (적용비율)</label>
+            <label for="dsr-type" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">주담대 금리 유형 (적용비율)<button type="button" class="uk-tip" data-tip="변동형은 가산금리 100%, 5년 혼합형은 80%, 5년 주기형은 40%만 반영됩니다. 한도가 부족하면 주기형이 가장 유리합니다." aria-label="금리 유형 설명">?</button></label>
             <select id="dsr-type">
               <option value="variable">변동형 (100% 적용)</option>
               <option value="mixed_5y" selected>혼합형 5년고정 (80% 적용)</option>
@@ -270,6 +309,7 @@ KR_PAGES = [
           <div class="chart-title">같은 조건에서 금리유형별 최대 대출 한도 비교 (억 원)</div>
           <div id="chart-dsr" class="chart-svg-wrap"></div>
         </div>
+        <div id="dsr-next" class="uk-next-action" hidden></div>
         <details class="receipt-box">
           <summary>이 한도가 나온 계산 과정 영수증 (DSR 역산 산식)</summary>
           <div id="dsr-receipt" class="receipt-body"></div>
@@ -353,6 +393,29 @@ KR_PAGES = [
           { label: '주기5년(40%)', value: r.byType.periodic_5y/100000000, display: (r.byType.periodic_5y/100000000).toFixed(2)+'억', color: '#0052FF' },
           { label: '순수고정(0%)', value: r.byType.fixed/100000000, display: (r.byType.fixed/100000000).toFixed(2)+'억', color: '#059669' }
         ], { ariaLabel: '금리유형별 스트레스 DSR 최대 대출 한도 비교' });
+        var periodicGain = r.byType.periodic_5y - r.maxLoanWithStress;
+        if ((type === 'variable' || type === 'mixed_5y') && periodicGain >= 15000000) {
+          UtilGuide.setNextAction('dsr-next', {
+            tone: 'info',
+            text: '<strong>한도 확대 팁:</strong> 같은 연봉에서 <strong>5년 주기형</strong>으로 바꾸면 대출 한도가 약 <strong>+' + fmtMan(periodicGain) + '</strong> 늘어납니다.',
+            ctaLabel: '5년 주기형 바로 적용',
+            onCtaClick: function(){ document.getElementById('dsr-type').value = 'periodic_5y'; run(); }
+          });
+        } else if (debt >= 500) {
+          UtilGuide.setNextAction('dsr-next', {
+            tone: 'warn',
+            text: '<strong>기존 대출 영향:</strong> 연간 기존 원리금(' + debt.toLocaleString() + '만)을 정리하면 주담대 한도가 즉시 회복됩니다. 매수 시 취득세·복비도 함께 체크하세요.',
+            ctaLabel: '취득세·복비 계산 →',
+            ctaHref: '/kr/real-estate-acquisition-tax'
+          });
+        } else {
+          UtilGuide.setNextAction('dsr-next', {
+            tone: 'good',
+            text: '<strong>유리한 금리유형 적용 중:</strong> 최대 한도 ' + fmtMan(r.maxLoanWithStress) + ' 외에 매수 잔금일 취득세·중개보수 현금 여력까지 확인하세요.',
+            ctaLabel: '취득세·복비 계산 →',
+            ctaHref: '/kr/real-estate-acquisition-tax'
+          });
+        }
         UtilShare.sync(ids);
       }
       document.querySelectorAll('.dsr-preset').forEach(function(b){
@@ -737,6 +800,14 @@ KR_PAGES = [
     <h1 class="page-title">직장인 부업 건보료 추가 부과 계산기</h1>
     <p class="page-desc">직장가입자가 회사 급여 외에 사업·금융·임대소득으로 연 2,000만 원을 초과할 때 별도 고지되는 소득월액보험료를 2026·2027년 요율로 비교합니다.</p>
     <div class="source-stamp"><span class="stamp-dot"></span><strong>2027 건보료율 7.19% · 장기요양 13.90% 반영</strong> · 검증 2026.12.15 · 출처: 국민건강보험공단 고시</div>
+    <details class="uk-guide-bar">
+      <summary>처음이신가요? 30초 입력 가이드 · 내 숫자 어디서 찾나요?</summary>
+      <ul class="uk-guide-list">
+        <li><strong>부업 순소득:</strong> 매출이 아니라 5월 홈택스 종소세 신고서의 <strong>'종합소득금액(매출 − 경비)'</strong>을 넣으세요.</li>
+        <li><strong>이자·배당소득:</strong> 증권사·은행 앱의 연간 배당·이자 합계입니다(ISA·연금저축·IRP 수익은 입력하지 마세요).</li>
+        <li><strong>고지 시점:</strong> 연 2,000만 원 초과분은 회사가 아닌 본인 앞으로 매년 11월 별도 고지됩니다.</li>
+      </ul>
+    </details>
     <div class="tool-grid">
       <div class="panel">
         <div class="year-switch" role="group" aria-label="적용 연도">
@@ -754,11 +825,11 @@ KR_PAGES = [
           <input id="h-salary" type="range" min="200" max="1500" step="10" value="450" />
         </div>
         <div class="field">
-          <div class="field-head"><label for="h-side">연간 부업 순소득 (매출 − 필요경비)</label><span id="h-side-val" class="field-val">3,200만 원</span></div>
+          <div class="field-head"><label for="h-side">연간 부업 순소득 (매출 − 필요경비)<button type="button" class="uk-tip" data-tip="총매출이 아니라 필요경비를 뺀 순이익(소득금액)입니다. 매출 4,000만 원이어도 경비가 2,200만 원이면 순소득 1,800만 원으로 추가 건보료는 0원입니다." aria-label="부업 순소득 설명">?</button></label><span id="h-side-val" class="field-val">3,200만 원</span></div>
           <input id="h-side" type="range" min="0" max="15000" step="100" value="3200" />
         </div>
         <div class="field">
-          <div class="field-head"><label for="h-fin">연간 이자·배당소득 (일반계좌, 1,000만 초과 시 전액 합산)</label><span id="h-fin-val" class="field-val">0만 원</span></div>
+          <div class="field-head"><label for="h-fin">연간 이자·배당소득 (일반계좌, 1,000만 초과 시 전액 합산)<button type="button" class="uk-tip" data-tip="연 1,000만 원 이하이면 보수외소득에 0원으로 제외되지만, 1,001만 원이 되는 순간 1,001만 원 전액이 합산됩니다." aria-label="금융소득 절벽 설명">?</button></label><span id="h-fin-val" class="field-val">0만 원</span></div>
           <input id="h-fin" type="range" min="0" max="5000" step="100" value="0" />
         </div>
       </div>
@@ -772,6 +843,7 @@ KR_PAGES = [
           <div class="chart-title">부업 순소득 구간별 월 추가 건보료 추이 (만 원)</div>
           <div id="chart-health" class="chart-svg-wrap"></div>
         </div>
+        <div id="h-next" class="uk-next-action" hidden></div>
         <details class="receipt-box">
           <summary>이 숫자가 나온 계산 과정 영수증 (소득월액보험료 산식)</summary>
           <div id="h-receipt" class="receipt-body"></div>
@@ -850,6 +922,28 @@ KR_PAGES = [
         UtilCharts.renderLine('chart-health', pts.map(function(p){ return (p/1000)+'천만'; }), [
           { label: curYear + ' 월 추가 건보료(만원)', color: '#0052FF', fill: true, data: pts.map(function(p){ return +(calcHealthInsurance(sal, p, fin, curYear).extraTotalMonthly / 10000).toFixed(1); }) }
         ], { ariaLabel: '부업 순소득별 추가 건보료 추이' });
+        if (fin > 1000) {
+          UtilGuide.setNextAction('h-next', {
+            tone: 'warn',
+            text: '<strong>금융소득 1,000만 절벽 발동:</strong> 일반계좌 이자·배당 ' + fin.toLocaleString() + '만 원 전액이 합산되었습니다. 배당주·예금을 ISA 계좌로 옮기면 합산에서 제외됩니다.',
+            ctaLabel: 'N잡 건보·세금 절세 가이드 →',
+            ctaHref: '/guides/side-job-nhis-and-tax-playbook'
+          });
+        } else if (r.isTriggered) {
+          UtilGuide.setNextAction('h-next', {
+            tone: 'warn',
+            text: '<strong>추가 건보료 부과 대상:</strong> 매년 11월부터 월 ' + fmtKRW(r.extraTotalMonthly) + ' 별도 고지됩니다. 5월 종소세 경비 처리와 환급액도 함께 확인하세요.',
+            ctaLabel: '3.3% 종소세 예측 →',
+            ctaHref: '/kr/freelancer-tax-refund'
+          });
+        } else {
+          UtilGuide.setNextAction('h-next', {
+            tone: 'good',
+            text: '<strong>추가 건보료 0원 구간:</strong> 보수외소득이 연 2,000만 원 이하라 추가 고지가 없습니다. 5월 3.3% 원천징수 환급액만 챙기세요.',
+            ctaLabel: '3.3% 환급액 계산 →',
+            ctaHref: '/kr/freelancer-tax-refund'
+          });
+        }
         UtilShare.sync(ids, { yr: curYear });
       }
       document.querySelectorAll('.year-btn').forEach(function(b){
@@ -889,6 +983,14 @@ KR_PAGES = [
     <h1 class="page-title">3.3% 프리랜서 종합소득세 환급 예측기</h1>
     <p class="page-desc">내 업종 경비율을 몰라도 괜찮습니다. 직종 프리셋을 누르면 국세청 단순경비율이 자동 적용되며, 원천징수 3.3% 기납부세액 대비 5월 환급액·추가납부액을 계산합니다.</p>
     <div class="source-stamp"><span class="stamp-dot"></span><strong>국세청 8단계 기본세율 · 업종별 단순경비율 반영</strong> · 검증 2026.12.15 · 로그인·수수료 0원</div>
+    <details class="uk-guide-bar">
+      <summary>처음이신가요? 30초 입력 가이드 · 내 숫자 어디서 찾나요?</summary>
+      <ul class="uk-guide-list">
+        <li><strong>연간 총수입:</strong> 홈택스 [My홈택스 → 지급명세서 조회]의 '사업소득(3.3%)' 총지급액 합계입니다(입금액 ÷ 0.967).</li>
+        <li><strong>필요경비율:</strong> 잘 모르겠다면 아래 <strong>직종 프리셋 버튼</strong> 1번만 누르면 국세청 단순경비율이 자동 세팅됩니다.</li>
+        <li><strong>5월 신고 팁:</strong> 환급이 예상되면 수수료 떼는 앱 대신 홈택스 [모두채움 신고]로 무료 직접 신고할 수 있습니다.</li>
+      </ul>
+    </details>
     <div class="tool-grid">
       <div class="panel">
         <div class="preset-bar">
@@ -902,11 +1004,11 @@ KR_PAGES = [
         </div>
         <div id="f-preset-note" style="font-size:12px;color:#0052FF;margin:-8px 0 14px;font-weight:600;">IT 프리랜서·개발자(940909) 단순경비율 기본 64.1%</div>
         <div class="field">
-          <div class="field-head"><label for="f-gross">연간 총수입 (3.3% 공제 전)</label><span id="f-gross-val" class="field-val">4,800만 원</span></div>
+          <div class="field-head"><label for="f-gross">연간 총수입 (3.3% 공제 전)<button type="button" class="uk-tip" data-tip="통장에 들어온 금액(96.7%)이 아니라 3.3%를 떼기 전 계약 금액 합계입니다. 실입금액에 1.034를 곱하면 대략적인 총수입이 됩니다." aria-label="연간 총수입 설명">?</button></label><span id="f-gross-val" class="field-val">4,800만 원</span></div>
           <input id="f-gross" type="range" min="500" max="20000" step="100" value="4800" />
         </div>
         <div class="field">
-          <div class="field-head"><label for="f-exp">적용 필요경비율 (단순/장부 직접 조정 가능)</label><span id="f-exp-val" class="field-val">64.1%</span></div>
+          <div class="field-head"><label for="f-exp">적용 필요경비율 (단순/장부 직접 조정 가능)<button type="button" class="uk-tip" data-tip="영수증 없이 국세청이 인정해 주는 비율(단순경비율) 또는 실제 장부 경비 비율입니다. 전년도 수입이 3,600만 원을 넘으면 기준경비율(장부 권장) 대상이 됩니다." aria-label="필요경비율 설명">?</button></label><span id="f-exp-val" class="field-val">64.1%</span></div>
           <input id="f-exp" type="range" min="10" max="85" step="0.1" value="64.1" />
         </div>
         <div class="field-row">
@@ -915,7 +1017,7 @@ KR_PAGES = [
             <select id="f-dep"><option value="1" selected>1명 (본인)</option><option value="2">2명</option><option value="3">3명</option><option value="4">4명</option></select>
           </div>
           <div>
-            <label for="f-ded" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">국민연금·노란우산 (만원)</label>
+            <label for="f-ded" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">국민연금·노란우산 (만원)<button type="button" class="uk-tip" data-tip="1년간 납부한 국민연금 보험료 전액과 노란우산공제 납입액(최대 200~500만 원 한도)을 합산해 넣으세요." aria-label="소득공제 설명">?</button></label>
             <input id="f-ded" type="number" min="0" max="1500" step="20" value="240" />
           </div>
         </div>
@@ -930,6 +1032,7 @@ KR_PAGES = [
           <div class="chart-title">기납부(3.3%) vs 최종 결정세액 비교 (만 원)</div>
           <div id="chart-fl" class="chart-svg-wrap"></div>
         </div>
+        <div id="f-next" class="uk-next-action" hidden></div>
         <details class="receipt-box">
           <summary>이 숫자가 나온 계산 과정 영수증 (국세청 종소세 산식)</summary>
           <div id="f-receipt" class="receipt-body"></div>
@@ -1014,6 +1117,21 @@ KR_PAGES = [
           { label: '기납부(3.3%)', value: r.prepaidTotal/10000, display: Math.round(r.prepaidTotal/10000)+'만', color: '#9CA3AF' },
           { label: '최종 결정세액', value: r.totalFinalTax/10000, display: Math.round(r.totalFinalTax/10000)+'만', color: r.isRefund ? '#059669' : '#DC2626' }
         ], { ariaLabel: '기납부세액 vs 결정세액 비교' });
+        if (r.isRefund) {
+          UtilGuide.setNextAction('f-next', {
+            tone: 'good',
+            text: '<strong>환급 예상 (+' + fmtKRW(Math.abs(r.diff)) + '):</strong> 5월 홈택스 [모두채움]에서 수수료 없이 직접 신고하세요. 직장인 겸업이라면 부업 건보료 초과 여부도 확인하세요.',
+            ctaLabel: '부업 건보료 체크 →',
+            ctaHref: '/kr/side-job-health-insurance'
+          });
+        } else {
+          UtilGuide.setNextAction('f-next', {
+            tone: 'warn',
+            text: '<strong>추가납부 예상 (-' + fmtKRW(Math.abs(r.diff)) + '):</strong> 사업용 카드·장비 경비 증빙을 모아 간편장부로 신고하거나, 매출 4,800만 이상이면 간이과세자 전환을 검토해 보세요.',
+            ctaLabel: '간이 vs 일반과세 비교 →',
+            ctaHref: '/kr/simplified-vs-general-tax'
+          });
+        }
         UtilShare.sync(ids);
       }
       document.querySelectorAll('.f-preset').forEach(function(b){
@@ -1301,7 +1419,15 @@ KR_PAGES = [
         "body": """    <nav class="breadcrumb"><a href="/">홈</a> / <a href="/kr/">한국 세무·급여</a> / <span>지역건보료 vs 임의계속가입 비교기</span></nav>
     <h1 class="page-title">퇴사 후 지역가입자 건보료 vs 임의계속가입 36개월 비교기</h1>
     <p class="page-desc">재산세 과세표준을 외울 필요가 없습니다. 아파트 매매 시세를 넣으면 과세표준을 자동 추정하고, 무주택자 전·월세 보증금(30% 평가)까지 반영해 임의계속가입 36개월 절감액을 비교합니다.</p>
-    <div class="source-stamp"><span class="stamp-dot"></span><strong>2027 건보료 7.19% · 장기요양 13.90% · 1억 기본공제 반영</strong> · 검증 2026.12.15 · 출처: 국민건강보험공단</div>
+    <div class="source-stamp"><span class="stamp-dot"></span><strong>2027 건보료 7.19% · 장기요양 13.90% · 1억 기본공제 · 211.5원/점 반영</strong> · 검증 2026.12.16 · 출처: 국민건강보험공단</div>
+    <details class="uk-guide-bar">
+      <summary>처음이신가요? 30초 입력 가이드 · 내 숫자 어디서 찾나요?</summary>
+      <ul class="uk-guide-list">
+        <li><strong>퇴사 전 월 보수:</strong> The건강보험 앱 [자격·보험료 조회] 또는 급여명세서의 세전 월급(상여 포함 평균)을 입력하세요.</li>
+        <li><strong>재산세 과세표준:</strong> 위택스 재산세 고지서 금액입니다. 모르면 아래 <strong>매매 시세 자동 추정</strong> 칸에 집값만 입력하면 자동 환산됩니다.</li>
+        <li><strong>신청 골든타임:</strong> 임의계속가입이 유리하면 <strong>최초 지역건보료 고지서 납부기한 + 2개월 이내</strong>에 공단(1577-1000)에 신청해야 합니다.</li>
+      </ul>
+    </details>
     <div class="tool-grid">
       <div class="panel">
         <div class="year-switch" role="group" aria-label="적용 연도">
@@ -1315,7 +1441,7 @@ KR_PAGES = [
           <button type="button" class="preset-chip rv-preset" data-prev="650" data-inc="3600" data-prop="55000" data-js="0">고연봉 퇴사·창업</button>
         </div>
         <div class="field">
-          <div class="field-head"><label for="rv-prev">퇴사 전 12개월 평균 월 보수</label><span id="rv-prev-val" class="field-val">400만 원</span></div>
+          <div class="field-head"><label for="rv-prev">퇴사 전 12개월 평균 월 보수<button type="button" class="uk-tip" data-tip="임의계속가입 시 기준이 되는 세전 월급입니다. 퇴사 전 18개월 중 직장가입자 경력이 1년(365일) 이상이어야 신청할 수 있습니다." aria-label="퇴사 전 월 보수 설명">?</button></label><span id="rv-prev-val" class="field-val">400만 원</span></div>
           <input id="rv-prev" type="range" min="200" max="1200" step="10" value="400" />
         </div>
         <div class="field">
@@ -1323,7 +1449,7 @@ KR_PAGES = [
           <input id="rv-inc" type="range" min="0" max="10000" step="100" value="1200" />
         </div>
         <div class="field">
-          <div class="field-head"><label for="rv-prop">자가 주택·토지 재산세 과세표준</label><span id="rv-prop-val" class="field-val">3.5억 원</span></div>
+          <div class="field-head"><label for="rv-prop">자가 주택·토지 재산세 과세표준<button type="button" class="uk-tip" data-tip="집 시세가 아니라 공시가격의 약 60%(매매가의 약 42%) 수준인 재산세 고지서 과세표준입니다. 기본공제 1억 원을 빼고 211.5원/점으로 부과됩니다." aria-label="재산세 과세표준 설명">?</button></label><span id="rv-prop-val" class="field-val">3.5억 원</span></div>
           <input id="rv-prop" type="range" min="0" max="120000" step="1000" value="35000" />
           <div class="helper-box">
             <strong>과세표준을 모르시나요?</strong> 아파트 매매 시세(만 원)를 입력하면 <code>시세 × 70% × 60%</code>로 자동 추정해 넣습니다.
@@ -1348,6 +1474,7 @@ KR_PAGES = [
           <div class="chart-title">월 건강보험료 + 장기요양보험료 비교 (원)</div>
           <div id="chart-rv" class="chart-svg-wrap"></div>
         </div>
+        <div id="rv-next" class="uk-next-action" hidden></div>
         <details class="receipt-box">
           <summary>이 숫자가 나온 계산 과정 영수증 (지역 vs 임의계속 산식)</summary>
           <div id="rv-receipt" class="receipt-body"></div>
@@ -1432,6 +1559,21 @@ KR_PAGES = [
           { label: '지역가입자 월 보험료', value: r.regMonthly, display: fmtKRW(r.regMonthly), color: '#DC2626' },
           { label: '임의계속 월 보험료', value: r.volMonthly, display: fmtKRW(r.volMonthly), color: '#0052FF' }
         ], { ariaLabel: '지역가입자 vs 임의계속가입 월 건보료 비교' });
+        if (r.betterOption === 'voluntary') {
+          UtilGuide.setNextAction('rv-next', {
+            tone: 'good',
+            text: '<strong>임의계속가입 추천:</strong> 매월 ' + fmtKRW(r.monthlySavings) + ' 절약됩니다. 최초 지역고지서 납부기한 + 2개월 이내에 공단(1577-1000)에 신청하세요.',
+            ctaLabel: '신청 방법·체크리스트 →',
+            ctaHref: '/guides/regional-nhis-vs-voluntary-36m'
+          });
+        } else {
+          UtilGuide.setNextAction('rv-next', {
+            tone: 'info',
+            text: '<strong>지역가입이 월 ' + fmtKRW(Math.abs(r.monthlySavings)) + ' 저렴합니다.</strong> 만약 직장 다니는 배우자·자녀가 있다면 보험료 0원인 피부양자 등재부터 먼저 확인하세요.',
+            ctaLabel: '피부양자 자격 진단 →',
+            ctaHref: '/kr/nhis-dependent-eligibility'
+          });
+        }
         UtilShare.sync(ids, { yr: curYear });
       }
       document.getElementById('rv-mkt-apply').addEventListener('click', function(){
@@ -1478,6 +1620,14 @@ KR_PAGES = [
     <h1 class="page-title">주담대·신용대출 대환 갈아타기 손익분기 계산기</h1>
     <p class="page-desc">상환방식(원리금균등·원금균등·만기일시)과 중도상환수수료, 주담대 인지세·말소비용까지 모두 반영해 갈아타기 순이익과 본전 회수 개월 수를 정밀 계산합니다.</p>
     <div class="source-stamp"><span class="stamp-dot"></span><strong>상환방식 3종 · 주담대 인지세(50%) 반영</strong> · 검증 2026.12.15 · 금융결제원 대환 인프라 기준</div>
+    <details class="uk-guide-bar">
+      <summary>처음이신가요? 30초 입력 가이드 · 내 숫자 어디서 찾나요?</summary>
+      <ul class="uk-guide-list">
+        <li><strong>잔여 원금·금리·개월 수:</strong> 이용 중인 은행 앱 [내 대출 상세] 화면에 적힌 숫자를 그대로 옮겨 적으세요.</li>
+        <li><strong>중도상환수수료율:</strong> 최초 대출 실행일로부터 <strong>3년이 지났으면 0%</strong>를 입력하세요(3년 이내면 잔존기간 비례 약 0.3~0.7%).</li>
+        <li><strong>부대비용 자동입력:</strong> 주담대 갈아타기라면 아래 [주담대 자동입력] 버튼을 누르면 인지세(50%)+말소비용이 자동 계산됩니다.</li>
+      </ul>
+    </details>
     <div class="tool-grid">
       <div class="panel">
         <div class="preset-bar">
@@ -1491,7 +1641,7 @@ KR_PAGES = [
           <input id="lr-bal" type="range" min="1000" max="100000" step="500" value="30000" />
         </div>
         <div class="field">
-          <label for="lr-mode" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">대출 상환 방식</label>
+          <label for="lr-mode" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">대출 상환 방식<button type="button" class="uk-tip" data-tip="원리금균등은 매달 같은 금액 납부, 원금균등은 초반 부담이 크지만 총이자가 가장 적고, 만기일시(전세대출·마통)는 이자만 매달 냅니다." aria-label="상환 방식 설명">?</button></label>
           <select id="lr-mode">
             <option value="equal_pmt" selected>원리금균등상환 (매월 원금+이자 동일)</option>
             <option value="equal_principal">원금균등상환 (초반 상환액 크고 총이자 최소)</option>
@@ -1514,7 +1664,7 @@ KR_PAGES = [
             <input id="lr-mo" type="number" min="6" max="480" step="6" value="240" />
           </div>
           <div>
-            <label for="lr-fee" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">중도상환수수료율 (%)</label>
+            <label for="lr-fee" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">중도상환수수료율 (%)<button type="button" class="uk-tip" data-tip="대출 후 3년이 경과했으면 0을 입력하세요. 3년 이내라면 은행 앱 [중도상환 예상금액 조회]에서 정확한 수수료를 확인할 수 있습니다." aria-label="중도상환수수료 설명">?</button></label>
             <input id="lr-fee" type="number" min="0" max="3" step="0.05" value="0.60" />
           </div>
         </div>
@@ -1533,6 +1683,7 @@ KR_PAGES = [
           <div class="chart-title">기존 대출 vs 대환 대출 총 잔여 이자+비용 비교 (만 원)</div>
           <div id="chart-lr" class="chart-svg-wrap"></div>
         </div>
+        <div id="lr-next" class="uk-next-action" hidden></div>
         <details class="receipt-box">
           <summary>이 숫자가 나온 계산 과정 영수증 (이자·수수료·부대비용)</summary>
           <div id="lr-receipt" class="receipt-body"></div>
@@ -1612,6 +1763,21 @@ KR_PAGES = [
           { label: '기존 총 잔여이자', value: r.totalInterestOld/10000, display: Math.round(r.totalInterestOld/10000)+'만', color: '#9CA3AF' },
           { label: '대환 총 이자+비용', value: (r.totalInterestNew + r.totalSwitchCost)/10000, display: Math.round((r.totalInterestNew + r.totalSwitchCost)/10000)+'만', color: r.isWorthIt ? '#059669' : '#DC2626' }
         ], { ariaLabel: '기존 대출 vs 대환 대출 총 이자 비교' });
+        if (r.isWorthIt && r.breakEvenMonths <= 24) {
+          UtilGuide.setNextAction('lr-next', {
+            tone: 'good',
+            text: '<strong>갈아타기 유리 (' + (r.breakEvenMonths === 0 ? '즉시 이득' : r.breakEvenMonths + '개월 차 본전') + '):</strong> 대환 심사 시 스트레스 DSR이 재적용되므로 잔액만큼 한도가 나오는지 먼저 확인하세요.',
+            ctaLabel: '스트레스 DSR 한도 확인 →',
+            ctaHref: '/kr/stress-dsr-loan-limit'
+          });
+        } else {
+          UtilGuide.setNextAction('lr-next', {
+            tone: 'warn',
+            text: '<strong>실익 재검토 필요:</strong> 수수료·비용 대비 회수 기간이 길거나 손해입니다. 기존 은행 <strong>금리인하요구권</strong> 행사 또는 3년 면제 시점 이후 대환을 권장합니다.',
+            ctaLabel: '금리인하·대환 가이드 →',
+            ctaHref: '/guides/loan-refinance-break-even-guide'
+          });
+        }
         UtilShare.sync(ids);
       }
       document.getElementById('lr-ext-auto').addEventListener('click', function(){

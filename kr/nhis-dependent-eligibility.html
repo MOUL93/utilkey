@@ -26,9 +26,9 @@
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="alternate" type="application/rss+xml" title="UtilKey Feed" href="https://utilkey.com/rss.xml" />
   <link rel="canonical" href="https://utilkey.com/kr/nhis-dependent-eligibility" />
-  <link rel="stylesheet" href="/assets/ui.css?v=20261216" />
+  <link rel="stylesheet" href="/assets/ui.css?v=20261216b" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2578674255294079" crossorigin="anonymous"></script>
-  <script src="/assets/site.js?v=20261216"></script>
+  <script src="/assets/site.js?v=20261216b"></script>
   <script src="/assets/kr-calc.js?v=20261216"></script>
   <script src="/assets/charts.js?v=20261216"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "건강보험 피부양자 탈락 자가진단 & 지역건보료 시뮬레이터", "description": "연금·이자배당·사업소득과 주택 시세(재산세 과표 자동 추정), 사업자등록 여부를 입력해 피부양자 유지·탈락 여부와 탈락 시 월 지역건보료를 즉시 확인하세요.", "url": "https://utilkey.com/kr/nhis-dependent-eligibility", "applicationCategory": "FinanceApplication", "operatingSystem": "All", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "UtilKey", "url": "https://utilkey.com"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "UtilKey", "item": "https://utilkey.com/"}, {"@type": "ListItem", "position": 2, "name": "한국 세무·급여", "item": "https://utilkey.com/kr/"}, {"@type": "ListItem", "position": 3, "name": "건강보험 피부양자 탈락 자가진단 & 지역건보료 시뮬레이터", "item": "https://utilkey.com/kr/nhis-dependent-eligibility"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "재산세 과세표준은 시세인가요, 공시가격인가요?", "acceptedAnswer": {"@type": "Answer", "text": "시세가 아니라 매년 7월·9월 재산세 고지서에 적힌 '과세표준'입니다. 통상 아파트 공시가격에 공정시장가액비율(1주택 43~45%, 일반 60%)을 곱한 금액이며, 대략 매매 시세의 35~45% 수준입니다."}}, {"@type": "Question", "name": "이자·배당이 1,020만 원이면 20만 원만 합산되나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 1,000만 원을 초과하는 순간 초과분만 더하는 것이 아니라 1,020만 원 전액이 공단 합산 소득에 포함됩니다."}}, {"@type": "Question", "name": "개인연금(IRP·연금저축) 수령액도 2,000만 원 소득에 포함되나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 현재 국민건강보험법상 국민연금·공무원연금 등 '공적연금'만 합산되며, IRP·연금저축·퇴직연금 등 사적연금은 피부양자 소득 산정에서 제외됩니다."}}, {"@type": "Question", "name": "피부양자에서 탈락하면 언제부터 지역건보료 고지서가 나오나요?", "acceptedAnswer": {"@type": "Answer", "text": "매년 5월 종합소득세 신고와 6월 재산세 자료를 바탕으로 통상 11월분 보험료부터 자격 변동과 지역건보료 고지가 적용됩니다."}}]}]}</script>
@@ -69,6 +69,14 @@
     <h1 class="page-title">건강보험 피부양자 탈락 자가진단 &amp; 지역건보료 계산기</h1>
     <p class="page-desc">은퇴 부모님·배우자가 피부양자 자격을 유지할 수 있는지 소득(2,000만)·재산과표(5.4억/9억)·사업자등록(1원/500만) 3대 요건을 한 번에 진단하고, 탈락 시 지역건보료 부담액까지 계산합니다.</p>
     <div class="source-stamp"><span class="stamp-dot"></span><strong>국민건강보험법 시행규칙(2026–2027) 반영</strong> · 검증 2026.12.15 · 출처: 국민건강보험공단</div>
+    <details class="uk-guide-bar">
+      <summary>처음이신가요? 30초 입력 가이드 · 내 숫자 어디서 찾나요?</summary>
+      <ul class="uk-guide-list">
+        <li><strong>공적연금·금융·사업소득:</strong> 홈택스 [소득금액증명원] 또는 The건강보험 앱 [자격·보험료 조회]에서 연간 합계를 확인하세요.</li>
+        <li><strong>재산세 과세표준:</strong> 위택스 재산세 고지서의 '과세표준' 금액입니다. 모르면 아래 <strong>매매 시세 자동 추정</strong> 칸에 집값만 입력하세요.</li>
+        <li><strong>빠른 시작:</strong> 숫자가 헷갈리면 아래 [자주 묻는 사례] 버튼 중 본인 상황에 가까운 카드를 먼저 눌러보세요.</li>
+      </ul>
+    </details>
     <div class="tool-grid">
       <div class="panel">
         <div class="preset-bar">
@@ -83,11 +91,11 @@
           <input id="dp-wp" type="range" min="0" max="5000" step="50" value="1400" />
         </div>
         <div class="field">
-          <div class="field-head"><label for="dp-fin">연간 이자·배당 금융소득 (1,000만 초과 시 전액 합산)</label><span id="dp-fin-val" class="field-val">800만 원</span></div>
+          <div class="field-head"><label for="dp-fin">연간 이자·배당 금융소득 (1,000만 초과 시 전액 합산)<button type="button" class="uk-tip" data-tip="일반 예적금 이자·주식 배당 합계입니다. 1,000만 원 이하는 0원 처리되지만 1,001만 원부터 전액 합산됩니다. ISA·연금계좌 수익은 제외됩니다." aria-label="금융소득 설명">?</button></label><span id="dp-fin-val" class="field-val">800만 원</span></div>
           <input id="dp-fin" type="range" min="0" max="4000" step="50" value="800" />
         </div>
         <div class="field">
-          <div class="field-head"><label for="dp-biz">연간 사업소득금액 (매출 − 필요경비)</label><span id="dp-biz-val" class="field-val">0만 원</span></div>
+          <div class="field-head"><label for="dp-biz">연간 사업소득금액 (매출 − 필요경비)<button type="button" class="uk-tip" data-tip="매출 전체가 아니라 경비를 뺀 순소득입니다. 사업자등록이 있으면 1원만 발생해도 탈락, 미등록 3.3% 프리랜서는 연 500만 원 초과 시 탈락합니다." aria-label="사업소득금액 설명">?</button></label><span id="dp-biz-val" class="field-val">0만 원</span></div>
           <input id="dp-biz" type="range" min="0" max="3000" step="50" value="0" />
         </div>
         <div class="field-row" style="margin-bottom:14px;">
@@ -99,7 +107,7 @@
           </label>
         </div>
         <div class="field">
-          <div class="field-head"><label for="dp-prop">주택·토지 재산세 과세표준</label><span id="dp-prop-val" class="field-val">3.8억 원</span></div>
+          <div class="field-head"><label for="dp-prop">주택·토지 재산세 과세표준<button type="button" class="uk-tip" data-tip="매매 시세가 아니라 재산세 고지서의 과세표준(보통 시세의 약 40~45%)입니다. 5.4억 초과 시 연소득 상한이 1,000만 원으로 줄고, 9억 초과 시 무조건 탈락합니다." aria-label="재산세 과세표준 설명">?</button></label><span id="dp-prop-val" class="field-val">3.8억 원</span></div>
           <input id="dp-prop" type="range" min="0" max="120000" step="1000" value="38000" />
           <div class="helper-box">
             <strong>과세표준을 모르시나요?</strong> 매매 시세(만 원)를 넣으면 <code>시세 × 70% × 60%</code>로 자동 추정해 반영합니다.
@@ -125,6 +133,7 @@
           <div class="chart-title">소득·재산 기준 상한 대비 현재 위치 (%)</div>
           <div id="chart-dp" class="chart-svg-wrap"></div>
         </div>
+        <div id="dp-next" class="uk-next-action" hidden></div>
         <details class="receipt-box">
           <summary>이 진단이 나온 3대 요건 판정 영수증</summary>
           <div id="dp-receipt" class="receipt-body"></div>
@@ -235,6 +244,28 @@
           { label: '금융1천만 대비', value: finPct, display: finPct + '%', color: finPct > 100 ? '#DC2626' : '#059669' },
           { label: '과표9억 대비', value: propPct, display: propPct + '%', color: propPct > 100 ? '#DC2626' : (prop > 54000 ? '#D97706' : '#6B7280') }
         ], { ariaLabel: '피부양자 탈락 기준 대비 비율' });
+        if (!r.eligible) {
+          UtilGuide.setNextAction('dp-next', {
+            tone: 'warn',
+            text: '<strong>다음 행동:</strong> 탈락 시 월 ' + fmtKRW(r.estRegionalMonthly) + ' 고지가 예상됩니다. 최근 퇴사했다면 36개월 임의계속가입과 먼저 비교해 보세요.',
+            ctaLabel: '임의계속가입 비교 →',
+            ctaHref: '/kr/regional-vs-voluntary-nhis'
+          });
+        } else if (fin >= 800 || prop >= 50000) {
+          UtilGuide.setNextAction('dp-next', {
+            tone: 'warn',
+            text: '<strong>안전하지만 경계선 주의:</strong> 배당·이자(1,000만)나 과세표준(5.4억)이 조금만 올라도 탈락할 수 있습니다. 여유 자금은 ISA·연금계좌로 분산하세요.',
+            ctaLabel: '건보료 절세 가이드 →',
+            ctaHref: '/guides/side-job-nhis-and-tax-playbook'
+          });
+        } else {
+          UtilGuide.setNextAction('dp-next', {
+            tone: 'good',
+            text: '<strong>유지 안전 구간:</strong> 현재 조건은 피부양자(보험료 0원) 유지가 가능합니다. 5월 종소세 신고·6월 재산세 변동 시 다시 점검하세요.',
+            ctaLabel: '부업 건보료 점검 →',
+            ctaHref: '/kr/side-job-health-insurance'
+          });
+        }
         UtilShare.sync(ids);
       }
       document.getElementById('dp-mkt-apply').addEventListener('click', function(){

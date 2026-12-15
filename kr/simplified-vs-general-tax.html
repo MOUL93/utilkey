@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>간이과세자 vs 일반과세자 부가가치세 비교기 (1억 400만 원 기준) | UtilKey</title>
+  <meta name="description" content="공급대가 1억 400만 원 미만 간이과세자와 일반과세자의 부가가치세 부담액 및 매입 비중별 손익분기점을 실시간 그래프로 비교합니다." />
+  <meta property="og:site_name" content="UtilKey" />
+  <meta property="og:title" content="간이과세자 vs 일반과세자 부가가치세 비교기 (1억 400만 원 기준) | UtilKey" />
+  <meta property="og:description" content="공급대가 1억 400만 원 미만 간이과세자와 일반과세자의 부가가치세 부담액 및 매입 비중별 손익분기점을 실시간 그래프로 비교합니다." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://utilkey.com/kr/simplified-vs-general-tax" />
+  <meta name="google-adsense-account" content="ca-pub-2578674255294079" />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="canonical" href="https://utilkey.com/kr/simplified-vs-general-tax" />
+  <link rel="stylesheet" href="/assets/ui.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2578674255294079" crossorigin="anonymous"></script>
+  <script defer src="/assets/site.js"></script>
+  <script src="/assets/kr-calc.js"></script>
+  <script src="/assets/charts.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "매출 4,800만 원 미만 간이과세자는 부가세 신고를 안 해도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 부가세 '납부'만 면제될 뿐 매년 1월 확정신고는 반드시 진행해야 매출 증빙이 남고 불이익을 피할 수 있습니다."}}, {"@type": "Question", "name": "간이과세자도 세금계산서를 발행할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "직전 연도 매출이 4,800만 원 이상~1억 400만 원 미만인 간이과세자는 세금계산서를 발급해야 합니다. 4,800만 원 미만 또는 신규 간이과세자는 영수증만 발급 가능합니다."}}, {"@type": "Question", "name": "연 매출이 1억 400만 원을 넘으면 즉시 일반과세자가 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "해당 연도 매출이 1억 400만 원을 초과하면 다음 해 7월 1일부터 일반과세자로 자동 전환됩니다."}}, {"@type": "Question", "name": "부동산임대업도 1억 400만 원 기준인가요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 부동산임대업과 과세유흥장소는 종전과 동일하게 직전 연도 공급대가 4,800만 원 미만 기준이 유지됩니다."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="brand">
+        <span class="brand-badge">UK</span>
+        <span>
+          <span class="brand-name">UtilKey</span>
+          <span class="brand-sub">Finance · AI · Privacy Tools</span>
+        </span>
+      </a>
+      <nav class="nav-desktop" aria-label="Main navigation">
+        <a href="/" class="nav-link">홈</a>
+        <a href="/kr/" class="nav-link active">한국 세무·급여</a>
+        <a href="/en/" class="nav-link">글로벌 AI·수익</a>
+        <a href="/tools/" class="nav-link">로컬 파일도구</a>
+        <a href="/guides/" class="nav-link">심층 가이드</a>
+        <a href="/about" class="nav-link">소개</a>
+      </nav>
+      <button type="button" id="uk-mobile-btn" class="mobile-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+    <nav id="uk-mobile-nav" class="nav-mobile" aria-label="Mobile navigation">
+      <a href="/" class="">홈</a>
+      <a href="/kr/" class="active">한국 세무·급여</a>
+      <a href="/en/" class="">글로벌 AI·수익</a>
+      <a href="/tools/" class="">로컬 파일도구</a>
+      <a href="/guides/" class="">심층 가이드</a>
+      <a href="/about" class="">소개</a>
+    </nav>
+  </header>
+  <main class="container">
+    <nav class="breadcrumb"><a href="/">홈</a> / <a href="/kr/">한국 세무·급여</a> / <span>간이 vs 일반과세자 비교기</span></nav>
+    <h1 class="page-title">간이과세자 vs 일반과세자 부가세 손익분기 비교기</h1>
+    <p class="page-desc">매출 규모와 업종별 부가가치율(15~40%), 매입 비중에 따라 간이과세자와 일반과세자 중 어느 쪽이 세금 측면에서 유리한지 비교합니다.</p>
+    <div class="tool-grid">
+      <div class="panel">
+        <div class="field">
+          <div class="field-head"><label for="v-sales">예상 연 매출 (부가세 포함 공급대가)</label><span id="v-sales-val" class="field-val">7,500만 원</span></div>
+          <input id="v-sales" type="range" min="1000" max="15000" step="100" value="7500" />
+        </div>
+        <div class="field">
+          <label for="v-industry" style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;">업종별 부가가치율</label>
+          <select id="v-industry">
+            <option value="15">소매·음식점·재생재료 (15%)</option>
+            <option value="20">제조·숙박·농림어업 (20%)</option>
+            <option value="30" selected>정보통신·건설·운수·창고 (30%)</option>
+            <option value="40">전문과학·서비스·임대 (40%)</option>
+          </select>
+        </div>
+        <div class="field">
+          <div class="field-head"><label for="v-purchase">세금계산서 수취 매입 비중</label><span id="v-purchase-val" class="field-val">35%</span></div>
+          <input id="v-purchase" type="range" min="0" max="95" step="5" value="35" />
+        </div>
+      </div>
+      <div>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="kpi-label">간이과세자 부가세</div><div id="v-simp" class="kpi-num c-emerald">-</div><div id="v-simp-sub" class="kpi-sub">-</div></div>
+          <div class="kpi"><div class="kpi-label">일반과세자 부가세</div><div id="v-gen" class="kpi-num">-</div><div class="kpi-sub">매출10% − 매입10%</div></div>
+          <div class="kpi"><div class="kpi-label">유리한 선택 / 차액</div><div id="v-diff" class="kpi-num c-blue">-</div><div class="kpi-sub">연간 부가세 기준</div></div>
+        </div>
+        <div class="chart-box">
+          <div class="chart-title">매입 비중 변화에 따른 간이 vs 일반 부가세 손익분기 (만 원)</div>
+          <div id="chart-vat" class="chart-svg-wrap"></div>
+        </div>
+      </div>
+    </div>
+    <article class="article">      <h2>매입 비중이 높을수록 일반과세자가 역전하는 이유</h2>
+      <p>간이과세자는 매출세율이 업종별 부가가치율(15~40%) × 10%로 매우 낮아 마진율이 높은 1인 서비스·IT·음식점 업종에 압도적으로 유리합니다. 하지만 매입 세액 공제가 <strong>매입액의 0.5%</strong>에 불과하고 환급도 불가능합니다. 반대로 일반과세자는 매입세액 10% 전액을 공제·환급받으므로, 초기 인테리어 투자나 상품 원가 비중이 <strong>65~75%를 넘는 구간</strong>부터는 일반과세자가 오히려 유리해집니다.</p>
+      <h3>자주 묻는 질문 (FAQ)</h3>
+      <div class="faq-list">
+<details open><summary>Q. 매출 4,800만 원 미만 간이과세자는 부가세 신고를 안 해도 되나요?</summary><p>아니요. 부가세 '납부'만 면제될 뿐 매년 1월 확정신고는 반드시 진행해야 매출 증빙이 남고 불이익을 피할 수 있습니다.</p></details>
+<details><summary>Q. 간이과세자도 세금계산서를 발행할 수 있나요?</summary><p>직전 연도 매출이 4,800만 원 이상~1억 400만 원 미만인 간이과세자는 세금계산서를 발급해야 합니다. 4,800만 원 미만 또는 신규 간이과세자는 영수증만 발급 가능합니다.</p></details>
+<details><summary>Q. 연 매출이 1억 400만 원을 넘으면 즉시 일반과세자가 되나요?</summary><p>해당 연도 매출이 1억 400만 원을 초과하면 다음 해 7월 1일부터 일반과세자로 자동 전환됩니다.</p></details>
+<details><summary>Q. 부동산임대업도 1억 400만 원 기준인가요?</summary><p>아니요. 부동산임대업과 과세유흥장소는 종전과 동일하게 직전 연도 공급대가 4,800만 원 미만 기준이 유지됩니다.</p></details>
+</div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div style="font-weight:800;color:#0F172A;font-size:14px;">UtilKey (utilkey.com)</div>
+        <p style="margin:4px 0 0;">모든 계산기와 파일 도구는 100% 브라우저 내부에서 동작하며, 입력값과 파일은 외부 서버로 전송되지 않습니다.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/about">소개 · About</a>
+        <a href="/privacy">개인정보처리방침 · Privacy</a>
+        <a href="/terms">이용약관 · Terms</a>
+        <a href="/contact">문의 · Contact</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function(){
+      function run(){
+        var s = +document.getElementById('v-sales').value;
+        var va = +document.getElementById('v-industry').value;
+        var p = +document.getElementById('v-purchase').value;
+        document.getElementById('v-sales-val').textContent = s.toLocaleString() + '만 원';
+        document.getElementById('v-purchase-val').textContent = p + '%';
+        var r = calcVatComparison(s, va, p);
+        document.getElementById('v-simp').textContent = r.isSimplifiedEligible ? (r.isVatExempt ? '0원 (면제)' : fmtKRW(r.simplifiedVat)) : '적용 불가';
+        document.getElementById('v-simp-sub').textContent = !r.isSimplifiedEligible ? '1억 400만 초과' : (r.isVatExempt ? '4,800만 미만 납부면제' : '부가가치율 ' + va + '%');
+        document.getElementById('v-gen').textContent = r.generalVat < 0 ? fmtKRW(Math.abs(r.generalVat)) + ' 환급' : fmtKRW(r.generalVat);
+        var diffEl = document.getElementById('v-diff');
+        if (!r.isSimplifiedEligible) {
+          diffEl.textContent = '일반 의무';
+          diffEl.className = 'kpi-num';
+        } else if (r.savings >= 0) {
+          diffEl.textContent = '간이 ' + fmtKRW(r.savings) + ' 절감';
+          diffEl.className = 'kpi-num c-emerald';
+        } else {
+          diffEl.textContent = '일반 ' + fmtKRW(Math.abs(r.savings)) + ' 유리';
+          diffEl.className = 'kpi-num c-amber';
+        }
+        var ratios = [10, 25, 40, 55, 70, 85];
+        UtilCharts.renderLine('chart-vat', ratios.map(function(x){ return '매입 '+x+'%'; }), [
+          { label: '간이(만원)', color: '#047857', data: ratios.map(function(x){ return Math.round(calcVatComparison(s, va, x).simplifiedVat/10000); }) },
+          { label: '일반(만원)', color: '#D97706', data: ratios.map(function(x){ return Math.round(calcVatComparison(s, va, x).generalVat/10000); }) }
+        ], { ariaLabel: '매입비중별 간이 vs 일반 부가세 비교' });
+      }
+      ['v-sales','v-industry','v-purchase'].forEach(function(id){
+        document.getElementById(id).addEventListener('input', run);
+        document.getElementById(id).addEventListener('change', run);
+      });
+      run();
+    })();
+  </script>
+</body>
+</html>

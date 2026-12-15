@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>연말정산 신용카드·체크카드·IRP 환급 시뮬레이터 (2026·2027) | UtilKey</title>
+  <meta name="description" content="총급여 25% 초과 기준과 신용카드 15%, 체크카드 30%, 전통시장 40%, 자녀 수별 공제 한도 상향 및 IRP 세액공제 환급액을 시뮬레이션합니다." />
+  <meta property="og:site_name" content="UtilKey" />
+  <meta property="og:title" content="연말정산 신용카드·체크카드·IRP 환급 시뮬레이터 (2026·2027) | UtilKey" />
+  <meta property="og:description" content="총급여 25% 초과 기준과 신용카드 15%, 체크카드 30%, 전통시장 40%, 자녀 수별 공제 한도 상향 및 IRP 세액공제 환급액을 시뮬레이션합니다." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://utilkey.com/kr/year-end-card-tax" />
+  <meta name="google-adsense-account" content="ca-pub-2578674255294079" />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="canonical" href="https://utilkey.com/kr/year-end-card-tax" />
+  <link rel="stylesheet" href="/assets/ui.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2578674255294079" crossorigin="anonymous"></script>
+  <script defer src="/assets/site.js"></script>
+  <script src="/assets/kr-calc.js"></script>
+  <script src="/assets/charts.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "신용카드 사용액이 총급여의 25% 미만이면 공제를 전혀 못 받나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 신용·체크·현금영수증 전체 합산액이 총급여의 25% 이하이면 카드 소득공제는 0원입니다. 이 경우 무리하게 소비를 늘리기보다 카드 포인트·할인 혜택을 챙기는 편이 이득입니다."}}, {"@type": "Question", "name": "자동차 구매, 보험료, 세금 납부도 카드 공제에 포함되나요?", "acceptedAnswer": {"@type": "Answer", "text": "신차 구매 비용(중고차는 10%만 인정), 각종 보험료, 국세·지방세, 공과금, 아파트 관리비, 면세점 결제액 등은 카드 소득공제 대상에서 제외됩니다."}}, {"@type": "Question", "name": "연말정산 환급금은 이미 낸 세금보다 더 많이 받을 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 환급 한도는 해당 연도에 매월 급여에서 원천징수된 기납부세액(결정세액 0원까지)이 최대치입니다."}}, {"@type": "Question", "name": "연금저축과 IRP는 12월 31일에 입금해도 해당 연도 공제가 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 12월 말 영업시간 내 정상 납입 완료 시 당해 연도 세액공제 대상에 포함됩니다."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="brand">
+        <span class="brand-badge">UK</span>
+        <span>
+          <span class="brand-name">UtilKey</span>
+          <span class="brand-sub">Finance · AI · Privacy Tools</span>
+        </span>
+      </a>
+      <nav class="nav-desktop" aria-label="Main navigation">
+        <a href="/" class="nav-link">홈</a>
+        <a href="/kr/" class="nav-link active">한국 세무·급여</a>
+        <a href="/en/" class="nav-link">글로벌 AI·수익</a>
+        <a href="/tools/" class="nav-link">로컬 파일도구</a>
+        <a href="/guides/" class="nav-link">심층 가이드</a>
+        <a href="/about" class="nav-link">소개</a>
+      </nav>
+      <button type="button" id="uk-mobile-btn" class="mobile-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+    <nav id="uk-mobile-nav" class="nav-mobile" aria-label="Mobile navigation">
+      <a href="/" class="">홈</a>
+      <a href="/kr/" class="active">한국 세무·급여</a>
+      <a href="/en/" class="">글로벌 AI·수익</a>
+      <a href="/tools/" class="">로컬 파일도구</a>
+      <a href="/guides/" class="">심층 가이드</a>
+      <a href="/about" class="">소개</a>
+    </nav>
+  </header>
+  <main class="container">
+    <nav class="breadcrumb"><a href="/">홈</a> / <a href="/kr/">한국 세무·급여</a> / <span>연말정산 카드·연금 시뮬레이터</span></nav>
+    <h1 class="page-title">연말정산 신용·체크카드 &amp; IRP 환급 시뮬레이터</h1>
+    <p class="page-desc">총급여의 25% 사용 문턱을 넘긴 뒤 신용카드·체크카드·전통시장 비중과 연금저축·IRP 납입액에 따라 실제 줄어드는 세금을 추정합니다.</p>
+    <div class="tool-grid">
+      <div class="panel">
+        <div class="field">
+          <div class="field-head"><label for="ye-sal">연간 총급여 (세전)</label><span id="ye-sal-val" class="field-val">5,500만 원</span></div>
+          <input id="ye-sal" type="range" min="2500" max="15000" step="100" value="5500" />
+        </div>
+        <div class="field">
+          <div class="field-head"><label for="ye-cc">연간 신용카드 사용액 (15%)</label><span id="ye-cc-val" class="field-val">1,500만 원</span></div>
+          <input id="ye-cc" type="range" min="0" max="6000" step="50" value="1500" />
+        </div>
+        <div class="field">
+          <div class="field-head"><label for="ye-dc">연간 체크카드·현금영수증 (30%)</label><span id="ye-dc-val" class="field-val">800만 원</span></div>
+          <input id="ye-dc" type="range" min="0" max="4000" step="50" value="800" />
+        </div>
+        <div class="field">
+          <div class="field-head"><label for="ye-mt">전통시장·대중교통 (40%)</label><span id="ye-mt-val" class="field-val">200만 원</span></div>
+          <input id="ye-mt" type="range" min="0" max="1500" step="20" value="200" />
+        </div>
+        <div class="field-row">
+          <div>
+            <label for="ye-kids" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">20세 이하 자녀 수</label>
+            <select id="ye-kids"><option value="0" selected>무자녀</option><option value="1">1명 (+50만 한도)</option><option value="2">2명 이상 (+100만 한도)</option></select>
+          </div>
+          <div>
+            <label for="ye-irp" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">연금저축·IRP 납입 (만원)</label>
+            <input id="ye-irp" type="number" min="0" max="900" step="50" value="400" />
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="kpi-label">총 예상 절세(환급)액</div><div id="ye-total" class="kpi-num c-emerald">-</div><div id="ye-rate" class="kpi-sub">-</div></div>
+          <div class="kpi"><div class="kpi-label">카드 소득공제 절세</div><div id="ye-card-save" class="kpi-num c-blue">-</div><div id="ye-thresh" class="kpi-sub">-</div></div>
+          <div class="kpi"><div class="kpi-label">연금·IRP 세액공제</div><div id="ye-irp-save" class="kpi-num c-indigo">-</div><div id="ye-cap" class="kpi-sub">-</div></div>
+        </div>
+        <div class="chart-box">
+          <div class="chart-title">항목별 예상 절세 기여도 (만 원)</div>
+          <div id="chart-ye" class="chart-svg-wrap"></div>
+        </div>
+      </div>
+    </div>
+    <article class="article">      <h2>신용카드 vs 체크카드 '황금비율' 공식의 핵심 원리</h2>
+      <p>연말정산 카드 소득공제는 연간 사용액 합계가 <strong>총급여의 25%를 초과하는 금액</strong>부터 시작합니다. 국세청 산정 순서상 공제율이 가장 낮은 신용카드(15%) 사용분이 25% 문턱을 먼저 채우고, 그 초과분에 체크카드·현금영수증(30%)과 전통시장·대중교통(40%)이 높은 공제율로 적용됩니다. 따라서 <strong>총급여의 25%까지는 혜택이 큰 신용카드로 결제하고, 25%를 넘는 지점부터 체크카드·지역화폐·전통시장 결제로 전환</strong>하는 것이 가장 효율적입니다.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>총급여 구간</th><th>무자녀 기본 한도</th><th>자녀 1명</th><th>자녀 2명 이상</th><th>전통시장·교통 추가 한도</th></tr></thead>
+          <tbody>
+            <tr><td>7,000만 원 이하</td><td>300만 원</td><td>350만 원</td><td>400만 원</td><td>최대 300만 원</td></tr>
+            <tr><td>7,000만 원 초과</td><td>250만 원</td><td>275만 원</td><td>300만 원</td><td>최대 200만 원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h2>카드 공제 한도가 찼다면 연금저축·IRP가 압도적으로 유리한 이유</h2>
+      <p>카드 공제는 '소득공제(과세표준을 줄임)'인 반면, 연금저축·IRP는 산출된 세금 자체를 직접 깎아주는 <strong>세액공제</strong>입니다. 총급여 5,500만 원 이하 근로자가 연간 900만 원 한도(연금저축 최대 600만 원 + IRP 합산 900만 원)를 채우면 지방소득세 포함 16.5%인 <strong>최대 148만 5,000원</strong>을, 5,500만 원 초과자는 13.2%인 <strong>최대 118만 8,000원</strong>을 직접 돌려받습니다.</p>
+      <h3>자주 묻는 질문 (FAQ)</h3>
+      <div class="faq-list">
+<details open><summary>Q. 신용카드 사용액이 총급여의 25% 미만이면 공제를 전혀 못 받나요?</summary><p>네. 신용·체크·현금영수증 전체 합산액이 총급여의 25% 이하이면 카드 소득공제는 0원입니다. 이 경우 무리하게 소비를 늘리기보다 카드 포인트·할인 혜택을 챙기는 편이 이득입니다.</p></details>
+<details><summary>Q. 자동차 구매, 보험료, 세금 납부도 카드 공제에 포함되나요?</summary><p>신차 구매 비용(중고차는 10%만 인정), 각종 보험료, 국세·지방세, 공과금, 아파트 관리비, 면세점 결제액 등은 카드 소득공제 대상에서 제외됩니다.</p></details>
+<details><summary>Q. 연말정산 환급금은 이미 낸 세금보다 더 많이 받을 수 있나요?</summary><p>아니요. 환급 한도는 해당 연도에 매월 급여에서 원천징수된 기납부세액(결정세액 0원까지)이 최대치입니다.</p></details>
+<details><summary>Q. 연금저축과 IRP는 12월 31일에 입금해도 해당 연도 공제가 되나요?</summary><p>네. 12월 말 영업시간 내 정상 납입 완료 시 당해 연도 세액공제 대상에 포함됩니다.</p></details>
+</div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div style="font-weight:800;color:#0F172A;font-size:14px;">UtilKey (utilkey.com)</div>
+        <p style="margin:4px 0 0;">모든 계산기와 파일 도구는 100% 브라우저 내부에서 동작하며, 입력값과 파일은 외부 서버로 전송되지 않습니다.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/about">소개 · About</a>
+        <a href="/privacy">개인정보처리방침 · Privacy</a>
+        <a href="/terms">이용약관 · Terms</a>
+        <a href="/contact">문의 · Contact</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function(){
+      function run(){
+        var sal = +document.getElementById('ye-sal').value;
+        var cc = +document.getElementById('ye-cc').value;
+        var dc = +document.getElementById('ye-dc').value;
+        var mt = +document.getElementById('ye-mt').value;
+        var kids = +document.getElementById('ye-kids').value;
+        var irp = +document.getElementById('ye-irp').value || 0;
+        document.getElementById('ye-sal-val').textContent = sal.toLocaleString() + '만 원';
+        document.getElementById('ye-cc-val').textContent = cc.toLocaleString() + '만 원';
+        document.getElementById('ye-dc-val').textContent = dc.toLocaleString() + '만 원';
+        document.getElementById('ye-mt-val').textContent = mt.toLocaleString() + '만 원';
+        var r = calcYearEndCard(sal, cc, dc, mt, kids, irp);
+        document.getElementById('ye-total').textContent = fmtKRW(r.totalEstSaving);
+        document.getElementById('ye-rate').textContent = '추정 한계세율 ' + r.marginalRatePct + '% 기준';
+        document.getElementById('ye-card-save').textContent = fmtKRW(r.cardTaxSaving);
+        document.getElementById('ye-thresh').textContent = '25% 문턱 ' + fmtMan(r.threshold);
+        document.getElementById('ye-irp-save').textContent = fmtKRW(r.pensionTaxSaving);
+        document.getElementById('ye-cap').textContent = '카드 기본한도 ' + fmtMan(r.basicCap);
+        UtilCharts.renderBar('chart-ye', [
+          { label: '카드 소득공제 절세', value: r.cardTaxSaving/10000, display: Math.round(r.cardTaxSaving/10000)+'만', color: '#1D4ED8' },
+          { label: '연금·IRP 세액공제', value: r.pensionTaxSaving/10000, display: Math.round(r.pensionTaxSaving/10000)+'만', color: '#4338CA' },
+          { label: '총 예상 절세액', value: r.totalEstSaving/10000, display: Math.round(r.totalEstSaving/10000)+'만', color: '#047857' }
+        ], { ariaLabel: '연말정산 항목별 절세 비교' });
+      }
+      ['ye-sal','ye-cc','ye-dc','ye-mt','ye-kids','ye-irp'].forEach(function(id){
+        document.getElementById(id).addEventListener('input', run);
+        document.getElementById(id).addEventListener('change', run);
+      });
+      run();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTube, Substack & Creator Net Revenue Calculator | UtilKey</title>
+  <meta name="description" content="Calculate real monthly and annual creator take-home income from YouTube RPM, paid newsletters after Stripe/platform fees, and brand sponsorships." />
+  <meta property="og:site_name" content="UtilKey" />
+  <meta property="og:title" content="YouTube, Substack & Creator Net Revenue Calculator | UtilKey" />
+  <meta property="og:description" content="Calculate real monthly and annual creator take-home income from YouTube RPM, paid newsletters after Stripe/platform fees, and brand sponsorships." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://utilkey.com/en/creator-revenue-calculator" />
+  <meta name="google-adsense-account" content="ca-pub-2578674255294079" />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="canonical" href="https://utilkey.com/en/creator-revenue-calculator" />
+  <link rel="stylesheet" href="/assets/ui.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2578674255294079" crossorigin="anonymous"></script>
+  <script defer src="/assets/site.js"></script>
+  <script src="/assets/en-calc.js"></script>
+  <script src="/assets/charts.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between CPM and RPM?", "acceptedAnswer": {"@type": "Answer", "text": "CPM is what advertisers pay per 1,000 ad impressions before platform share. RPM is what you actually keep per 1,000 total views after YouTube's 45% cut (or AdSense's share)."}}, {"@type": "Question", "name": "Why does Stripe take more than 2.9% on $5 subscriptions?", "acceptedAnswer": {"@type": "Answer", "text": "Stripe charges 2.9% plus a fixed $0.30 per transaction. On a $5 monthly charge, that $0.30 alone equals 6%, making effective payment processing 8.9%—which is why annual plans dramatically improve margin."}}, {"@type": "Question", "name": "Are platform fees included in this calculation?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Select 0%, 5%, 10% (Substack/Patreon), or 30% (YouTube Channel Memberships) to deduct both the platform cut and Stripe processing fees automatically."}}, {"@type": "Question", "name": "Does this estimate include self-employment or income taxes?", "acceptedAnswer": {"@type": "Answer", "text": "No. Net revenue shown here is after platform and payment fees, before federal/state taxes. Use our US Freelance Rate Calculator to factor in tax reserves."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="brand">
+        <span class="brand-badge">UK</span>
+        <span>
+          <span class="brand-name">UtilKey</span>
+          <span class="brand-sub">Finance · AI · Privacy Tools</span>
+        </span>
+      </a>
+      <nav class="nav-desktop" aria-label="Main navigation">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/kr/" class="nav-link">KR Tax & Wage</a>
+        <a href="/en/" class="nav-link active">Global AI & Creator</a>
+        <a href="/tools/" class="nav-link">Browser Tools</a>
+        <a href="/guides/" class="nav-link">Guides</a>
+        <a href="/about" class="nav-link">About</a>
+      </nav>
+      <button type="button" id="uk-mobile-btn" class="mobile-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+    <nav id="uk-mobile-nav" class="nav-mobile" aria-label="Mobile navigation">
+      <a href="/" class="">Home</a>
+      <a href="/kr/" class="">KR Tax & Wage</a>
+      <a href="/en/" class="active">Global AI & Creator</a>
+      <a href="/tools/" class="">Browser Tools</a>
+      <a href="/guides/" class="">Guides</a>
+      <a href="/about" class="">About</a>
+    </nav>
+  </header>
+  <main class="container">
+    <nav class="breadcrumb"><a href="/">Home</a> / <a href="/en/">Global AI &amp; Creator</a> / <span>Creator Revenue Calculator</span></nav>
+    <h1 class="page-title">Creator Net Revenue Calculator (Ads + Subs + Sponsors)</h1>
+    <p class="page-desc">Stop guessing from gross vanity numbers. Combine ad RPM, paid subscriber churn/fees (Stripe 2.9% + $0.30 + platform cut), and sponsorship income.</p>
+    <div class="tool-grid">
+      <div class="panel">
+        <div class="field">
+          <div class="field-head"><label for="cr-views">Monthly Monetized Views (Thousands)</label><span id="cr-views-val" class="field-val">200K views</span></div>
+          <input id="cr-views" type="range" min="10" max="2000" step="10" value="200" />
+        </div>
+        <div class="field">
+          <div class="field-head"><label for="cr-rpm">Effective Ad RPM ($ per 1,000 views)</label><span id="cr-rpm-val" class="field-val">$6.50</span></div>
+          <input id="cr-rpm" type="range" min="0.5" max="30" step="0.5" value="6.5" />
+        </div>
+        <div class="field-row" style="margin-bottom:16px;">
+          <div>
+            <label for="cr-subs" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">Paid Subscribers</label>
+            <input id="cr-subs" type="number" min="0" max="50000" step="10" value="250" />
+          </div>
+          <div>
+            <label for="cr-price" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">Monthly Sub Price ($)</label>
+            <input id="cr-price" type="number" min="1" max="200" step="1" value="8" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div>
+            <label for="cr-spon" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">Monthly Sponsors ($)</label>
+            <input id="cr-spon" type="number" min="0" max="100000" step="100" value="1000" />
+          </div>
+          <div>
+            <label for="cr-fee" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">Platform Fee (%)</label>
+            <select id="cr-fee"><option value="0">0% (Own Site / Beehiiv)</option><option value="5">5% (Ghost / Membership)</option><option value="10" selected>10% (Substack / Patreon)</option><option value="30">30% (YouTube Memberships)</option></select>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="kpi-label">Monthly Net Revenue</div><div id="cr-mo" class="kpi-num c-emerald">-</div><div id="cr-fees" class="kpi-sub">-</div></div>
+          <div class="kpi"><div class="kpi-label">Annualized Net Run-Rate</div><div id="cr-yr" class="kpi-num c-blue">-</div><div class="kpi-sub">Before income tax</div></div>
+          <div class="kpi"><div class="kpi-label">AdSense / YouTube Share</div><div id="cr-ad" class="kpi-num c-indigo">-</div><div id="cr-ad-pct" class="kpi-sub">-</div></div>
+        </div>
+        <div class="chart-box">
+          <div class="chart-title">Monthly Net Revenue Mix (USD)</div>
+          <div id="chart-cr" class="chart-svg-wrap"></div>
+        </div>
+      </div>
+    </div>
+    <article class="article">      <h2>Why Creator RPM Varies by 15x Across Niches and Geographies</h2>
+      <p>YouTube Shorts and general entertainment channels frequently earn <strong>$0.05 to $1.50 RPM</strong>, whereas long-form US finance, B2B software, and personal-tax channels routinely clear <strong>$12 to $28 RPM</strong>. Layering just 200 paid subscribers at $8/month or two mid-tier sponsorships often matches the revenue of 250,000+ ad-only views while insulating your business from algorithm swings.</p>
+      <h3>Frequently Asked Questions</h3>
+      <div class="faq-list">
+<details open><summary>Q. What is the difference between CPM and RPM?</summary><p>CPM is what advertisers pay per 1,000 ad impressions before platform share. RPM is what you actually keep per 1,000 total views after YouTube's 45% cut (or AdSense's share).</p></details>
+<details><summary>Q. Why does Stripe take more than 2.9% on $5 subscriptions?</summary><p>Stripe charges 2.9% plus a fixed $0.30 per transaction. On a $5 monthly charge, that $0.30 alone equals 6%, making effective payment processing 8.9%—which is why annual plans dramatically improve margin.</p></details>
+<details><summary>Q. Are platform fees included in this calculation?</summary><p>Yes. Select 0%, 5%, 10% (Substack/Patreon), or 30% (YouTube Channel Memberships) to deduct both the platform cut and Stripe processing fees automatically.</p></details>
+<details><summary>Q. Does this estimate include self-employment or income taxes?</summary><p>No. Net revenue shown here is after platform and payment fees, before federal/state taxes. Use our US Freelance Rate Calculator to factor in tax reserves.</p></details>
+</div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div style="font-weight:800;color:#0F172A;font-size:14px;">UtilKey (utilkey.com)</div>
+        <p style="margin:4px 0 0;">100% browser-side calculators & privacy tools. No personal data or files leave your device.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/about">소개 · About</a>
+        <a href="/privacy">개인정보처리방침 · Privacy</a>
+        <a href="/terms">이용약관 · Terms</a>
+        <a href="/contact">문의 · Contact</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function(){
+      function run(){
+        var v = +document.getElementById('cr-views').value;
+        var rpm = +document.getElementById('cr-rpm').value;
+        var subs = +document.getElementById('cr-subs').value || 0;
+        var price = +document.getElementById('cr-price').value || 0;
+        var spon = +document.getElementById('cr-spon').value || 0;
+        var fee = +document.getElementById('cr-fee').value;
+        document.getElementById('cr-views-val').textContent = v.toLocaleString('en-US') + 'K views';
+        document.getElementById('cr-rpm-val').textContent = '$' + rpm.toFixed(2);
+        var r = calcCreatorRevenue(v, rpm, subs, price, spon, fee);
+        document.getElementById('cr-mo').textContent = fmtUSD(r.totalMonthlyNet);
+        document.getElementById('cr-fees').textContent = 'Fees deducted: ' + fmtUSD(r.totalFees);
+        document.getElementById('cr-yr').textContent = fmtUSD(r.totalAnnualNet);
+        document.getElementById('cr-ad').textContent = fmtUSD(r.adGross);
+        var adPct = r.totalMonthlyNet > 0 ? Math.round((r.adGross / r.totalMonthlyNet) * 100) : 0;
+        document.getElementById('cr-ad-pct').textContent = adPct + '% of monthly net';
+        UtilCharts.renderBar('chart-cr', [
+          { label: 'Ad Revenue', value: r.adGross, display: fmtUSD(r.adGross), color: '#4338CA' },
+          { label: 'Paid Subs (Net)', value: r.subNet, display: fmtUSD(r.subNet), color: '#047857' },
+          { label: 'Sponsorships', value: r.sponsorNet, display: fmtUSD(r.sponsorNet), color: '#1D4ED8' }
+        ], { ariaLabel: 'Monthly creator net revenue breakdown' });
+      }
+      ['cr-views','cr-rpm','cr-subs','cr-price','cr-spon','cr-fee'].forEach(function(id){
+        document.getElementById(id).addEventListener('input', run);
+        document.getElementById(id).addEventListener('change', run);
+      });
+      run();
+    })();
+  </script>
+</body>
+</html>

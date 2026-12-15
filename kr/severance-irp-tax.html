@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>퇴직금 일시금 vs IRP 연금수령 퇴직소득세 계산기 | UtilKey</title>
+  <meta name="description" content="퇴직금 총액과 근속연수를 입력하면 일시금 퇴직소득세와 IRP 계좌 과세이연·연금수령 시 30~40% 감면 세액을 즉시 비교합니다." />
+  <meta property="og:site_name" content="UtilKey" />
+  <meta property="og:title" content="퇴직금 일시금 vs IRP 연금수령 퇴직소득세 계산기 | UtilKey" />
+  <meta property="og:description" content="퇴직금 총액과 근속연수를 입력하면 일시금 퇴직소득세와 IRP 계좌 과세이연·연금수령 시 30~40% 감면 세액을 즉시 비교합니다." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://utilkey.com/kr/severance-irp-tax" />
+  <meta name="google-adsense-account" content="ca-pub-2578674255294079" />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="canonical" href="https://utilkey.com/kr/severance-irp-tax" />
+  <link rel="stylesheet" href="/assets/ui.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2578674255294079" crossorigin="anonymous"></script>
+  <script defer src="/assets/site.js"></script>
+  <script src="/assets/kr-calc.js"></script>
+  <script src="/assets/charts.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "만 55세 미만 퇴사자도 퇴직금을 무조건 IRP로 받아야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "원칙적으로 퇴직급여가 300만 원을 초과하면 IRP 계좌로 이전하는 것이 의무입니다. 다만 IRP로 입금된 뒤 계좌를 해지해 일시금으로 인출하는 것은 가능하며, 이 경우 원래의 퇴직소득세만 공제됩니다."}}, {"@type": "Question", "name": "이미 일시금으로 세금을 떼고 받았는데 나중에 IRP로 옮길 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 퇴직금 수령일로부터 60일 이내에 IRP 계좌에 입금하면 이미 원천징수된 퇴직소득세를 환급받아 과세이연을 적용받을 수 있습니다."}}, {"@type": "Question", "name": "IRP 계좌에서 퇴직금 원금을 굴려 얻은 운용수익도 퇴직소득세 감면 대상인가요?", "acceptedAnswer": {"@type": "Answer", "text": "퇴직금 원금에는 감면된 퇴직소득세율이 적용되고, 운용수익은 연금 수령 시 연령에 따라 3.3%~5.5%의 저율 연금소득세가 부과됩니다."}}, {"@type": "Question", "name": "근속연수가 4년 2개월이면 4년으로 계산하나요, 5년으로 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "퇴직소득세 근속연수는 1년 미만의 기간이 있으면 무조건 1년으로 올림(절상)하여 계산합니다. 따라서 4년 2개월은 5년 공제를 적용받습니다."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="brand">
+        <span class="brand-badge">UK</span>
+        <span>
+          <span class="brand-name">UtilKey</span>
+          <span class="brand-sub">Finance · AI · Privacy Tools</span>
+        </span>
+      </a>
+      <nav class="nav-desktop" aria-label="Main navigation">
+        <a href="/" class="nav-link">홈</a>
+        <a href="/kr/" class="nav-link active">한국 세무·급여</a>
+        <a href="/en/" class="nav-link">글로벌 AI·수익</a>
+        <a href="/tools/" class="nav-link">로컬 파일도구</a>
+        <a href="/guides/" class="nav-link">심층 가이드</a>
+        <a href="/about" class="nav-link">소개</a>
+      </nav>
+      <button type="button" id="uk-mobile-btn" class="mobile-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+    <nav id="uk-mobile-nav" class="nav-mobile" aria-label="Mobile navigation">
+      <a href="/" class="">홈</a>
+      <a href="/kr/" class="active">한국 세무·급여</a>
+      <a href="/en/" class="">글로벌 AI·수익</a>
+      <a href="/tools/" class="">로컬 파일도구</a>
+      <a href="/guides/" class="">심층 가이드</a>
+      <a href="/about" class="">소개</a>
+    </nav>
+  </header>
+  <main class="container">
+    <nav class="breadcrumb"><a href="/">홈</a> / <a href="/kr/">한국 세무·급여</a> / <span>퇴직금 vs IRP 세금 비교기</span></nav>
+    <h1 class="page-title">퇴직금 일시금 vs IRP 연금수령 세금 비교기</h1>
+    <p class="page-desc">소득세법상 근속연수공제·환산급여 산식으로 퇴직소득세를 계산하고, IRP 연금 수령(1~10년차 30% 감면, 11년차 이후 40% 감면) 시 절약되는 세금을 비교합니다.</p>
+    <div class="tool-grid">
+      <div class="panel">
+        <div class="field">
+          <div class="field-head"><label for="sv-amt">예상 퇴직금 총액 (세전)</label><span id="sv-amt-val" class="field-val">6,000만 원</span></div>
+          <input id="sv-amt" type="range" min="500" max="50000" step="100" value="6000" />
+        </div>
+        <div class="field">
+          <div class="field-head"><label for="sv-yrs">총 근속연수</label><span id="sv-yrs-val" class="field-val">7년</span></div>
+          <input id="sv-yrs" type="range" min="1" max="35" step="1" value="7" />
+        </div>
+        <div class="field">
+          <div class="field-head"><label for="sv-pyrs">IRP 연금 수령 예정 기간</label><span id="sv-pyrs-val" class="field-val">12년</span></div>
+          <input id="sv-pyrs" type="range" min="10" max="25" step="1" value="12" />
+        </div>
+      </div>
+      <div>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="kpi-label">일시금 퇴직소득세</div><div id="sv-lump-tax" class="kpi-num c-rose">-</div><div id="sv-eff" class="kpi-sub">-</div></div>
+          <div class="kpi"><div class="kpi-label">IRP 연금 시 총 세금</div><div id="sv-irp-tax" class="kpi-num c-indigo">-</div><div id="sv-red" class="kpi-sub">-</div></div>
+          <div class="kpi"><div class="kpi-label">IRP 절세 차액</div><div id="sv-save" class="kpi-num c-emerald">-</div><div id="sv-net" class="kpi-sub">-</div></div>
+        </div>
+        <div class="chart-box">
+          <div class="chart-title">일시금 vs IRP 연금 세후 수령액 비교 (만 원)</div>
+          <div id="chart-sv" class="chart-svg-wrap"></div>
+        </div>
+      </div>
+    </div>
+    <article class="article">      <h2>퇴직소득세 계산 구조와 근속연수공제 혜택</h2>
+      <p>퇴직소득은 수년간 축적된 소득이 한 번에 실현되는 특성이 있어 일반 종합소득세와 합산하지 않고 <strong>분류과세</strong>합니다. 먼저 근속연수에 따라 1~5년차 연 100만 원, 6~10년차 연 200만 원, 11~20년차 연 250만 원, 21년차 이상 연 300만 원의 <strong>근속연수공제</strong>를 뺀 뒤 환산급여 공제와 기본세율을 적용합니다. 이 때문에 근속연수가 길수록 같은 퇴직금이라도 실효세율이 급격히 낮아집니다.</p>
+      <h2>IRP 과세이연과 30% → 40% 감면 전략</h2>
+      <p>퇴직금을 일반 계좌로 바로 받으면 퇴직소득세가 즉시 원천징수되지만, 개인형 퇴직연금(IRP) 계좌로 이전(또는 수령 후 60일 내 입금)하면 세금을 떼지 않고 전액 운용하는 <strong>과세이연</strong>이 적용됩니다. 이후 만 55세 이상에서 연간 연금수령한도 내로 수령하면 실제 수령 1~10년차는 퇴직소득세의 <strong>30%</strong>, 11년차부터는 <strong>40%</strong>를 감면받습니다.</p>
+      <h3>자주 묻는 질문 (FAQ)</h3>
+      <div class="faq-list">
+<details open><summary>Q. 만 55세 미만 퇴사자도 퇴직금을 무조건 IRP로 받아야 하나요?</summary><p>원칙적으로 퇴직급여가 300만 원을 초과하면 IRP 계좌로 이전하는 것이 의무입니다. 다만 IRP로 입금된 뒤 계좌를 해지해 일시금으로 인출하는 것은 가능하며, 이 경우 원래의 퇴직소득세만 공제됩니다.</p></details>
+<details><summary>Q. 이미 일시금으로 세금을 떼고 받았는데 나중에 IRP로 옮길 수 있나요?</summary><p>네. 퇴직금 수령일로부터 60일 이내에 IRP 계좌에 입금하면 이미 원천징수된 퇴직소득세를 환급받아 과세이연을 적용받을 수 있습니다.</p></details>
+<details><summary>Q. IRP 계좌에서 퇴직금 원금을 굴려 얻은 운용수익도 퇴직소득세 감면 대상인가요?</summary><p>퇴직금 원금에는 감면된 퇴직소득세율이 적용되고, 운용수익은 연금 수령 시 연령에 따라 3.3%~5.5%의 저율 연금소득세가 부과됩니다.</p></details>
+<details><summary>Q. 근속연수가 4년 2개월이면 4년으로 계산하나요, 5년으로 계산하나요?</summary><p>퇴직소득세 근속연수는 1년 미만의 기간이 있으면 무조건 1년으로 올림(절상)하여 계산합니다. 따라서 4년 2개월은 5년 공제를 적용받습니다.</p></details>
+</div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div style="font-weight:800;color:#0F172A;font-size:14px;">UtilKey (utilkey.com)</div>
+        <p style="margin:4px 0 0;">모든 계산기와 파일 도구는 100% 브라우저 내부에서 동작하며, 입력값과 파일은 외부 서버로 전송되지 않습니다.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/about">소개 · About</a>
+        <a href="/privacy">개인정보처리방침 · Privacy</a>
+        <a href="/terms">이용약관 · Terms</a>
+        <a href="/contact">문의 · Contact</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function(){
+      function run(){
+        var amt = +document.getElementById('sv-amt').value;
+        var yrs = +document.getElementById('sv-yrs').value;
+        var pyrs = +document.getElementById('sv-pyrs').value;
+        document.getElementById('sv-amt-val').textContent = amt.toLocaleString() + '만 원';
+        document.getElementById('sv-yrs-val').textContent = yrs + '년';
+        document.getElementById('sv-pyrs-val').textContent = pyrs + '년';
+        var r = calcSeveranceVsIrp(amt, yrs, pyrs);
+        document.getElementById('sv-lump-tax').textContent = fmtKRW(r.lumpTotalTax);
+        document.getElementById('sv-eff').textContent = '실효세율 ' + r.effectiveTaxRatePct.toFixed(2) + '%';
+        document.getElementById('sv-irp-tax').textContent = fmtKRW(r.irpTotalTax);
+        document.getElementById('sv-red').textContent = '평균 ' + r.avgReductionPct + '% 세액 감면';
+        document.getElementById('sv-save').textContent = '+' + fmtKRW(r.irpSavings);
+        document.getElementById('sv-net').textContent = 'IRP 세후 ' + fmtMan(r.irpNet);
+        UtilCharts.renderBar('chart-sv', [
+          { label: '일시금 세후', value: r.lumpNet/10000, display: Math.round(r.lumpNet/10000)+'만', color: '#64748B' },
+          { label: 'IRP 연금 세후', value: r.irpNet/10000, display: Math.round(r.irpNet/10000)+'만', color: '#047857' }
+        ], { ariaLabel: '퇴직금 일시금 vs IRP 비교' });
+      }
+      ['sv-amt','sv-yrs','sv-pyrs'].forEach(function(id){
+        document.getElementById(id).addEventListener('input', run);
+      });
+      run();
+    })();
+  </script>
+</body>
+</html>

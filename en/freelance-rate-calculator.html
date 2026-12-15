@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>US Freelance Hourly Rate & Self-Employment Tax Calculator | UtilKey</title>
+  <meta name="description" content="Calculate your required freelance hourly rate, day rate, and gross annual revenue after billable utilization, business overhead, and US self-employment taxes." />
+  <meta property="og:site_name" content="UtilKey" />
+  <meta property="og:title" content="US Freelance Hourly Rate & Self-Employment Tax Calculator | UtilKey" />
+  <meta property="og:description" content="Calculate your required freelance hourly rate, day rate, and gross annual revenue after billable utilization, business overhead, and US self-employment taxes." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://utilkey.com/en/freelance-rate-calculator" />
+  <meta name="google-adsense-account" content="ca-pub-2578674255294079" />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="canonical" href="https://utilkey.com/en/freelance-rate-calculator" />
+  <link rel="stylesheet" href="/assets/ui.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2578674255294079" crossorigin="anonymous"></script>
+  <script defer src="/assets/site.js"></script>
+  <script src="/assets/en-calc.js"></script>
+  <script src="/assets/charts.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why should US freelancers set aside ~30% for taxes?", "acceptedAnswer": {"@type": "Answer", "text": "Self-employed individuals pay both employer and employee shares of Social Security & Medicare (15.3% self-employment tax on 92.35% of net profit) on top of federal and state income tax."}}, {"@type": "Question", "name": "Should I bill hourly or use day/project rates?", "acceptedAnswer": {"@type": "Answer", "text": "Use this hourly rate as your internal floor, then quote fixed project fees or day rates so faster execution rewards you rather than penalizing efficiency."}}, {"@type": "Question", "name": "What expenses belong in annual overhead?", "acceptedAnswer": {"@type": "Answer", "text": "Include self-paid health insurance premiums, software subscriptions, hardware depreciation, liability insurance, coworking/home-office allocation, and accounting fees."}}, {"@type": "Question", "name": "How many weeks per year should I plan to work?", "acceptedAnswer": {"@type": "Answer", "text": "Most sustainable solo practices plan 44 to 48 working weeks per year to allow for vacation, sick days, and federal holidays."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="brand">
+        <span class="brand-badge">UK</span>
+        <span>
+          <span class="brand-name">UtilKey</span>
+          <span class="brand-sub">Finance · AI · Privacy Tools</span>
+        </span>
+      </a>
+      <nav class="nav-desktop" aria-label="Main navigation">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/kr/" class="nav-link">KR Tax & Wage</a>
+        <a href="/en/" class="nav-link active">Global AI & Creator</a>
+        <a href="/tools/" class="nav-link">Browser Tools</a>
+        <a href="/guides/" class="nav-link">Guides</a>
+        <a href="/about" class="nav-link">About</a>
+      </nav>
+      <button type="button" id="uk-mobile-btn" class="mobile-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+    <nav id="uk-mobile-nav" class="nav-mobile" aria-label="Mobile navigation">
+      <a href="/" class="">Home</a>
+      <a href="/kr/" class="">KR Tax & Wage</a>
+      <a href="/en/" class="active">Global AI & Creator</a>
+      <a href="/tools/" class="">Browser Tools</a>
+      <a href="/guides/" class="">Guides</a>
+      <a href="/about" class="">About</a>
+    </nav>
+  </header>
+  <main class="container">
+    <nav class="breadcrumb"><a href="/">Home</a> / <a href="/en/">Global AI &amp; Creator</a> / <span>US Freelance Rate Calculator</span></nav>
+    <h1 class="page-title">US Freelance Hourly Rate &amp; Tax Calculator</h1>
+    <p class="page-desc">Most solo consultants underprice by 35%+ because they divide desired salary by 2,080 hours. Factor in non-billable sales/admin hours, overhead, and self-employment taxes.</p>
+    <div class="tool-grid">
+      <div class="panel">
+        <div class="field">
+          <div class="field-head"><label for="fl-net">Target Annual Take-Home Pay (Net)</label><span id="fl-net-val" class="field-val">$100,000</span></div>
+          <input id="fl-net" type="range" min="30000" max="300000" step="5000" value="100000" />
+        </div>
+        <div class="field">
+          <div class="field-head"><label for="fl-exp">Annual Business Overhead (Software, Health, CPA)</label><span id="fl-exp-val" class="field-val">$12,000</span></div>
+          <input id="fl-exp" type="range" min="0" max="60000" step="1000" value="12000" />
+        </div>
+        <div class="field">
+          <div class="field-head"><label for="fl-hrs">Billable Hours per Week</label><span id="fl-hrs-val" class="field-val">28 hrs/wk</span></div>
+          <input id="fl-hrs" type="range" min="10" max="45" step="1" value="28" />
+        </div>
+        <div class="field-row">
+          <div>
+            <label for="fl-wks" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">Working Weeks / Year</label>
+            <input id="fl-wks" type="number" min="20" max="52" step="1" value="46" />
+          </div>
+          <div>
+            <label for="fl-tax" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">Est. Combined Tax Rate (%)</label>
+            <input id="fl-tax" type="number" min="10" max="50" step="1" value="30" />
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="kpi-label">Minimum Hourly Rate</div><div id="fl-hr" class="kpi-num c-blue">-</div><div id="fl-total-hrs" class="kpi-sub">-</div></div>
+          <div class="kpi"><div class="kpi-label">Standard Day Rate (8h)</div><div id="fl-day" class="kpi-num c-emerald">-</div><div id="fl-mo" class="kpi-sub">-</div></div>
+          <div class="kpi"><div class="kpi-label">Required Gross Revenue</div><div id="fl-gross" class="kpi-num c-amber">-</div><div id="fl-tax-amt" class="kpi-sub">-</div></div>
+        </div>
+        <div class="chart-box">
+          <div class="chart-title">Where Your Gross Freelance Revenue Goes (Annual USD)</div>
+          <div id="chart-fl-us" class="chart-svg-wrap"></div>
+        </div>
+      </div>
+    </div>
+    <article class="article">      <h2>The Utilization Trap: Why 25–30 Billable Hours Is Realistic</h2>
+      <p>Full-time W-2 employees are paid for 2,080 hours/year including PTO, holidays, and meetings. Independent freelancers typically spend <strong>25% to 35% of their workweek on unpaid work</strong>—client discovery calls, proposals, invoicing, bookkeeping, and downtime between contracts. Assuming 28 billable hours across 46 weeks yields 1,288 billable hours per year—meaning your hourly rate must be roughly <strong>1.6x to 2.0x an equivalent W-2 hourly wage</strong> just to break even.</p>
+      <h3>Frequently Asked Questions</h3>
+      <div class="faq-list">
+<details open><summary>Q. Why should US freelancers set aside ~30% for taxes?</summary><p>Self-employed individuals pay both employer and employee shares of Social Security & Medicare (15.3% self-employment tax on 92.35% of net profit) on top of federal and state income tax.</p></details>
+<details><summary>Q. Should I bill hourly or use day/project rates?</summary><p>Use this hourly rate as your internal floor, then quote fixed project fees or day rates so faster execution rewards you rather than penalizing efficiency.</p></details>
+<details><summary>Q. What expenses belong in annual overhead?</summary><p>Include self-paid health insurance premiums, software subscriptions, hardware depreciation, liability insurance, coworking/home-office allocation, and accounting fees.</p></details>
+<details><summary>Q. How many weeks per year should I plan to work?</summary><p>Most sustainable solo practices plan 44 to 48 working weeks per year to allow for vacation, sick days, and federal holidays.</p></details>
+</div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div style="font-weight:800;color:#0F172A;font-size:14px;">UtilKey (utilkey.com)</div>
+        <p style="margin:4px 0 0;">100% browser-side calculators & privacy tools. No personal data or files leave your device.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/about">소개 · About</a>
+        <a href="/privacy">개인정보처리방침 · Privacy</a>
+        <a href="/terms">이용약관 · Terms</a>
+        <a href="/contact">문의 · Contact</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function(){
+      function run(){
+        var net = +document.getElementById('fl-net').value;
+        var exp = +document.getElementById('fl-exp').value;
+        var hrs = +document.getElementById('fl-hrs').value;
+        var wks = +document.getElementById('fl-wks').value || 46;
+        var tax = +document.getElementById('fl-tax').value || 30;
+        document.getElementById('fl-net-val').textContent = fmtUSD(net);
+        document.getElementById('fl-exp-val').textContent = fmtUSD(exp);
+        document.getElementById('fl-hrs-val').textContent = hrs + ' hrs/wk';
+        var r = calcUsFreelanceRate(net, exp, hrs, wks, tax);
+        document.getElementById('fl-hr').textContent = fmtUSD(r.hourlyRate) + '/hr';
+        document.getElementById('fl-total-hrs').textContent = r.totalHours.toLocaleString('en-US') + ' billable hrs/yr';
+        document.getElementById('fl-day').textContent = fmtUSD(r.dayRate);
+        document.getElementById('fl-mo').textContent = fmtUSD(r.monthlyRevenue) + '/mo gross';
+        document.getElementById('fl-gross').textContent = fmtUSD(r.requiredGrossRevenue);
+        document.getElementById('fl-tax-amt').textContent = 'Tax reserve: ' + fmtUSD(r.estAnnualTaxes);
+        UtilCharts.renderBar('chart-fl-us', [
+          { label: 'Net Take-Home', value: r.netTarget, display: fmtUSD(r.netTarget), color: '#047857' },
+          { label: 'Est. Taxes', value: r.estAnnualTaxes, display: fmtUSD(r.estAnnualTaxes), color: '#BE123C' },
+          { label: 'Overhead', value: r.expenses, display: fmtUSD(r.expenses), color: '#D97706' }
+        ], { ariaLabel: 'Annual freelance gross revenue allocation' });
+      }
+      ['fl-net','fl-exp','fl-hrs','fl-wks','fl-tax'].forEach(function(id){
+        document.getElementById(id).addEventListener('input', run);
+        document.getElementById(id).addEventListener('change', run);
+      });
+      run();
+    })();
+  </script>
+</body>
+</html>

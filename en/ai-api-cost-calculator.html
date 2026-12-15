@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LLM API Token Cost Calculator (OpenAI, Claude, Gemini, DeepSeek) | UtilKey</title>
+  <meta name="description" content="Estimate monthly and annual LLM API costs across 7 popular models using daily requests, input/output tokens, and prompt caching hit rates." />
+  <meta property="og:site_name" content="UtilKey" />
+  <meta property="og:title" content="LLM API Token Cost Calculator (OpenAI, Claude, Gemini, DeepSeek) | UtilKey" />
+  <meta property="og:description" content="Estimate monthly and annual LLM API costs across 7 popular models using daily requests, input/output tokens, and prompt caching hit rates." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://utilkey.com/en/ai-api-cost-calculator" />
+  <meta name="google-adsense-account" content="ca-pub-2578674255294079" />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="canonical" href="https://utilkey.com/en/ai-api-cost-calculator" />
+  <link rel="stylesheet" href="/assets/ui.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2578674255294079" crossorigin="anonymous"></script>
+  <script defer src="/assets/site.js"></script>
+  <script src="/assets/en-calc.js"></script>
+  <script src="/assets/charts.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many words is 1,000 tokens?", "acceptedAnswer": {"@type": "Answer", "text": "In English prose, 1,000 tokens equals roughly 750 words. In Korean, Japanese, or dense source code, token counts per character are higher (roughly 400–600 Korean syllables per 1,000 tokens)."}}, {"@type": "Question", "name": "How does prompt caching reduce input token costs?", "acceptedAnswer": {"@type": "Answer", "text": "When repeated system prompts or large reference documents stay cached at the provider, cached input tokens are typically billed at 50% to 90% off standard input rates (modeled here at 75% average discount)."}}, {"@type": "Question", "name": "Does this calculator account for batch API discounts?", "acceptedAnswer": {"@type": "Answer", "text": "No—standard synchronous rates are shown. OpenAI, Anthropic, and Google also offer asynchronous Batch APIs with an additional 50% discount for non-real-time jobs."}}, {"@type": "Question", "name": "Is my usage data sent to any server?", "acceptedAnswer": {"@type": "Answer", "text": "Never. All token calculations run instantaneously in your browser."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="brand">
+        <span class="brand-badge">UK</span>
+        <span>
+          <span class="brand-name">UtilKey</span>
+          <span class="brand-sub">Finance · AI · Privacy Tools</span>
+        </span>
+      </a>
+      <nav class="nav-desktop" aria-label="Main navigation">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/kr/" class="nav-link">KR Tax & Wage</a>
+        <a href="/en/" class="nav-link active">Global AI & Creator</a>
+        <a href="/tools/" class="nav-link">Browser Tools</a>
+        <a href="/guides/" class="nav-link">Guides</a>
+        <a href="/about" class="nav-link">About</a>
+      </nav>
+      <button type="button" id="uk-mobile-btn" class="mobile-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+    <nav id="uk-mobile-nav" class="nav-mobile" aria-label="Mobile navigation">
+      <a href="/" class="">Home</a>
+      <a href="/kr/" class="">KR Tax & Wage</a>
+      <a href="/en/" class="active">Global AI & Creator</a>
+      <a href="/tools/" class="">Browser Tools</a>
+      <a href="/guides/" class="">Guides</a>
+      <a href="/about" class="">About</a>
+    </nav>
+  </header>
+  <main class="container">
+    <nav class="breadcrumb"><a href="/">Home</a> / <a href="/en/">Global AI &amp; Creator</a> / <span>LLM API Cost Calculator</span></nav>
+    <h1 class="page-title">LLM &amp; AI API Token Cost Calculator</h1>
+    <p class="page-desc">Model your monthly and annual inference budget across OpenAI, Anthropic, Google Gemini, and DeepSeek. Includes prompt-caching discount modeling.</p>
+    <div class="tool-grid">
+      <div class="panel">
+        <div class="field">
+          <div class="field-head"><label for="ai-req">Daily API Requests</label><span id="ai-req-val" class="field-val">2,000 / day</span></div>
+          <input id="ai-req" type="range" min="100" max="50000" step="100" value="2000" />
+        </div>
+        <div class="field">
+          <div class="field-head"><label for="ai-in">Avg Input Tokens per Request</label><span id="ai-in-val" class="field-val">2,000 tokens</span></div>
+          <input id="ai-in" type="range" min="100" max="32000" step="100" value="2000" />
+        </div>
+        <div class="field">
+          <div class="field-head"><label for="ai-out">Avg Output Tokens per Request</label><span id="ai-out-val" class="field-val">500 tokens</span></div>
+          <input id="ai-out" type="range" min="50" max="4000" step="50" value="500" />
+        </div>
+        <div class="field">
+          <div class="field-head"><label for="ai-cache">Prompt Cache Hit Rate (Input)</label><span id="ai-cache-val" class="field-val">40%</span></div>
+          <input id="ai-cache" type="range" min="0" max="90" step="5" value="40" />
+        </div>
+      </div>
+      <div>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="kpi-label">Lowest Monthly Cost</div><div id="ai-min" class="kpi-num c-emerald">-</div><div id="ai-min-name" class="kpi-sub">-</div></div>
+          <div class="kpi"><div class="kpi-label">Frontier Tier Monthly</div><div id="ai-max" class="kpi-num c-rose">-</div><div id="ai-max-name" class="kpi-sub">-</div></div>
+          <div class="kpi"><div class="kpi-label">Monthly Routing Savings</div><div id="ai-save" class="kpi-num c-blue">-</div><div id="ai-tokens" class="kpi-sub">-</div></div>
+        </div>
+        <div class="chart-box">
+          <div class="chart-title">Estimated Monthly Spend by Model Tier (USD)</div>
+          <div id="chart-ai" class="chart-svg-wrap"></div>
+        </div>
+      </div>
+    </div>
+    <article class="article">      <h2>Why Output Tokens Dominate Production LLM Bills</h2>
+      <p>Across nearly every major AI API provider, <strong>output tokens cost 4x to 8x more per million tokens than input tokens</strong>. A chatbot that sends a 2,000-token system prompt and returns a 1,000-token essay often spends over 60% of its total invoice on generation rather than context. Bounding output length with structured JSON schemas and routing routine classification tasks to Flash/mini tiers typically cuts API spend by 70–85%.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Model Tier (Reference)</th><th>Input / 1M Tokens</th><th>Output / 1M Tokens</th><th>Best Production Fit</th></tr></thead>
+          <tbody>
+            <tr><td>GPT-4o mini / Gemini Flash</td><td>$0.15</td><td>$0.60</td><td>Classification, extraction, chat routing</td></tr>
+            <tr><td>DeepSeek V3</td><td>$0.27</td><td>$1.10</td><td>High-volume coding &amp; batch summarization</td></tr>
+            <tr><td>Claude Haiku</td><td>$0.80</td><td>$4.00</td><td>Fast low-latency agent steps</td></tr>
+            <tr><td>Gemini Pro / GPT-4o</td><td>$1.25 – $2.50</td><td>$10.00</td><td>Complex multimodal &amp; reasoning workflows</td></tr>
+            <tr><td>Claude Sonnet</td><td>$3.00</td><td>$15.00</td><td>Flagship software engineering &amp; writing</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Read our deep dive on <a href="/guides/llm-api-pricing-and-optimization" style="color:#1D4ED8;text-decoration:underline;">cutting LLM API costs with prompt caching and model routing</a>.</p>
+      <h3>Frequently Asked Questions</h3>
+      <div class="faq-list">
+<details open><summary>Q. How many words is 1,000 tokens?</summary><p>In English prose, 1,000 tokens equals roughly 750 words. In Korean, Japanese, or dense source code, token counts per character are higher (roughly 400–600 Korean syllables per 1,000 tokens).</p></details>
+<details><summary>Q. How does prompt caching reduce input token costs?</summary><p>When repeated system prompts or large reference documents stay cached at the provider, cached input tokens are typically billed at 50% to 90% off standard input rates (modeled here at 75% average discount).</p></details>
+<details><summary>Q. Does this calculator account for batch API discounts?</summary><p>No—standard synchronous rates are shown. OpenAI, Anthropic, and Google also offer asynchronous Batch APIs with an additional 50% discount for non-real-time jobs.</p></details>
+<details><summary>Q. Is my usage data sent to any server?</summary><p>Never. All token calculations run instantaneously in your browser.</p></details>
+</div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div style="font-weight:800;color:#0F172A;font-size:14px;">UtilKey (utilkey.com)</div>
+        <p style="margin:4px 0 0;">100% browser-side calculators & privacy tools. No personal data or files leave your device.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/about">소개 · About</a>
+        <a href="/privacy">개인정보처리방침 · Privacy</a>
+        <a href="/terms">이용약관 · Terms</a>
+        <a href="/contact">문의 · Contact</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function(){
+      function run(){
+        var req = +document.getElementById('ai-req').value;
+        var inTok = +document.getElementById('ai-in').value;
+        var outTok = +document.getElementById('ai-out').value;
+        var cache = +document.getElementById('ai-cache').value;
+        document.getElementById('ai-req-val').textContent = req.toLocaleString('en-US') + ' / day';
+        document.getElementById('ai-in-val').textContent = inTok.toLocaleString('en-US') + ' tokens';
+        document.getElementById('ai-out-val').textContent = outTok.toLocaleString('en-US') + ' tokens';
+        document.getElementById('ai-cache-val').textContent = cache + '%';
+        var r = calcAiApiCost(req, inTok, outTok, cache);
+        document.getElementById('ai-min').textContent = fmtUSD(r.cheapest.monthly);
+        document.getElementById('ai-min-name').textContent = r.cheapest.name;
+        document.getElementById('ai-max').textContent = fmtUSD(r.frontier.monthly);
+        document.getElementById('ai-max-name').textContent = r.frontier.name;
+        document.getElementById('ai-save').textContent = fmtUSD(r.potentialSavingsMonthly);
+        document.getElementById('ai-tokens').textContent = r.totalInM.toFixed(1) + 'M in / ' + r.totalOutM.toFixed(1) + 'M out';
+        var picked = [r.breakdown[0], r.breakdown[2], r.breakdown[3], r.breakdown[4], r.breakdown[6]];
+        UtilCharts.renderBar('chart-ai', picked.map(function(m){
+          return { label: m.provider, value: m.monthly, display: fmtUSD(m.monthly), color: m.color };
+        }), { ariaLabel: 'Monthly LLM API cost comparison' });
+      }
+      ['ai-req','ai-in','ai-out','ai-cache'].forEach(function(id){ document.getElementById(id).addEventListener('input', run); });
+      run();
+    })();
+  </script>
+</body>
+</html>

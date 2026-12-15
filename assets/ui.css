@@ -242,9 +242,11 @@ code {
   position: relative;
   max-width: 460px;
 }
-.hero-search input {
+.hero-search input,
+.hero-search input[type="text"],
+.hero-search input[type="search"] {
   width: 100%;
-  padding: 12px 54px 12px 40px;
+  padding: 12px 54px 12px 42px;
   border-radius: 10px;
   border: 1px solid var(--line-strong);
   background: #fff;

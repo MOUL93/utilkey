@@ -6,12 +6,12 @@ EN_PAGES = [
         "tag": "AI & Dev · High RPM",
         "tag_cls": "tag-blue",
         "card_title": "LLM & AI API Token Cost Calculator",
-        "card_desc": "Compare Dec 2026 monthly & annual API spend across GPT-6.2, Claude 5.5, Gemini 4, DeepSeek V4.1, and custom models with caching & 50% Batch discounts.",
+        "card_desc": "Compare Dec 2026 & Jan 1, 2027 (Gemini 3.8 Flash 2x hike) API spend across GPT-6.2, Claude 5.5, Gemini 4, DeepSeek V4.1, and custom models with caching & 50% Batch discounts.",
         "title": "LLM API Token Cost Calculator (GPT-6.2, Claude 5.5, Gemini 4, DeepSeek V4.1) | UtilKey",
-        "desc": "Estimate monthly and annual LLM API costs across 10 Dec 2026 models plus custom pricing using daily requests, input/output tokens, prompt caching, and Batch API 50% OFF.",
+        "desc": "Estimate monthly and annual LLM API costs across 10 Dec 2026 models, simulate the Jan 1, 2027 Gemini 3.8 Flash 2x price hike, plus prompt caching, Batch API 50% OFF, and custom pricing.",
         "body": """    <nav class="breadcrumb"><a href="/">Home</a> / <a href="/en/">Global AI &amp; Creator</a> / <span>LLM API Cost Calculator</span></nav>
     <h1 class="page-title">LLM &amp; AI API Token Cost Calculator</h1>
-    <div class="source-stamp"><span class="stamp-dot"></span><strong>Updated Dec 2026 Pricing</strong> · OpenAI GPT-6.2 · Claude 5.5 · Gemini 4 · DeepSeek V4.1 · Batch API 50% OFF &amp; Custom Model</div>
+    <div class="source-stamp"><span class="stamp-dot"></span><strong>Updated Dec 2026 Pricing</strong> · OpenAI GPT-6.2 · Claude 5.5 · Gemini 4 · DeepSeek V4.1 · Jan 1, 2027 Gemini Flash 2× Simulator</div>
     <details class="uk-guide-bar">
       <summary>New to AI APIs? 30-Sec Guide &amp; Where to Find Your Numbers</summary>
       <ul class="uk-guide-list">
@@ -52,6 +52,13 @@ EN_PAGES = [
           </label>
           <p style="font-size:12px;color:#6B7280;margin:4px 0 0 27px;">Applies 24-hour asynchronous batch discount offered by OpenAI, Anthropic, and Google Gemini.</p>
         </div>
+        <div class="field" style="padding:12px 14px;background:#FFFBEB;border:1px solid #FDE68A;border-radius:10px;margin-bottom:14px;">
+          <label for="ai-2027" style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:13.5px;font-weight:700;color:#92400E;">
+            <input id="ai-2027" type="checkbox" style="width:17px;height:17px;accent-color:#D97706;" />
+            <span>Simulate Jan 1, 2027 Gemini 3.8 Flash 2× Hike ($0.75/$3.75 → $1.50/$7.50)<button type="button" class="uk-tip" data-tip="Google's introductory Dec 2026 pricing for Gemini 3.8 Flash ($0.75 input / $0.075 cached / $3.75 output per 1M tokens) doubles to $1.50 / $0.15 / $7.50 on January 1, 2027. Toggle ON to preview post-hike monthly and annual spend." aria-label="Explain Jan 1, 2027 Gemini 3.8 Flash price hike">?</button></span>
+          </label>
+          <p id="ai-2027-note" style="font-size:12px;color:#92400E;margin:4px 0 0 27px;">Dec 2026 promo rate active ($0.75/$3.75). Toggle ON to preview the Jan 1, 2027 2× hike.</p>
+        </div>
         <div style="border-top:1px solid #E5E7EB;padding-top:14px;">
           <div style="font-size:12.5px;font-weight:700;color:#374151;margin-bottom:8px;">Custom Model Rate (Optional · USD per 1M Tokens)</div>
           <div class="field-row">
@@ -74,7 +81,7 @@ EN_PAGES = [
           <div class="kpi"><div class="kpi-label">Monthly Routing Savings</div><div id="ai-save" class="kpi-num c-blue">-</div><div id="ai-tokens" class="kpi-sub">-</div></div>
         </div>
         <div class="chart-box">
-          <div class="chart-title">Estimated Monthly Spend by Model Tier (USD)</div>
+          <div id="ai-chart-title" class="chart-title">Estimated Monthly Spend by Model Tier (USD)</div>
           <div id="chart-ai" class="chart-svg-wrap"></div>
         </div>
         <div id="ai-next" class="uk-next-action" hidden></div>
@@ -90,8 +97,8 @@ EN_PAGES = [
           </div>
         </div>
         <div class="boundary-box">
-          <div class="boundary-col boundary-ok"><strong>✓ Included in Formula</strong>Dec 2026 list rates, provider-specific cached input rates, 30-day monthly volume, optional 50% Async Batch API discount, custom $/1M rates</div>
-          <div class="boundary-col boundary-no"><strong>✕ Not Included</strong>Long-context (&gt;200K token) surcharges, web search/tool grounding fees, regional VAT/sales tax, or Gemini 3.8 Flash's Jan 1, 2027 shift ($0.75→$1.50)</div>
+          <div class="boundary-col boundary-ok"><strong>✓ Included in Formula</strong>Dec 2026 list rates, optional Jan 1, 2027 Gemini 3.8 Flash 2× hike toggle ($0.75/$3.75→$1.50/$7.50), provider-specific cached input rates, 30-day monthly volume, optional 50% Async Batch API discount, custom $/1M rates</div>
+          <div class="boundary-col boundary-no"><strong>✕ Not Included</strong>Long-context (&gt;200K token) surcharges, context-caching hourly storage fees ($0.50→$1.00/1M·hr on Jan 1, 2027), web search/tool grounding fees, or regional VAT/sales tax</div>
         </div>
       </div>
     </div>""",
@@ -119,12 +126,12 @@ EN_PAGES = [
             ("How many words is 1,000 tokens?", "In English prose, 1,000 tokens equals roughly 750 words. In Korean, Japanese, or dense source code, token density is higher (roughly 400–600 Korean syllables per 1,000 tokens)."),
             ("How does prompt caching reduce input token costs?", "When repeated system prompts, tool schemas, or reference docs stay warm in the provider's cache, cached input tokens are billed at 90% to 98% off standard input rates (for example, $0.10 vs $2.00 on GPT-6.2 Sol, or $0.003 vs $0.15 on DeepSeek V4.1-Flash Off-Peak)."),
             ("How does the Batch API 50% OFF toggle work?", "OpenAI, Anthropic, and Google Gemini offer asynchronous Batch APIs that process queued jobs within 24 hours at 50% off both input and output token rates. Enable the checkbox above to compare batch-eligible pipelines like nightly ETL, evaluations, or bulk translation."),
-            ("What changes for Gemini 3.8 Flash on January 1, 2027?", "Google's introductory Dec 2026 rate for Gemini 3.8 Flash ($0.75 input / $3.75 output per 1M tokens) is scheduled to step up to $1.50 input / $7.50 output on January 1, 2027. You can already simulate the post-Jan 2027 rate using the Custom Model input fields."),
+            ("What changes for Gemini 3.8 Flash on January 1, 2027?", "Google's introductory Dec 2026 rate for Gemini 3.8 Flash ($0.75 input / $0.075 cached / $3.75 output per 1M tokens) is scheduled to double to $1.50 input / $0.15 cached / $7.50 output on January 1, 2027. Toggle ON the Jan 1, 2027 simulator switch above to preview the exact monthly and annual impact across the chart, receipt, and shareable URL (context-caching storage also steps up from $0.50 to $1.00 per 1M tokens/hr)."),
             ("Is my usage data sent to any server?", "Never. All token calculations run instantaneously in your browser."),
         ],
         "script": """  <script>
     (function(){
-      var ids = ['ai-req','ai-in','ai-out','ai-cache','ai-batch','ai-cust-in','ai-cust-out'];
+      var ids = ['ai-req','ai-in','ai-out','ai-cache','ai-batch','ai-2027','ai-cust-in','ai-cust-out'];
       var lastState = null;
       UtilShare.hydrate(ids);
       function run(){
@@ -133,6 +140,7 @@ EN_PAGES = [
         var outTok = +document.getElementById('ai-out').value;
         var cache = +document.getElementById('ai-cache').value;
         var useBatch = document.getElementById('ai-batch').checked;
+        var useJan2027 = document.getElementById('ai-2027').checked;
         var custIn = +document.getElementById('ai-cust-in').value || 0;
         var custOut = +document.getElementById('ai-cust-out').value || 0;
         document.getElementById('ai-req-val').textContent = req.toLocaleString('en-US') + ' / day';
@@ -140,8 +148,8 @@ EN_PAGES = [
         document.getElementById('ai-out-val').textContent = outTok.toLocaleString('en-US') + ' tokens';
         document.getElementById('ai-cache-val').textContent = cache + '%';
         var customArg = (custIn > 0 || custOut > 0) ? { name: 'Custom ($' + custIn + '/$' + custOut + ')', inputPer1M: custIn, outputPer1M: custOut } : null;
-        var r = calcAiApiCost(req, inTok, outTok, cache, useBatch, customArg);
-        lastState = { req: req, inTok: inTok, outTok: outTok, cache: cache, useBatch: useBatch, r: r };
+        var r = calcAiApiCost(req, inTok, outTok, cache, useBatch, customArg, useJan2027);
+        lastState = { req: req, inTok: inTok, outTok: outTok, cache: cache, useBatch: useBatch, useJan2027: useJan2027, r: r };
         document.getElementById('ai-min').textContent = fmtUSD(r.cheapest.monthly);
         document.getElementById('ai-min-name').textContent = r.cheapest.name + (useBatch ? ' (Batch -50%)' : '');
         document.getElementById('ai-max').textContent = fmtUSD(r.frontier.monthly);
@@ -149,24 +157,43 @@ EN_PAGES = [
         document.getElementById('ai-save').textContent = fmtUSD(r.potentialSavingsMonthly);
         document.getElementById('ai-tokens').textContent = r.totalInM.toFixed(1) + 'M in / ' + r.totalOutM.toFixed(1) + 'M out per mo';
 
+        if (r.flash2027Impact) {
+          var fNote = document.getElementById('ai-2027-note');
+          if (fNote) {
+            fNote.textContent = useJan2027
+              ? 'Jan 1, 2027 rate active ($1.50/$7.50 · 2x). Gemini 3.8 Flash rises by +' + fmtUSD(r.flash2027Impact.deltaMonthly) + '/mo (+' + fmtUSD(r.flash2027Impact.deltaAnnual) + '/yr) vs Dec 2026.'
+              : 'Dec 2026 promo rate active ($0.75/$3.75). On Jan 1, 2027, Gemini 3.8 Flash rises by +' + fmtUSD(r.flash2027Impact.deltaMonthly) + '/mo (+' + fmtUSD(r.flash2027Impact.deltaAnnual) + '/yr).';
+          }
+        }
+        var cTitle = document.getElementById('ai-chart-title');
+        if (cTitle) {
+          cTitle.textContent = useJan2027
+            ? 'Estimated Monthly Spend by Model Tier (USD · Jan 1, 2027 Gemini 2× Active)'
+            : 'Estimated Monthly Spend by Model Tier (USD · Dec 2026 Rates)';
+        }
+
         var chartIds = ['gpt-6-luna','deepseek-v4.1-offpeak','gemini-3.8-flash','gpt-6.2-sol','gemini-4-carbon','gpt-6.2-astra'];
         var picked = r.breakdown.filter(function(m){ return chartIds.indexOf(m.id) !== -1; });
         if (r.custom) picked.push(r.custom);
         UtilCharts.renderBar('chart-ai', picked.map(function(m){
-          return { label: m.name.replace(' (Off-Peak)', ' OP'), value: m.monthly, display: fmtUSD(m.monthly), color: m.color };
+          var lbl = m.rateChanged ? (m.name + " (Jan '27 2x)") : m.name.replace(' (Off-Peak)', ' OP');
+          return { label: lbl, value: m.monthly, display: fmtUSD(m.monthly), color: m.rateChanged ? '#D97706' : m.color };
         }), { ariaLabel: 'Monthly LLM API cost comparison' });
 
         var rows = r.breakdown.slice();
         if (r.custom) rows.push(r.custom);
         rows.sort(function(a, b){ return a.monthly - b.monthly; });
         var html = rows.map(function(m){
-          var badge = m.id === 'custom-model' ? ' [Custom]' : (' · ' + m.provider);
-          return '<div class="receipt-row"><span>' + m.name + badge + ' ($' + m.inputPer1M + '/$' + m.outputPer1M + ')</span><strong>' + fmtUSD(m.monthly) + '/mo · ' + fmtUSD(m.annual) + '/yr</strong></div>';
+          var badge = m.id === 'custom-model' ? ' [Custom]' : (' · ' + m.provider + (m.rateChanged ? ' [Jan 1, 2027 2×]' : ''));
+          var deltaTag = (m.rateChanged && r.flash2027Impact) ? (' (+' + fmtUSD(r.flash2027Impact.deltaMonthly) + '/mo)') : '';
+          var rowStyle = m.rateChanged ? ' style="background:#FFFBEB;border-radius:6px;padding:6px 8px;margin:2px -8px;"' : '';
+          return '<div class="receipt-row"' + rowStyle + '><span>' + m.name + badge + ' ($' + m.inputPer1M.toFixed(2) + '/$' + m.outputPer1M.toFixed(2) + ')</span><strong>' + fmtUSD(m.monthly) + '/mo · ' + fmtUSD(m.annual) + '/yr' + deltaTag + '</strong></div>';
         }).join('');
-        html += '<div class="receipt-row receipt-total"><span>Monthly Volume (' + (useBatch ? 'Batch 50% OFF Active' : 'Standard Sync Rates') + ')</span><strong>' + r.reqMonth.toLocaleString('en-US') + ' reqs · ' + r.totalInM.toFixed(1) + 'M in / ' + r.totalOutM.toFixed(1) + 'M out</strong></div>';
+        var modeLabel = (useBatch ? 'Batch 50% OFF' : 'Standard Sync') + ' · ' + (useJan2027 ? 'Jan 1, 2027 Gemini 2×' : 'Dec 2026 Rates');
+        html += '<div class="receipt-row receipt-total"><span>Monthly Volume (' + modeLabel + ')</span><strong>' + r.reqMonth.toLocaleString('en-US') + ' reqs · ' + r.totalInM.toFixed(1) + 'M in / ' + r.totalOutM.toFixed(1) + 'M out</strong></div>';
         document.getElementById('ai-receipt').innerHTML = html;
         if (cache < 30 && r.totalInM >= 5) {
-          var withCache = calcAiApiCost(req, inTok, outTok, 50, useBatch, null);
+          var withCache = calcAiApiCost(req, inTok, outTok, 50, useBatch, null, useJan2027);
           var solNow = r.breakdown.find(function(x){ return x.id === 'gpt-6.2-sol'; });
           var solC = withCache.breakdown.find(function(x){ return x.id === 'gpt-6.2-sol'; });
           var cacheSave = solNow && solC ? (solNow.monthly - solC.monthly) : 0;
@@ -182,6 +209,13 @@ EN_PAGES = [
             text: '<strong>High Monthly Spend:</strong> If part of your workload is offline (evals, summaries, ETL), Async Batch API cuts costs by a flat 50%.',
             ctaLabel: 'Preview Batch 50% OFF',
             onCtaClick: function(){ document.getElementById('ai-batch').checked = true; run(); }
+          });
+        } else if (useJan2027 && r.flash2027Impact) {
+          UtilGuide.setNextAction('ai-next', {
+            tone: 'warn',
+            text: '<strong>Jan 1, 2027 Hike Simulated:</strong> Gemini 3.8 Flash jumps by <strong>+' + fmtUSD(r.flash2027Impact.deltaMonthly) + '/mo</strong> (+' + fmtUSD(r.flash2027Impact.deltaAnnual) + '/yr). Compare DeepSeek V4.1-Flash or boost prompt caching to offset the 2× step-up.',
+            ctaLabel: 'Read Optimization Guide →',
+            ctaHref: '/guides/llm-api-pricing-and-optimization'
           });
         } else {
           UtilGuide.setNextAction('ai-next', {
@@ -212,11 +246,16 @@ EN_PAGES = [
         getSummary: function(){
           if (!lastState) return '';
           var s = lastState, r = s.r;
+          var flashRow = r.breakdown.find(function(x){ return x.id === 'gemini-3.8-flash'; });
+          var flashLine = (s.useJan2027 && flashRow && r.flash2027Impact)
+            ? ('\\n- Gemini 3.8 Flash (Jan 1, 2027 2x): ' + fmtUSD(flashRow.monthly) + '/mo (' + fmtUSD(flashRow.annual) + '/yr, +' + fmtUSD(r.flash2027Impact.deltaMonthly) + '/mo vs Dec 2026)')
+            : '';
           var customLine = r.custom ? ('\\n- ' + r.custom.name + ': ' + fmtUSD(r.custom.monthly) + '/mo (' + fmtUSD(r.custom.annual) + '/yr)') : '';
-          return '[UtilKey Dec 2026 LLM API Cost Estimate]\\n' +
-            'Workload: ' + s.req.toLocaleString('en-US') + ' req/day, ' + s.inTok + ' in / ' + s.outTok + ' out tokens, ' + s.cache + '% cache' + (s.useBatch ? ', Batch API 50% OFF' : '') + '\\n' +
+          var headerTag = s.useJan2027 ? '[UtilKey Jan 2027 Projected LLM API Cost Estimate]' : '[UtilKey Dec 2026 LLM API Cost Estimate]';
+          return headerTag + '\\n' +
+            'Workload: ' + s.req.toLocaleString('en-US') + ' req/day, ' + s.inTok + ' in / ' + s.outTok + ' out tokens, ' + s.cache + '% cache' + (s.useBatch ? ', Batch API 50% OFF' : '') + (s.useJan2027 ? ', Gemini 3.8 Flash Jan 2027 2x' : '') + '\\n' +
             '- Lowest (' + r.cheapest.name + '): ' + fmtUSD(r.cheapest.monthly) + '/mo (' + fmtUSD(r.cheapest.annual) + '/yr)\\n' +
-            '- Max Reasoning (' + r.frontier.name + '): ' + fmtUSD(r.frontier.monthly) + '/mo (' + fmtUSD(r.frontier.annual) + '/yr)' + customLine;
+            '- Max Reasoning (' + r.frontier.name + '): ' + fmtUSD(r.frontier.monthly) + '/mo (' + fmtUSD(r.frontier.annual) + '/yr)' + flashLine + customLine;
         }
       });
       run();

@@ -6,7 +6,17 @@ const LLM_MODELS = [
   { id: "claude-haiku-5.5", name: "Claude Haiku 5.5", provider: "Anthropic", inputPer1M: 0.10, cachedInPer1M: 0.01, outputPer1M: 0.50, color: "#F59E0B", tier: "Ultra-Budget" },
   { id: "deepseek-v4.1-offpeak", name: "DeepSeek V4.1-Flash (Off-Peak)", provider: "DeepSeek", inputPer1M: 0.15, cachedInPer1M: 0.003, outputPer1M: 0.60, color: "#6366F1", tier: "Budget" },
   { id: "deepseek-v4.1-peak", name: "DeepSeek V4.1-Flash (Peak)", provider: "DeepSeek", inputPer1M: 0.30, cachedInPer1M: 0.03, outputPer1M: 1.20, color: "#4F46E5", tier: "Budget" },
-  { id: "gemini-3.8-flash", name: "Gemini 3.8 Flash", provider: "Google", inputPer1M: 0.75, cachedInPer1M: 0.075, outputPer1M: 3.75, color: "#3B82F6", tier: "Fast Workhorse" },
+  {
+    id: "gemini-3.8-flash",
+    name: "Gemini 3.8 Flash",
+    provider: "Google",
+    inputPer1M: 0.75,
+    cachedInPer1M: 0.075,
+    outputPer1M: 3.75,
+    jan2027: { inputPer1M: 1.50, cachedInPer1M: 0.15, outputPer1M: 7.50 },
+    color: "#3B82F6",
+    tier: "Fast Workhorse"
+  },
   { id: "gpt-6.2-sol", name: "GPT-6.2 Sol", provider: "OpenAI", inputPer1M: 2.00, cachedInPer1M: 0.10, outputPer1M: 10.00, color: "#0F172A", tier: "Flagship" },
   { id: "claude-sonnet-5.5", name: "Claude Sonnet 5.5", provider: "Anthropic", inputPer1M: 2.00, cachedInPer1M: 0.20, outputPer1M: 10.00, color: "#D97706", tier: "Flagship" },
   { id: "gemini-4-carbon", name: "Gemini 4 Carbon", provider: "Google", inputPer1M: 4.00, cachedInPer1M: 0.20, outputPer1M: 20.00, color: "#2563EB", tier: "Frontier" },
@@ -20,36 +30,58 @@ function fmtUSD(n) {
   return "$" + num.toFixed(2);
 }
 
-// 1. LLM API Monthly Cost Calculator (with Prompt Caching, Batch API 50% OFF, and Custom Model)
-function calcAiApiCost(dailyRequests, avgInputTokens, avgOutputTokens, cacheHitPct, useBatchApi, customModel) {
+// 1. LLM API Monthly Cost Calculator (with Prompt Caching, Batch API 50% OFF, Jan 1 2027 Gemini Hike Toggle, and Custom Model)
+function calcAiApiCost(dailyRequests, avgInputTokens, avgOutputTokens, cacheHitPct, useBatchApi, customModel, useJan2027Rates) {
   const reqMonth = Math.max(0, dailyRequests) * 30;
   const totalInM = (reqMonth * Math.max(0, avgInputTokens)) / 1e6;
   const totalOutM = (reqMonth * Math.max(0, avgOutputTokens)) / 1e6;
   const cacheRate = Math.min(90, Math.max(0, cacheHitPct)) / 100;
   const batchFactor = useBatchApi ? 0.5 : 1.0;
+  const apply2027 = !!useJan2027Rates;
+
+  function calcMonthlyForRates(inputPer1M, cachedInPer1M, outputPer1M) {
+    const cachedRate = (typeof cachedInPer1M === "number") ? cachedInPer1M : (inputPer1M * 0.25);
+    const inputCost = (totalInM * (1 - cacheRate) * inputPer1M + totalInM * cacheRate * cachedRate) * batchFactor;
+    const outputCost = totalOutM * outputPer1M * batchFactor;
+    return { cachedRate: cachedRate, inputCost: inputCost, outputCost: outputCost, monthly: inputCost + outputCost };
+  }
 
   function calcModel(m) {
-    const cachedRate = (typeof m.cachedInPer1M === "number") ? m.cachedInPer1M : (m.inputPer1M * 0.25);
-    const inputCost = (totalInM * (1 - cacheRate) * m.inputPer1M + totalInM * cacheRate * cachedRate) * batchFactor;
-    const outputCost = totalOutM * m.outputPer1M * batchFactor;
-    const monthly = inputCost + outputCost;
+    const rateChanged = !!(apply2027 && m.jan2027);
+    const active = rateChanged ? m.jan2027 : m;
+    const calc = calcMonthlyForRates(active.inputPer1M, active.cachedInPer1M, active.outputPer1M);
     return {
       id: m.id,
       name: m.name,
       provider: m.provider,
       tier: m.tier || "Custom",
-      inputPer1M: m.inputPer1M,
-      cachedInPer1M: cachedRate,
-      outputPer1M: m.outputPer1M,
+      inputPer1M: active.inputPer1M,
+      cachedInPer1M: calc.cachedRate,
+      outputPer1M: active.outputPer1M,
       color: m.color,
-      inputCost: inputCost,
-      outputCost: outputCost,
-      monthly: monthly,
-      annual: monthly * 12
+      rateChanged: rateChanged,
+      inputCost: calc.inputCost,
+      outputCost: calc.outputCost,
+      monthly: calc.monthly,
+      annual: calc.monthly * 12
     };
   }
 
   const breakdown = LLM_MODELS.map(calcModel);
+
+  const flashDef = LLM_MODELS.find(function (m) { return m.id === "gemini-3.8-flash"; });
+  let flash2027Impact = null;
+  if (flashDef && flashDef.jan2027) {
+    const decCalc = calcMonthlyForRates(flashDef.inputPer1M, flashDef.cachedInPer1M, flashDef.outputPer1M);
+    const janCalc = calcMonthlyForRates(flashDef.jan2027.inputPer1M, flashDef.jan2027.cachedInPer1M, flashDef.jan2027.outputPer1M);
+    const deltaMonthly = Math.max(0, janCalc.monthly - decCalc.monthly);
+    flash2027Impact = {
+      currentMonthly: decCalc.monthly,
+      post2027Monthly: janCalc.monthly,
+      deltaMonthly: deltaMonthly,
+      deltaAnnual: deltaMonthly * 12
+    };
+  }
 
   let custom = null;
   if (customModel && (Number(customModel.inputPer1M) > 0 || Number(customModel.outputPer1M) > 0)) {
@@ -74,6 +106,8 @@ function calcAiApiCost(dailyRequests, avgInputTokens, avgOutputTokens, cacheHitP
     totalInM: totalInM,
     totalOutM: totalOutM,
     useBatchApi: !!useBatchApi,
+    useJan2027Rates: apply2027,
+    flash2027Impact: flash2027Impact,
     breakdown: breakdown,
     custom: custom,
     cheapest: cheapest,

@@ -26,7 +26,7 @@
 - [주택 청약 가점 계산기 (84점 만점 · 배우자 통장 합산)](https://utilkey.com/kr/housing-subscription-score): 무주택기간(32점), 부양가족 수(35점), 청약통장 가입기간(17점)과 배우자 통장 합산 최대 3점 보너스를 즉시 계산합니다.
 
 ## Global AI, SaaS & US Finance Calculators (/en/)
-- [LLM & AI API Token Cost Calculator](https://utilkey.com/en/ai-api-cost-calculator): Compare Dec 2026 monthly & annual API spend across GPT-6.2, Claude 5.5, Gemini 4, DeepSeek V4.1, and custom models with caching & 50% Batch discounts.
+- [LLM & AI API Token Cost Calculator](https://utilkey.com/en/ai-api-cost-calculator): Compare Dec 2026 & Jan 1, 2027 (Gemini 3.8 Flash 2x hike) API spend across GPT-6.2, Claude 5.5, Gemini 4, DeepSeek V4.1, and custom models with caching & 50% Batch discounts.
 - [YouTube, Newsletter & Creator Net Revenue Calculator](https://utilkey.com/en/creator-revenue-calculator): Blend ad RPM, paid subscriptions (after platform & Stripe fees), and sponsorships to project real take-home income.
 - [US Freelance Hourly Rate & Tax Calculator](https://utilkey.com/en/freelance-rate-calculator): Reverse-engineer the exact hourly and day rate needed to hit your target take-home income after US self-employment taxes and non-billable time.
 - [SaaS MRR, Churn Ceiling & LTV:CAC Simulator](https://utilkey.com/en/saas-mrr-churn-calculator): Forecast 24-month MRR growth, discover your churn ceiling, and calculate LTV, CAC payback months, and annual NRR.

@@ -537,7 +537,7 @@ def main():
                 + build_related_html(KR_PAGES, p["path"], "함께 쓰면 좋은 한국 세무·금융 계산기"),
                 active_nav="kr",
                 lang="ko",
-                extra_head='\n  <script src="/assets/kr-calc.js?v=20261216"></script>\n  <script src="/assets/charts.js?v=20261216"></script>',
+                extra_head='\n  <script src="/assets/kr-calc.js?v=20261216c"></script>\n  <script src="/assets/charts.js?v=20261216"></script>',
                 extra_scripts=p["script"],
                 json_ld=tool_graph_schema(p["card_title"], p["desc"], url, "FinanceApplication", "한국 세무·급여", "/kr/", p["faqs"]),
             )
@@ -555,7 +555,7 @@ def main():
                 + build_related_html(EN_PAGES, p["path"], "Related Global Calculators"),
                 active_nav="en",
                 lang="en",
-                extra_head='\n  <script src="/assets/en-calc.js?v=20261216"></script>\n  <script src="/assets/charts.js?v=20261216"></script>',
+                extra_head='\n  <script src="/assets/en-calc.js?v=20261216c"></script>\n  <script src="/assets/charts.js?v=20261216"></script>',
                 extra_scripts=p["script"],
                 json_ld=tool_graph_schema(p["card_title"], p["desc"], url, "FinanceApplication", "Global AI & SaaS", "/en/", p["faqs"]),
             )

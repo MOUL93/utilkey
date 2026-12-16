@@ -540,7 +540,9 @@ KR_PAGES = [
           run();
         });
       });
-      ['mw-hours','mw-hourly','mw-ins'].forEach(function(id){
+      var mwIds = ['mw-hours','mw-hourly','mw-ins'];
+      UtilShare.hydrate(mwIds);
+      mwIds.forEach(function(id){
         document.getElementById(id).addEventListener('input', run);
         document.getElementById(id).addEventListener('change', run);
       });
@@ -1225,10 +1227,10 @@ KR_PAGES = [
             <span class="cluster-title">3.3% 프리랜서 종소세 환급 예측기 →</span>
             <span class="cluster-sub">부가세 외에 5월 종합소득세 세 부담까지 미리 확인</span>
           </a>
-          <a href="/tools/invoice-generator" class="cluster-link">
-            <span class="cluster-kicker">1인 사업자 실무</span>
-            <span class="cluster-title">무료 견적서·거래명세서 PDF 발급기 →</span>
-            <span class="cluster-sub">부가세 10%·면세 자동 합산 A4 문서 즉시 생성</span>
+          <a href="/kr/side-job-health-insurance" class="cluster-link">
+            <span class="cluster-kicker">건강보험료 방어</span>
+            <span class="cluster-title">직장인 부업·보수외소득 건보료 계산기 →</span>
+            <span class="cluster-sub">개인사업자 순이익 연 2,000만 원 초과 시 추가 건보료 계산</span>
           </a>
         </div>
       </div>
@@ -1893,7 +1895,9 @@ KR_PAGES = [
           run();
         });
       });
-      ['sn-sal','sn-nontax','sn-dep'].forEach(function(id){
+      var snIds = ['sn-sal','sn-nontax','sn-dep'];
+      UtilShare.hydrate(snIds);
+      snIds.forEach(function(id){
         document.getElementById(id).addEventListener('input', run);
         document.getElementById(id).addEventListener('change', run);
       });
@@ -1982,7 +1986,9 @@ KR_PAGES = [
           { label: '중개보수(VAT)', value: r.brokerageWithVat/10000, display: Math.round(r.brokerageWithVat/10000)+'만', color: '#0052FF' }
         ], { ariaLabel: '부동산 취득 부대비용 구성' });
       }
-      ['aq-price','aq-cnt','aq-area','aq-first','aq-reg'].forEach(function(id){
+      var aqIds = ['aq-price','aq-cnt','aq-area','aq-first','aq-reg'];
+      UtilShare.hydrate(aqIds);
+      aqIds.forEach(function(id){
         document.getElementById(id).addEventListener('input', run);
         document.getElementById(id).addEventListener('change', run);
       });

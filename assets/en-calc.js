@@ -1,7 +1,7 @@
-// UtilKey Global English Calculators: AI API Cost, Creator Revenue, US Freelance Rate
+// UtilKey Global FinOps Calculators: AI API Cost & SaaS MRR/Churn (SSOT: data/rates.json -> /assets/rates.js)
 
-// Verified Dec 2026 standard API pricing (USD per 1M tokens)
-const LLM_MODELS = [
+const _UK_EN_RATES = (typeof globalThis !== "undefined" && globalThis.UTILKEY_RATES) || null;
+const LLM_MODELS = (_UK_EN_RATES && _UK_EN_RATES.llmModels) ? _UK_EN_RATES.llmModels : [
   { id: "gpt-6-luna", name: "GPT-6 Luna", provider: "OpenAI", inputPer1M: 0.10, cachedInPer1M: 0.01, outputPer1M: 0.50, color: "#10B981", tier: "Ultra-Budget" },
   { id: "claude-haiku-5.5", name: "Claude Haiku 5.5", provider: "Anthropic", inputPer1M: 0.10, cachedInPer1M: 0.01, outputPer1M: 0.50, color: "#F59E0B", tier: "Ultra-Budget" },
   { id: "deepseek-v4.1-offpeak", name: "DeepSeek V4.1-Flash (Off-Peak)", provider: "DeepSeek", inputPer1M: 0.15, cachedInPer1M: 0.003, outputPer1M: 0.60, color: "#6366F1", tier: "Budget" },

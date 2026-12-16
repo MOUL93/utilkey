@@ -1,10 +1,7 @@
 // UtilKey Global Config & UI Helpers
 window.UTILKEY_CONFIG = {
   SITE_NAME: "UtilKey",
-  SITE_URL: "https://utilkey.com",
-  ADSENSE_CLIENT_ID: "ca-pub-2578674255294079",
-  ADSENSE_SLOT_TOP: "",
-  ADSENSE_SLOT_MID: ""
+  SITE_URL: "https://utilkey.com"
 };
 
 (function () {
@@ -93,22 +90,7 @@ window.UTILKEY_CONFIG = {
       window.addEventListener("offline", updateOnlineBadge);
     }
 
-    // Optional manual ad slots (script tag is already statically placed in <head>)
-    var cfg = window.UTILKEY_CONFIG;
-    if (cfg.ADSENSE_CLIENT_ID) {
-      document.querySelectorAll(".uk-ad-slot").forEach(function (box) {
-        var slotId = box.dataset.slotType === "mid" ? cfg.ADSENSE_SLOT_MID : cfg.ADSENSE_SLOT_TOP;
-        if (!slotId) return;
-        box.classList.add("is-active");
-        box.innerHTML =
-          '<ins class="adsbygoogle" style="display:block" data-ad-client="' +
-          cfg.ADSENSE_CLIENT_ID +
-          '" data-ad-slot="' +
-          slotId +
-          '" data-ad-format="auto" data-full-width-responsive="true"></ins>';
-        try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
-      });
-    }
+    // Manual AdSense slots are conditionally rendered at build time in scripts/build.py
   });
 })();
 

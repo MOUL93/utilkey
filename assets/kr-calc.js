@@ -1,51 +1,56 @@
-// UtilKey Korean Finance, Tax & Wage Engine (2026 & 2027 Statutory Constants)
-const KR_RATES = {
+// UtilKey Korean Finance, Tax & Wage Engine (SSOT: data/rates.json -> /assets/rates.js)
+const _UK_RATES = (typeof globalThis !== "undefined" && globalThis.UTILKEY_RATES) || null;
+const KR_RATES = (_UK_RATES && _UK_RATES.krRates) ? _UK_RATES.krRates : {
   2026: {
     year: 2026,
     minHourly: 10320,
     nhisRate: 0.0719,
     nhisEmpRate: 0.03595,
-    ltcOfNhis: 0.1314,          // 2026: 13.14% of NHIS (0.9448% of income)
-    pensionEmpRate: 0.0475,     // 2026: 9.5% total -> 4.75% employee share
-    pensionCap: 6590000,        // 2026.07~2027.06 standard monthly income cap
-    pensionFloor: 410000,       // 2026.07~2027.06 standard monthly income floor
+    ltcOfNhis: 0.1314,
+    pensionEmpRate: 0.0475,
+    pensionCap: 6590000,
+    pensionFloor: 410000,
     empInsEmpRate: 0.009,
     extraIncomeThreshold: 20000000,
     finIncomeThreshold: 10000000,
     extraNhisMaxMonthly: 4591740,
     unempDailyMax: 68100,
-    unempDailyMin8h: 66048,     // 10320 * 0.8 * 8
+    unempDailyMin8h: 66048,
     earlyReempMonthlyCap: 3000000
   },
   2027: {
     year: 2027,
-    minHourly: 10700,           // 2027 statutory minimum wage (+3.7%)
-    nhisRate: 0.0719,           // 2027 frozen at 7.19%
+    minHourly: 10700,
+    nhisRate: 0.0719,
     nhisEmpRate: 0.03595,
-    ltcOfNhis: 0.1390,          // 2027: 13.90% of NHIS (0.9994% of income)
-    pensionEmpRate: 0.05,       // 2027: 10.0% total -> 5.0% employee share
-    pensionCap: 6590000,        // 2026.07~2027.06 standard monthly income cap
-    pensionFloor: 410000,       // 2026.07~2027.06 standard monthly income floor
+    ltcOfNhis: 0.1390,
+    pensionEmpRate: 0.05,
+    pensionCap: 6590000,
+    pensionFloor: 410000,
     empInsEmpRate: 0.009,
     extraIncomeThreshold: 20000000,
     finIncomeThreshold: 10000000,
     extraNhisMaxMonthly: 4591740,
-    unempDailyMax: 68480,       // Floor >= cap alignment when min exceeds prior cap
-    unempDailyMin8h: 68480,     // 10700 * 0.8 * 8
+    unempDailyMax: 68480,
+    unempDailyMin8h: 68480,
     earlyReempMonthlyCap: 3000000
   }
 };
 
-const KR_INCOME_BRACKETS = [
-  { limit: 14000000, rate: 0.06, deduction: 0 },
-  { limit: 50000000, rate: 0.15, deduction: 1260000 },
-  { limit: 88000000, rate: 0.24, deduction: 5760000 },
-  { limit: 150000000, rate: 0.35, deduction: 15440000 },
-  { limit: 300000000, rate: 0.38, deduction: 19940000 },
-  { limit: 500000000, rate: 0.40, deduction: 25940000 },
-  { limit: 1000000000, rate: 0.42, deduction: 35940000 },
-  { limit: Infinity, rate: 0.45, deduction: 65940000 }
-];
+const KR_INCOME_BRACKETS = (_UK_RATES && _UK_RATES.krIncomeBrackets)
+  ? _UK_RATES.krIncomeBrackets.map(function (b) {
+      return { limit: b.limit == null ? Infinity : b.limit, rate: b.rate, deduction: b.deduction };
+    })
+  : [
+      { limit: 14000000, rate: 0.06, deduction: 0 },
+      { limit: 50000000, rate: 0.15, deduction: 1260000 },
+      { limit: 88000000, rate: 0.24, deduction: 5760000 },
+      { limit: 150000000, rate: 0.35, deduction: 15440000 },
+      { limit: 300000000, rate: 0.38, deduction: 19940000 },
+      { limit: 500000000, rate: 0.40, deduction: 25940000 },
+      { limit: 1000000000, rate: 0.42, deduction: 35940000 },
+      { limit: Infinity, rate: 0.45, deduction: 65940000 }
+    ];
 
 const UNEMP_DAYS_TABLE = {
   under50: { lt1: 120, y1_3: 150, y3_5: 180, y5_10: 210, gte10: 240 },

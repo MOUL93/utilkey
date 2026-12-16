@@ -829,7 +829,59 @@ tr:last-child td { border-bottom: none; }
 .footer-links a:hover { color: var(--ink); }
 .hidden { display: none !important; }
 
-/* 3-Column Symmetric Suite Grid (Clean Silo Home) */
+/* 2-Column Symmetric Suite Grid (Focused KR Tax + EN FinOps Hub) */
+.suites-grid-2 {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: 1fr;
+  margin-bottom: 28px;
+}
+@media (min-width: 720px) {
+  .suites-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Self-Serve Affiliate Contextual Panel (Step B only) */
+.uk-partner-box {
+  background: #F8FAFC;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin: 20px 0;
+}
+.uk-partner-head {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #475569;
+  margin-bottom: 10px;
+}
+.uk-partner-grid {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 680px) {
+  .uk-partner-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.uk-partner-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  text-decoration: none;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.uk-partner-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+.uk-partner-card strong { font-size: 14px; color: var(--ink); }
+.uk-partner-card span { font-size: 12.5px; color: var(--ink-muted); line-height: 1.5; }
+.uk-partner-card em { font-style: normal; font-size: 12.5px; font-weight: 700; color: var(--accent); margin-top: 4px; }
+.uk-disclosure { font-size: 11.5px; color: #64748B; margin: 10px 0 0; line-height: 1.5; }
+
+/* 3-Column Symmetric Suite Grid (Legacy helper) */
 .suites-grid-3 {
   display: grid;
   gap: 14px;
@@ -1128,6 +1180,7 @@ html.is-embed .breadcrumb,
 html.is-embed .article,
 html.is-embed .cluster-strip,
 html.is-embed .uk-ad-slot,
+html.is-embed .uk-partner-box,
 html.is-embed .section-head,
 html.is-embed .section-head + .grid-3 { display: none !important; }
 html.is-embed .container { padding: 16px 14px 20px; max-width: 100%; }

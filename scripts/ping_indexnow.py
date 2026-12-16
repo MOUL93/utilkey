@@ -10,7 +10,10 @@ KEY = "e8b4f7c2a9d14e6b8f0a3c5d7e2f1a9c"
 HOST = "utilkey.com"
 KEY_LOCATION = f"https://{HOST}/{KEY}.txt"
 
-sm = open(os.path.join(ROOT, "sitemap.xml"), encoding="utf-8").read()
+sm_path = os.path.join(ROOT, "dist", "sitemap.xml")
+if not os.path.exists(sm_path):
+    sm_path = os.path.join(ROOT, "sitemap.xml")
+sm = open(sm_path, encoding="utf-8").read()
 urls = re.findall(r"<loc>(.*?)</loc>", sm)
 payload = {
     "host": HOST,

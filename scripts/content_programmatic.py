@@ -1,23 +1,54 @@
-"""Programmatic 2026-2027 High-Intent Long-Tail SEO Pages (32 Data-Rich Unique Landing Pages).
-Every number is calculated with the exact statutory formulas mirrored from assets/kr-calc.js.
+"""Programmatic 2026-2027 High-Intent Long-Tail SEO Pages (32 Data-Rich Landing Pages).
+Every number is calculated from data/rates.json (SSOT) mirrored in assets/kr-calc.js.
 """
+import json
 import math
+import os
+
+_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+with open(os.path.join(_ROOT, "data", "rates.json"), encoding="utf-8") as _f:
+    _RATES_JSON = json.load(_f)
 
 KR_RATES = {
-    2026: {"min_hourly": 10320, "nhis": 0.0719, "nhis_emp": 0.03595, "ltc": 0.1314, "pension": 0.0475, "pension_cap": 6590000, "pension_floor": 410000, "emp_ins": 0.009},
-    2027: {"min_hourly": 10700, "nhis": 0.0719, "nhis_emp": 0.03595, "ltc": 0.1390, "pension": 0.05, "pension_cap": 6590000, "pension_floor": 410000, "emp_ins": 0.009},
+    int(yr): {
+        "min_hourly": d["minHourly"],
+        "nhis": d["nhisRate"],
+        "nhis_emp": d["nhisEmpRate"],
+        "ltc": d["ltcOfNhis"],
+        "pension": d["pensionEmpRate"],
+        "pension_cap": d["pensionCap"],
+        "pension_floor": d["pensionFloor"],
+        "emp_ins": d["empInsEmpRate"],
+    }
+    for yr, d in _RATES_JSON["krRates"].items()
 }
 
 INCOME_BRACKETS = [
-    (14000000, 0.06, 0),
-    (50000000, 0.15, 1260000),
-    (88000000, 0.24, 5760000),
-    (150000000, 0.35, 15440000),
-    (300000000, 0.38, 19940000),
-    (500000000, 0.40, 25940000),
-    (1000000000, 0.42, 35940000),
-    (float("inf"), 0.45, 65940000),
+    (float("inf") if b["limit"] is None else b["limit"], b["rate"], b["deduction"])
+    for b in _RATES_JSON["krIncomeBrackets"]
 ]
+
+FLAGSHIP_PSEO_PATHS = {
+    "kr/salary/5000.html",
+    "kr/minimum-wage/40h.html",
+    "kr/stress-dsr/8000.html",
+    "kr/acquisition-tax/8eok.html",
+    "kr/side-job-nhis/3000.html",
+    "kr/severance/10000.html",
+}
+
+
+def _embed_widget_box(title, subtitle, embed_url, full_url, cta_label, height=620):
+    return f"""    <div class="panel pcalc-embed-box" style="margin-bottom:18px;">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;">
+        <div>
+          <strong style="font-size:15px;color:#111315;">{title}</strong>
+          <p style="margin:4px 0 0;font-size:13px;color:#6B7280;">{subtitle}</p>
+        </div>
+        <a href="{full_url}" class="btn btn-secondary btn-sm">{cta_label}</a>
+      </div>
+      <iframe src="{embed_url}" class="pcalc-frame" style="width:100%;height:{height}px;border:1px solid #E5E7EB;border-radius:10px;background:#fff;" loading="lazy" title="{title}"></iframe>
+    </div>"""
 
 
 def js_round(x):
@@ -287,6 +318,8 @@ def build_programmatic_pages():
         )
         pages.append({
             "path": f"kr/salary/{sal}.html",
+            "flagship": f"kr/salary/{sal}.html" in FLAGSHIP_PSEO_PATHS,
+            "affiliate_key": "kr_tax",
             "section": "kr",
             "tag": "2027 연봉 실수령",
             "tag_cls": "tag-amber",
@@ -304,15 +337,14 @@ def build_programmatic_pages():
       <div class="kpi"><div class="kpi-label">월 총 공제액 (세금+4대보험)</div><div class="kpi-num c-rose">-{fmt_krw(r27['total_ded'])}</div><div class="kpi-sub">실효 공제율 {r27['eff_pct']:.1f}% · 세율구간 {r27['marginal_pct']}%</div></div>
       <div class="kpi"><div class="kpi-label">연간 세후 실수령 합계</div><div class="kpi-num c-emerald">{fmt_man(r27['annual_net'])}</div><div class="kpi-sub">세전 월급 {fmt_krw(r27['monthly_gross'])}</div></div>
     </div>
-    <div class="panel" style="margin-bottom:18px;">
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
-        <div>
-          <strong style="font-size:15px;color:#111315;">내 비과세 수당·부양가족 조건으로 직접 시뮬레이션하기</strong>
-          <p style="margin:4px 0 0;font-size:13px;color:#6B7280;">식대 외 차량유지비·육아수당·연봉 미세 조정이 필요하다면 인터랙티브 연봉 계산기에서 1초 만에 계산하세요.</p>
-        </div>
-        <a href="/kr/salary-net-pay" class="btn btn-primary">연봉 {label} 직접 조정하기 →</a>
-      </div>
-    </div>
+    {_embed_widget_box(
+        f"연봉 {label} 조건 직접 조정 시뮬레이터",
+        "비과세 식대·부양가족·연도(2026/2027)를 바로 바꿔 실시간 실수령액을 확인하세요.",
+        f"/kr/salary-net-pay?embed=1&sn-sal={sal}&sn-nontax=20&sn-dep=1",
+        f"/kr/salary-net-pay?sn-sal={sal}&sn-nontax=20&sn-dep=1",
+        f"전체 화면으로 열기 →",
+        height=600,
+    )}
     <article class="article" style="margin-top:0;">
       <h2>2027년 연봉 {label} 항목별 공제 내역 (2026년 vs 2027년)</h2>
       <div class="table-wrap">
@@ -378,6 +410,8 @@ def build_programmatic_pages():
         )
         pages.append({
             "path": f"kr/minimum-wage/{hrs}h.html",
+            "flagship": f"kr/minimum-wage/{hrs}h.html" in FLAGSHIP_PSEO_PATHS,
+            "affiliate_key": "kr_tax",
             "section": "kr",
             "tag": "2027 최저임금",
             "tag_cls": "tag-blue",
@@ -395,12 +429,14 @@ def build_programmatic_pages():
       <div class="kpi"><div class="kpi-label">4대보험 공제 후 실수령액</div><div class="kpi-num c-emerald">{fmt_krw(m27['mo_net'])}</div><div class="kpi-sub">공제액 -{fmt_krw(m27['ded'])}</div></div>
       <div class="kpi"><div class="kpi-label">월 주휴수당 포함 금액</div><div class="kpi-num c-indigo">{fmt_krw(m27['hol_mo'])}</div><div class="kpi-sub">3.3% 공제 시 {fmt_krw(m27['net_33'])}</div></div>
     </div>
-    <div class="panel" style="margin-bottom:18px;">
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
-        <div><strong style="font-size:15px;color:#111315;">시급이 최저시급보다 높거나 근무시간이 다른가요?</strong><p style="margin:4px 0 0;font-size:13px;color:#6B7280;">시급과 주 근무시간을 슬라이더로 조절해 2026 vs 2027 실수령액을 바로 비교하세요.</p></div>
-        <a href="/kr/minimum-wage" class="btn btn-primary">최저임금 계산기 열기 →</a>
-      </div>
-    </div>
+    {_embed_widget_box(
+        f"{label} 최저임금·주휴수당 직접 조정 시뮬레이터",
+        "시급·주 근무시간·4대보험 적용 여부를 바로 바꿔 2026 vs 2027 실수령액을 비교하세요.",
+        f"/kr/minimum-wage?embed=1&mw-hours={hrs}&mw-hourly=0&mw-ins=yes",
+        f"/kr/minimum-wage?mw-hours={hrs}&mw-hourly=0&mw-ins=yes",
+        "전체 화면으로 열기 →",
+        height=600,
+    )}
     <article class="article" style="margin-top:0;">
       <h2>2026년 vs 2027년 {label} 급여 비교표</h2>
       <div class="table-wrap">
@@ -460,6 +496,8 @@ def build_programmatic_pages():
             )
         pages.append({
             "path": f"kr/stress-dsr/{inc}.html",
+            "flagship": f"kr/stress-dsr/{inc}.html" in FLAGSHIP_PSEO_PATHS,
+            "affiliate_key": "kr_realestate",
             "section": "kr",
             "tag": "스트레스 DSR 3단계",
             "tag_cls": "tag-emerald",
@@ -477,12 +515,14 @@ def build_programmatic_pages():
       <div class="kpi"><div class="kpi-label">수도권 주기형(5년) 선택 시</div><div class="kpi-num c-emerald">{fmt_man(d_m_per['with_stress'])}</div><div class="kpi-sub">변동형({fmt_man(d_m_var['with_stress'])})보다 +{fmt_man(d_m_per['with_stress'] - d_m_var['with_stress'])}</div></div>
       <div class="kpi"><div class="kpi-label">실제 월 원리금 (약정 4.2%)</div><div class="kpi-num c-indigo">{fmt_krw(d_m_mix['pmt_actual'])}</div><div class="kpi-sub">지방 혼합형은 {fmt_man(d_nm_mix['with_stress'])}</div></div>
     </div>
-    <div class="panel" style="margin-bottom:18px;">
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
-        <div><strong style="font-size:15px;color:#111315;">기존 신용대출·마통·40년 만기 조건까지 반영해 계산하기</strong><p style="margin:4px 0 0;font-size:13px;color:#6B7280;">연소득 {label}이 자동으로 채워진 스트레스 DSR 계산기에서 금리·만기·기존 부채를 바로 조정하세요.</p></div>
-        <a href="/kr/stress-dsr-loan-limit?dsr-inc={inc}&dsr-debt=0&dsr-region=metro&dsr-type=mixed_5y&dsr-rate=4.2&dsr-term=30&dsr-tier=tier1" class="btn btn-primary">연소득 {label} 직접 계산하기 →</a>
-      </div>
-    </div>
+    {_embed_widget_box(
+        f"연소득 {label} 스트레스 DSR 직접 조정 시뮬레이터",
+        "기존 신용대출·마통·만기(30/40년)·금리유형을 바로 바꿔 최대 주담대 한도를 확인하세요.",
+        f"/kr/stress-dsr-loan-limit?embed=1&dsr-inc={inc}&dsr-debt=0&dsr-region=metro&dsr-type=mixed_5y&dsr-rate=4.2&dsr-term=30&dsr-tier=tier1",
+        f"/kr/stress-dsr-loan-limit?dsr-inc={inc}&dsr-debt=0&dsr-region=metro&dsr-type=mixed_5y&dsr-rate=4.2&dsr-term=30&dsr-tier=tier1",
+        "전체 화면으로 열기 →",
+        height=680,
+    )}
     <article class="article" style="margin-top:0;">
       <h2>연소득 {label} 지역 × 금리유형별 스트레스 DSR 최대 한도 매트릭스</h2>
       <div class="table-wrap">
@@ -537,6 +577,8 @@ def build_programmatic_pages():
         )
         pages.append({
             "path": f"kr/acquisition-tax/{slug}.html",
+            "flagship": f"kr/acquisition-tax/{slug}.html" in FLAGSHIP_PSEO_PATHS,
+            "affiliate_key": "kr_realestate",
             "section": "kr",
             "tag": "부동산 취득세",
             "tag_cls": "tag-rose",
@@ -554,12 +596,14 @@ def build_programmatic_pages():
       <div class="kpi"><div class="kpi-label">생애최초 200만 감면 시</div><div class="kpi-num c-emerald">{fmt_krw(a1_fh['tot_tax'])}</div><div class="kpi-sub">취득세 -{fmt_krw(a1_fh['relief'])} 절감</div></div>
       <div class="kpi"><div class="kpi-label">복비 포함 잔금일 총비용</div><div class="kpi-num c-rose">{fmt_krw(a1['total_cash'])}</div><div class="kpi-sub">중개보수 {fmt_krw(a1['broker_vat'])} ({a1['broker_pct']}%+VAT)</div></div>
     </div>
-    <div class="panel" style="margin-bottom:18px;">
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
-        <div><strong style="font-size:15px;color:#111315;">정확한 계약가·다주택·조정대상지역 조건으로 계산하기</strong><p style="margin:4px 0 0;font-size:13px;color:#6B7280;">인터랙티브 취득세 계산기에서 1,000만 원 단위로 세밀하게 시뮬레이션하세요.</p></div>
-        <a href="/kr/real-estate-acquisition-tax" class="btn btn-primary">취득세 계산기 열기 →</a>
-      </div>
-    </div>
+    {_embed_widget_box(
+        f"{label} 아파트 취득세·복비 직접 조정 시뮬레이터",
+        "실제 계약가·주택 수·전용 85㎡ 초과·생애최초 감면 조건을 바로 조정해 잔금일 현금을 계산하세요.",
+        f"/kr/real-estate-acquisition-tax?embed=1&aq-price={price_man}&aq-cnt=1&aq-area=no&aq-first=no&aq-reg=no",
+        f"/kr/real-estate-acquisition-tax?aq-price={price_man}&aq-cnt=1&aq-area=no&aq-first=no&aq-reg=no",
+        "전체 화면으로 열기 →",
+        height=640,
+    )}
     <article class="article" style="margin-top:0;">
       <h2>{label} 아파트 조건별 취득세 + 중개보수 비교표</h2>
       <div class="table-wrap">
@@ -598,6 +642,8 @@ def build_programmatic_pages():
         )
         pages.append({
             "path": f"kr/side-job-nhis/{side}.html",
+            "flagship": f"kr/side-job-nhis/{side}.html" in FLAGSHIP_PSEO_PATHS,
+            "affiliate_key": "kr_tax",
             "section": "kr",
             "tag": "직장인 부업 건보료",
             "tag_cls": "tag-blue",
@@ -615,12 +661,14 @@ def build_programmatic_pages():
       <div class="kpi"><div class="kpi-label">연간 추가 부담 합계</div><div class="kpi-num c-blue">{fmt_krw(s27['yr'])}</div><div class="kpi-sub">매년 11월~익년 10월 별도 고지</div></div>
       <div class="kpi"><div class="kpi-label">금융소득 1,200만 동시 보유 시</div><div class="kpi-num c-indigo">{fmt_krw(s27_fin['mo'])}/월</div><div class="kpi-sub">연 {fmt_krw(s27_fin['yr'])} (1천만 초과 전액 합산)</div></div>
     </div>
-    <div class="panel" style="margin-bottom:18px;">
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
-        <div><strong style="font-size:15px;color:#111315;">내 본업 급여·이자배당까지 합쳐서 계산하기</strong><p style="margin:4px 0 0;font-size:13px;color:#6B7280;">부업 순소득 {side:,}만 원이 채워진 계산기에서 금융소득과 연도를 바로 조절하세요.</p></div>
-        <a href="/kr/side-job-health-insurance?h-salary=450&h-side={side}&h-fin=0&yr=2027" class="btn btn-primary">순소득 {side:,}만 직접 조정 →</a>
-      </div>
-    </div>
+    {_embed_widget_box(
+        f"부업 순소득 {side:,}만 원 추가 건보료 직접 조정 시뮬레이터",
+        "본업 월급·부업 순소득·이자배당 금융소득을 바로 조절해 2026 vs 2027 추가 건보료를 확인하세요.",
+        f"/kr/side-job-health-insurance?embed=1&h-salary=450&h-side={side}&h-fin=0",
+        f"/kr/side-job-health-insurance?h-salary=450&h-side={side}&h-fin=0",
+        "전체 화면으로 열기 →",
+        height=640,
+    )}
     <article class="article" style="margin-top:0;">
       <h2>부업 순소득 {side:,}만 원 계산 영수증</h2>
       <div class="table-wrap">
@@ -667,6 +715,8 @@ def build_programmatic_pages():
         )
         pages.append({
             "path": f"kr/severance/{amt}.html",
+            "flagship": f"kr/severance/{amt}.html" in FLAGSHIP_PSEO_PATHS,
+            "affiliate_key": "kr_tax",
             "section": "kr",
             "tag": "퇴직금·IRP 절세",
             "tag_cls": "tag-indigo",
@@ -684,12 +734,14 @@ def build_programmatic_pages():
       <div class="kpi"><div class="kpi-label">IRP 12년 연금 시 세금</div><div class="kpi-num c-blue">{fmt_krw(base_r['irp'])}</div><div class="kpi-sub">1~10년차 30%, 11년차+ 40% 감면</div></div>
       <div class="kpi"><div class="kpi-label">IRP 절세 차액</div><div class="kpi-num c-emerald">+{fmt_krw(base_r['save'])}</div><div class="kpi-sub">과세이연 운용 복리 효과 별도</div></div>
     </div>
-    <div class="panel" style="margin-bottom:18px;">
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
-        <div><strong style="font-size:15px;color:#111315;">내 정확한 근속연수·연금 수령기간으로 계산하기</strong><p style="margin:4px 0 0;font-size:13px;color:#6B7280;">퇴직금 {label}이 자동 입력된 계산기에서 근속연수와 수령 기간을 바로 조정하세요.</p></div>
-        <a href="/kr/severance-irp-tax?sv-amt={amt}&sv-yrs={def_yrs}&sv-pyrs=12" class="btn btn-primary">퇴직금 {label} 직접 조정 →</a>
-      </div>
-    </div>
+    {_embed_widget_box(
+        f"퇴직금 {label} 일시금 vs IRP 세금 직접 조정 시뮬레이터",
+        "근속연수와 IRP 연금 수령 기간(1~20년)을 바꿔 정확한 절세 차액을 바로 계산하세요.",
+        f"/kr/severance-irp-tax?embed=1&sv-amt={amt}&sv-yrs={def_yrs}&sv-pyrs=12",
+        f"/kr/severance-irp-tax?sv-amt={amt}&sv-yrs={def_yrs}&sv-pyrs=12",
+        "전체 화면으로 열기 →",
+        height=640,
+    )}
     <article class="article" style="margin-top:0;">
       <h2>퇴직금 {label} 근속연수별 퇴직소득세 &amp; IRP 절세 비교표</h2>
       <div class="table-wrap">

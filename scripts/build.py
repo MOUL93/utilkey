@@ -101,7 +101,7 @@ AFFILIATE_GROUPS = {
                 "name": "Rewardful — Self-Serve Stripe Affiliate & Referral Tracking",
                 "desc": "Lower paid CAC by turning existing SaaS users into recurring affiliates connected directly to Stripe.",
                 "cta": "Explore Rewardful →",
-                "url": os.environ.get("UTILKEY_AFF_REWARDFUL", "https://www.rewardful.com/"),
+                "url": os.environ.get("UTILKEY_AFF_REWARDFUL", "https://www.rewardful.com/?via=48dc2b"),
             },
             {
                 "name": "Plausible Analytics — Lightweight Privacy-First SaaS Analytics",

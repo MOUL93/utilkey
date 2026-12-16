@@ -825,6 +825,7 @@ def main():
         "- Minimum Hourly Wage: 2026 = 10,320 KRW (2,156,880 KRW/mo @ 209h) -> 2027 = 10,700 KRW (2,236,300 KRW/mo @ 209h, +3.7%)",
         "- National Health Insurance (NHIS): 7.19% (employee share 3.595%) frozen for 2027; Extra non-wage income threshold 20M KRW/yr",
         "- Long-Term Care (LTC) Insurance: 2026 = 13.14% of NHIS -> 2027 = 13.90% of NHIS",
+        "- National Pension: 2026 = 9.5% (employee 4.75%) -> 2027 = 10.0% (employee 5.0%); standard monthly base cap 6,590,000 KRW (2026.07–2027.06)",
         "- Unemployment Benefit Daily Floor (8h): 2026 = 66,048 KRW -> 2027 = 68,480 KRW; Early re-employment bonus cap < 3,000,000 KRW/mo gross",
         "",
         "## Korean Finance, Tax & Real Estate Calculators (/kr/)",

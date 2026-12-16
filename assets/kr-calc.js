@@ -6,7 +6,9 @@ const KR_RATES = {
     nhisRate: 0.0719,
     nhisEmpRate: 0.03595,
     ltcOfNhis: 0.1314,          // 2026: 13.14% of NHIS (0.9448% of income)
-    pensionEmpRate: 0.045,
+    pensionEmpRate: 0.0475,     // 2026: 9.5% total -> 4.75% employee share
+    pensionCap: 6590000,        // 2026.07~2027.06 standard monthly income cap
+    pensionFloor: 410000,       // 2026.07~2027.06 standard monthly income floor
     empInsEmpRate: 0.009,
     extraIncomeThreshold: 20000000,
     finIncomeThreshold: 10000000,
@@ -21,7 +23,9 @@ const KR_RATES = {
     nhisRate: 0.0719,           // 2027 frozen at 7.19%
     nhisEmpRate: 0.03595,
     ltcOfNhis: 0.1390,          // 2027: 13.90% of NHIS (0.9994% of income)
-    pensionEmpRate: 0.045,
+    pensionEmpRate: 0.05,       // 2027: 10.0% total -> 5.0% employee share
+    pensionCap: 6590000,        // 2026.07~2027.06 standard monthly income cap
+    pensionFloor: 410000,       // 2026.07~2027.06 standard monthly income floor
     empInsEmpRate: 0.009,
     extraIncomeThreshold: 20000000,
     finIncomeThreshold: 10000000,
@@ -417,8 +421,8 @@ function calcSalaryNetPay(annualSalaryMan, nonTaxMonthlyMan, dependents, year) {
   const nonTax = Math.min(monthlyGross, Math.max(0, nonTaxMonthlyMan) * 10000);
   const taxableMonthly = Math.max(0, monthlyGross - nonTax);
 
-  // National Pension cap ~6.17M monthly base (4.5%)
-  const pensionBase = Math.min(6170000, Math.max(390000, taxableMonthly));
+  // National Pension cap 6.59M / floor 0.41M monthly base (2026.07~2027.06; 4.75% -> 5.0%)
+  const pensionBase = Math.min(c.pensionCap, Math.max(c.pensionFloor, taxableMonthly));
   const pension = Math.round(pensionBase * c.pensionEmpRate);
   const nhis = Math.round(taxableMonthly * c.nhisEmpRate);
   const ltc = Math.round(nhis * c.ltcOfNhis);

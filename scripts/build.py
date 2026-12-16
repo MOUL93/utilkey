@@ -38,38 +38,38 @@ AFFILIATE_GROUPS = {
     "kr_tax": {
         "lang": "ko",
         "kicker": "실전 절세·업무 추천 도구",
-        "disclosure": "이 영역에는 쿠팡 파트너스 및 제휴 링크가 포함되어 있으며, 이용 시 일정액의 수수료를 제공받을 수 있습니다.",
+        "disclosure": "이 영역은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
         "items": [
             {
                 "name": "프리랜서·N잡러 절세 실무서 베스트",
                 "desc": "5월 종합소득세·간편장부·건보료 절세 실무를 한 번에 정리하는 검증된 도서 모음",
                 "cta": "도서 목록 보기 →",
-                "url": os.environ.get("UTILKEY_AFF_COUPANG_BOOK", "https://www.coupang.com/np/search?q=%ED%94%84%EB%A6%AC%EB%9E%9C%EC%84%9C+%EC%A0%88%EC%84%B8"),
+                "url": os.environ.get("UTILKEY_AFF_COUPANG_BOOK", "https://link.coupang.com/a/jwHUNWs5NB"),
             },
             {
                 "name": "홈오피스 경비처리 추천 장비",
                 "desc": "사업용 카드로 경비 처리 가능한 업무용 노트북·모니터·영수증 스캐너",
                 "cta": "추천 장비 보기 →",
-                "url": os.environ.get("UTILKEY_AFF_COUPANG_GEAR", "https://www.coupang.com/np/search?q=%EC%97%85%EB%AC%B4%EC%9A%A9+%EB%AA%A8%EB%8B%88%ED%84%B0"),
+                "url": os.environ.get("UTILKEY_AFF_COUPANG_GEAR", "https://link.coupang.com/a/jwHWfvbCZp"),
             },
         ],
     },
     "kr_realestate": {
         "lang": "ko",
         "kicker": "잔금·이사 준비 체크리스트",
-        "disclosure": "이 영역에는 제휴 링크가 포함되어 있으며, 견적 신청 또는 구매 시 일정액의 수수료를 제공받을 수 있습니다.",
+        "disclosure": "이 영역은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
         "items": [
             {
-                "name": "포장이사·입주청소 무료 견적 비교",
-                "desc": "잔금일 확정 후 최소 3곳 업체 견적을 1분 만에 비교해 이사 비용 절감",
-                "cta": "무료 견적 비교 →",
-                "url": os.environ.get("UTILKEY_AFF_KR_MOVING", "https://www.coupang.com/np/search?q=%EC%9E%85%EC%A3%BC+%EC%B2%AD%EC%86%8C+%EC%9A%A9%ED%92%88"),
+                "name": "입주·이사 청소 필수 용품 모음",
+                "desc": "잔금·이사 전 셀프 입주청소와 새집증후군 관리에 필요한 필수 용품 모음",
+                "cta": "입주청소 용품 보기 →",
+                "url": os.environ.get("UTILKEY_AFF_KR_MOVING", "https://link.coupang.com/a/jwHW2LcKke"),
             },
             {
                 "name": "부동산 계약·등기·세무 실무 도서",
                 "desc": "생애최초 취득세 감면, 셀프등기, 주담대 체크리스트 필수 참고서",
                 "cta": "관련 도서 보기 →",
-                "url": os.environ.get("UTILKEY_AFF_COUPANG_RE", "https://www.coupang.com/np/search?q=%EB%B6%80%EB%8F%99%EC%82%B0+%EC%B7%A8%EB%93%9D%EC%84%B8+%EC%85%80%ED%94%84%EB%93%B1%EA%B8%B0"),
+                "url": os.environ.get("UTILKEY_AFF_COUPANG_RE", "https://link.coupang.com/a/jwH26hnq9Y"),
             },
         ],
     },

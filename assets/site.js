@@ -126,6 +126,15 @@ window.UtilShare = (function () {
     }
   }
 
+  var _dirty = false;
+  var _lastSync = null;
+  function _markDirty() { _dirty = true; }
+  if (typeof document !== "undefined" && document.addEventListener) {
+    document.addEventListener("input", _markDirty, true);
+    document.addEventListener("change", _markDirty, true);
+    document.addEventListener("click", _markDirty, true);
+  }
+
   function hydrate(ids) {
     if (!location.search || !ids || !ids.length) return;
     var params = new URLSearchParams(location.search);
@@ -142,9 +151,14 @@ window.UtilShare = (function () {
     });
   }
 
-  function sync(ids, extra) {
-    if (!history.replaceState || !ids || !ids.length) return;
+  function sync(ids, extra, force) {
+    if (!ids || !ids.length) return;
+    _lastSync = { ids: ids, extra: extra };
+    if (!history.replaceState || (!_dirty && !force)) return;
     var params = new URLSearchParams();
+    if (location.search.indexOf("embed=1") !== -1) {
+      params.set("embed", "1");
+    }
     ids.forEach(function (id) {
       var el = document.getElementById(id);
       if (!el) return;
@@ -161,6 +175,7 @@ window.UtilShare = (function () {
     }
     var qs = params.toString();
     var nextUrl = location.pathname + (qs ? "?" + qs : "");
+    if (nextUrl === location.pathname + location.search) return;
     try { history.replaceState(null, "", nextUrl); } catch (e) {}
   }
 
@@ -170,13 +185,17 @@ window.UtilShare = (function () {
     var sumBtn = document.getElementById("uk-copy-summary");
     if (linkBtn) {
       linkBtn.addEventListener("click", function () {
+        _dirty = true;
         if (opts && opts.onBeforeCopy) opts.onBeforeCopy();
+        else if (_lastSync) sync(_lastSync.ids, _lastSync.extra, true);
         copyText(location.href, linkBtn, isEn ? "✓ Link Copied" : "✓ 조건 링크 복사됨");
       });
     }
     if (sumBtn && opts && typeof opts.getSummary === "function") {
       sumBtn.addEventListener("click", function () {
+        _dirty = true;
         if (opts.onBeforeCopy) opts.onBeforeCopy();
+        else if (_lastSync) sync(_lastSync.ids, _lastSync.extra, true);
         var body = opts.getSummary();
         var suffix = isEn ? "\nFull Calculator: " : "\n상세 계산: ";
         copyText(body + suffix + location.href, sumBtn, isEn ? "✓ Summary Copied" : "✓ 요약 텍스트 복사됨");

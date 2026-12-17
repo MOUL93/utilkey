@@ -28,6 +28,8 @@ _FLASH = _LLM_BY_ID["gemini-3.8-flash"]
 _SOL = _LLM_BY_ID["gpt-6.2-sol"]
 _LUNA = _LLM_BY_ID["gpt-6-luna"]
 _DS_OP = _LLM_BY_ID["deepseek-v4.1-offpeak"]
+_DS_PRO_OP = _LLM_BY_ID["deepseek-v4-pro-offpeak"]
+_HYDROGEN = _LLM_BY_ID["gemini-4-hydrogen"]
 
 GUIDE_PAGES = [
     {
@@ -37,15 +39,15 @@ GUIDE_PAGES = [
         "lang": "ko",
         "affiliate_key": "kr_tax",
         "published": "2026-12-15",
-        "card_title": "2027년 달라지는 최저임금·국민연금·건보료·장기요양·실업급여 핵심 총정리",
-        "card_desc": "2026년과 2027년 공식 고시 사회보험·최저시급·구직급여 하한액 변화를 단일 비교표와 경계값 실무 시나리오로 정리합니다.",
-        "title": "2027년 달라지는 최저임금·국민연금·장기요양·실업급여 핵심 총정리 | UtilKey",
-        "desc": f"2027년 최저시급 {_K27['minHourly']:,}원, 국민연금 {_PEN27_TOT:.1f}%, 건강보험료율 {_K27['nhisRate']*100:.2f}% 동결, 장기요양보험료율 {_LTC27_PCT:.2f}%, 실업급여 하한액 {_K27['unempDailyMin8h']:,}원 개편 총정리.",
+        "card_title": "2027년 달라지는 세법개정안·최저임금·국민연금·건보료·실업급여·DSR 총정리",
+        "card_desc": "2026.12.2 국회 통과 2027 세법개정안(월세 1,400만·부양가족 300만·고배당 분리과세)과 4대보험·최저임금·실업급여 역전·지방 DSR 연장까지 단일 표로 정리합니다.",
+        "title": "2027년 달라지는 세법개정안·최저임금·국민연금·실업급여·지방 DSR 총정리 | UtilKey",
+        "desc": f"2027 세법개정안(월세 세액공제 1,400만 원, 부양가족 소득요건 300만/총급여 750만, 고배당 분리과세) 및 최저시급 {_K27['minHourly']:,}원, 국민연금 {_PEN27_TOT:.1f}%, 실업급여 하한 {_K27['unempDailyMin8h']:,}원, 지방 DSR 유예 2027.06.30 연장 총정리.",
         "body": f"""    <nav class="breadcrumb"><a href="/">홈</a> / <a href="/guides/">심층 가이드</a> / <span>2027 법령 총정리</span></nav>
     <article class="article" style="margin-top:0;">
-      <div style="font-size:12px;font-weight:700;color:#0052FF;margin-bottom:8px;">2027 법령 리서치 · 업데이트 {_UPDATED}</div>
-      <h1 class="page-title">2027년 달라지는 최저임금·국민연금·건보료·장기요양·실업급여 핵심 총정리</h1>
-      <p>매년 1월은 직장인의 급여명세서 공제 항목과 1인 사업자·프리랜서의 사회보험·인건비 예산이 동시에 바뀌는 분기점입니다. 아래 표는 <code>data/rates.json</code>에 반영된 2026년·2027년 공식 고시 기준을 한눈에 비교한 핵심 매트릭스입니다.</p>
+      <div style="font-size:12px;font-weight:700;color:#0052FF;margin-bottom:8px;">2027 법령·세제 리서치 · 업데이트 {_UPDATED}</div>
+      <h1 class="page-title">2027년 달라지는 세법개정안·최저임금·국민연금·건보료·실업급여 총정리</h1>
+      <p>매년 1월은 직장인의 급여명세서 공제 항목과 연말정산 세법, 1인 사업자·프리랜서의 사회보험·인건비 예산이 동시에 바뀌는 분기점입니다. 아래 표는 <code>data/rates.json</code>에 반영된 2026년·2027년 공식 고시 기준과 <strong>2026년 12월 2일 국회 본회의를 통과한 2027년 세법개정안</strong>을 한눈에 비교한 핵심 매트릭스입니다.</p>
       <div class="table-wrap">
         <table>
           <thead><tr><th>항목</th><th>2026년 기준</th><th>2027년 기준</th><th>변동 폭 및 실무 영향</th></tr></thead>
@@ -55,41 +57,56 @@ GUIDE_PAGES = [
             <tr><td>건강보험료율</td><td>{_K26['nhisRate']*100:.2f}% (근로자 {_K26['nhisEmpRate']*100:.3f}%)</td><td><strong>{_K27['nhisRate']*100:.2f}% 동결</strong></td><td>본보험료 요율 유지</td></tr>
             <tr><td>장기요양보험료율</td><td>건보료의 {_LTC26_PCT:.2f}%</td><td><strong>건보료의 {_LTC27_PCT:.2f}%</strong></td><td>소득 대비 {_LTC26_INC:.4f}% → {_LTC27_INC:.4f}%</td></tr>
             <tr><td>국민연금 보험료율</td><td>{_PEN26_TOT:.1f}% (근로자 {_PEN26_EMP:.2f}%)</td><td><strong>{_PEN27_TOT:.1f}% (근로자 {_PEN27_EMP:.1f}%)</strong></td><td>모수개혁 +0.5%p 인상 (기준소득 상한 {_PEN_CAP_MAN:,}만 원)</td></tr>
-            <tr><td>실업급여 1일 하한액 (8h)</td><td>{_K26['unempDailyMin8h']:,}원</td><td><strong>{_K27['unempDailyMin8h']:,}원</strong></td><td>30일 환산 {_K26['unempDailyMin8h']*30:,}원 → {_K27['unempDailyMin8h']*30:,}원</td></tr>
+            <tr><td>실업급여 1일 하한액 (8h)</td><td>{_K26['unempDailyMin8h']:,}원</td><td><strong>{_K27['unempDailyMin8h']:,}원</strong></td><td>현행 상한액(68,100원) 380원 역전 → 시행령 개정 추진</td></tr>
             <tr><td>조기재취업수당 임금 제한</td><td>월 {_K26['earlyReempMonthlyCap']//10000:,}만 원 미만</td><td><strong>월 {_K27['earlyReempMonthlyCap']//10000:,}만 원 미만 유지</strong></td><td>재취업 세전 월급 300만 원 이상 지급 제외</td></tr>
+            <tr><td>월세 세액공제 한도</td><td>연 1,000만 원</td><td><strong>연 1,400만 원 (2027 지출분)</strong></td><td>총급여 5,500만 이하 17%(최대 238만 원), 청년 15~34세 17% 특례</td></tr>
+            <tr><td>부양가족 기본공제 소득요건</td><td>연 소득 100만 (총급여 500만)</td><td><strong>연 소득 300만 (총급여 750만)</strong></td><td>2027 귀속분부터 아르바이트·연금·파트타임 가족 공제 폭 확대</td></tr>
+            <tr><td>고배당 배당소득 분리과세</td><td>금융소득 2,000만 초과 종합과세</td><td><strong>14% / 20% / 25% / 30% 분리과세</strong></td><td>2천만/3억/50억 구간 분리과세 + 자사주 소각('주주환원형') 기준 추가</td></tr>
+            <tr><td>지방 주담대 스트레스 DSR</td><td>2단계 0.75% 유예</td><td><strong>2027.06.30까지 유예 연장 확정</strong></td><td>비수도권 0.75% 유지(수도권 일반 1.50% / 규제강화 3.00%)</td></tr>
           </tbody>
         </table>
       </div>
-      <h2>1. 직장인이 1월 급여명세서에서 반드시 대조할 3가지 경계값</h2>
+      <h2>1. 2026.12.2 국회 통과 '2027 세법개정안' 직장인·투자자 3대 핵심</h2>
+      <ul>
+        <li><strong>월세 세액공제 한도 연 1,400만 원 확대 (2027년 지출분부터):</strong> 기존 연 1,000만 원 한도가 <strong>1,400만 원</strong>으로 40% 상향됩니다. 총급여 5,500만 원 이하(종합소득 4,500만 원 이하) 무주택 세대주는 17% 적용 시 <strong>최대 238만 원</strong>을, 총급여 5,500만~8,000만 원 구간은 15%(만 15~34세 청년은 17% 특례)를 세액공제 받을 수 있습니다.</li>
+        <li><strong>부양가족 기본공제 소득요건 3배 완화 (2027년 귀속분부터):</strong> 인적공제(1인당 150만 원)를 받기 위한 연간 소득금액 요건이 100만 원 이하에서 <strong>300만 원 이하</strong>로, 근로소득만 있는 경우 총급여 500만 원 이하에서 <strong>750만 원 이하</strong>로 완화됩니다. 단, 건강보험 피부양자 소득요건(연 2,000만 원 이하)과는 별개 기준이므로 연말정산과 건보 자격을 구분해 점검해야 합니다.</li>
+        <li><strong>고배당기업 배당소득 분리과세 특례 및 '주주환원형' 신설:</strong> 요건을 충족한 고배당 상장기업의 배당소득은 금융소득종합과세(최고 49.5%) 대신 구간별 <strong>14%(2,000만 원 이하) / 20%(3억 원 이하) / 25%(50억 원 이하) / 30%(50억 원 초과)</strong> 분리과세가 정비되었으며, 국회 심의 과정에서 배당성향 외에 <strong>자사주 소각 실적('주주환원형')</strong> 기준이 추가되었습니다.</li>
+      </ul>
+      <h2>2. 직장인이 1월 급여명세서·고용·대출에서 반드시 대조할 4가지 경계값</h2>
       <ul>
         <li><strong>국민연금 상한선 ({_PEN_CAP_MAN:,}만 원) 전후 구간:</strong> 과세월급이 {_PEN_CAP_MAN:,}만 원 이상인 고소득 직장인은 기준소득월액 상한이 고정되므로 2027년 근로자 부담률 {_PEN27_EMP:.1f}% 적용 시 월 국민연금 상한액이 <strong>{round(_K27['pensionCap']*_K27['pensionEmpRate']):,}원</strong>으로 올라갑니다(2026년 {round(_K26['pensionCap']*_K26['pensionEmpRate']):,}원 대비 월 +{round(_K27['pensionCap']*(_K27['pensionEmpRate']-_K26['pensionEmpRate'])):,}원).</li>
-        <li><strong>주 15시간 단시간 근로자 경계:</strong> 주 14시간 근무자는 주휴수당이 없지만, 주 15시간부터는 주 3시간의 주휴수당과 4대보험 가입 의무가 동시에 발생해 시급 인상 효과가 1.2배로 증폭됩니다.</li>
-        <li><strong>비과세 식대(월 20만 원) 적용 여부:</strong> 동일 연봉이라도 비과세 식대가 분리되어 있지 않으면 과세표준과 4대보험 산정 기준액이 함께 올라가 월 실수령액이 3~5만 원 줄어듭니다.</li>
+        <li><strong>2027 실업급여 상·하한액 역전 및 시행령 개정:</strong> 최저시급 10,700원 연동 2027 구직급여 1일 하한액(<strong>{_K27['unempDailyMin8h']:,}원</strong>)이 현행 시행령 상한액(68,100원)을 380원 웃도는 역전이 발생해 고용노동부가 하한액 연동 시행령 개정을 추진 중입니다. 본 사이트 계산기는 2027년 구간에 보수적으로 하한액 기준 68,480원을 반영해 두었습니다.</li>
+        <li><strong>비수도권 주담대 스트레스 DSR 2단계(0.75%) 유예 연장:</strong> 지방 부동산 경기 대응으로 비수도권 주택담보대출의 0.75% 유예가 <strong>2027년 6월 30일까지</strong> 연장 확정되었습니다. 지방 매수 예정자는 2027년 상반기 내 실행 여부에 따라 가산금리 적용 폭이 달라집니다.</li>
+        <li><strong>주 15시간 단시간 근로자 경계 &amp; 비과세 식대:</strong> 주 15시간 이상 근무 시 주휴수당과 4대보험 가입 의무가 동시 발생하며, 월 20만 원 비과세 식대 분리 여부에 따라 월 실수령액이 3~5만 원 달라집니다.</li>
       </ul>
-      <h2>2. N잡러·프리랜서·1인 사업자의 연초 세무·건보 타임라인</h2>
+      <h2>3. N잡러·프리랜서·1인 사업자의 연초 세무·건보 타임라인</h2>
       <div class="table-wrap">
         <table>
           <thead><tr><th>시기</th><th>필수 신고·점검 항목</th><th>놓치면 발생하는 불이익</th></tr></thead>
           <tbody>
             <tr><td>1월 25일</td><td>부가가치세 확정신고 (일반·간이과세자)</td><td>무신고 가산세 20% + 납부지연가산세</td></tr>
-            <tr><td>2월</td><td>직장인 연말정산 (신용카드·연금저축·IRP)</td><td>공제 누락 시 5월 경정청구·합산신고 번거로움</td></tr>
+            <tr><td>2월</td><td>직장인 연말정산 (신용카드·월세·연금저축·IRP)</td><td>공제 누락 시 5월 경정청구·합산신고 번거로움</td></tr>
             <tr><td>5월 1~31일</td><td>종합소득세 합산신고 (부업·3.3%·금융소득)</td><td>사업소득 미합산 시 추후 가산세 추징</td></tr>
             <tr><td>11월</td><td>건강보험 보수외소득(2,000만 초과) 재산정 고지</td><td>장기요양 {_LTC27_PCT:.2f}% 연동 소득월액보험료 12개월 별도 부과</td></tr>
           </tbody>
         </table>
       </div>
-      <h2>3. 공식 법령·고시 1차 출처</h2>
+      <h2>4. 공식 법령·고시 1차 출처</h2>
       <ul>
-        <li><a href="https://www.moel.go.kr" target="_blank" rel="noopener noreferrer" style="color:#0052FF;text-decoration:underline;">고용노동부 (최저임금·구직급여 고시)</a></li>
+        <li><a href="https://www.moef.go.kr" target="_blank" rel="noopener noreferrer" style="color:#0052FF;text-decoration:underline;">기획재정부 (2026.12.2 국회 통과 2027 세법개정안 보도자료)</a></li>
+        <li><a href="https://www.nts.go.kr" target="_blank" rel="noopener noreferrer" style="color:#0052FF;text-decoration:underline;">국세청 (연말정산 월세·부양가족 공제 및 배당소득 과세 안내)</a></li>
+        <li><a href="https://www.fsc.go.kr" target="_blank" rel="noopener noreferrer" style="color:#0052FF;text-decoration:underline;">금융위원회 (스트레스 DSR 3단계 및 지방 0.75% 유예 연장 고시)</a></li>
+        <li><a href="https://www.moel.go.kr" target="_blank" rel="noopener noreferrer" style="color:#0052FF;text-decoration:underline;">고용노동부 (최저임금·구직급여 상·하한액 시행령 고시)</a></li>
         <li><a href="https://www.nhis.or.kr" target="_blank" rel="noopener noreferrer" style="color:#0052FF;text-decoration:underline;">국민건강보험공단 (건강보험료·장기요양보험료율 안내)</a></li>
         <li><a href="https://www.nps.or.kr" target="_blank" rel="noopener noreferrer" style="color:#0052FF;text-decoration:underline;">국민연금공단 (모수개혁 보험료율 및 기준소득월액 상·하한액)</a></li>
       </ul>
       <div class="callout callout-emerald">
         <strong>바로 시뮬레이션하기:</strong>
         <a href="/kr/salary-net-pay" style="text-decoration:underline;font-weight:700;">2027 연봉 실수령액 계산기</a> ·
-        <a href="/kr/minimum-wage" style="text-decoration:underline;font-weight:700;">2027 최저임금 계산기</a> ·
-        <a href="/kr/side-job-health-insurance" style="text-decoration:underline;font-weight:700;">부업 건보료 계산기</a> ·
-        <a href="/kr/unemployment-benefit" style="text-decoration:underline;font-weight:700;">실업급여 계산기</a>
+        <a href="/kr/year-end-card-tax" style="text-decoration:underline;font-weight:700;">연말정산 카드·IRP 시뮬레이터</a> ·
+        <a href="/kr/stress-dsr-loan-limit" style="text-decoration:underline;font-weight:700;">스트레스 DSR 한도 계산기</a> ·
+        <a href="/kr/unemployment-benefit" style="text-decoration:underline;font-weight:700;">실업급여 계산기</a> ·
+        <a href="/kr/minimum-wage" style="text-decoration:underline;font-weight:700;">2027 최저임금 계산기</a>
       </div>
     </article>""",
     },
@@ -215,7 +232,9 @@ GUIDE_PAGES = [
           <tbody>
             <tr><td>{_LUNA['name']} (Ultra-Budget)</td><td>${_LUNA['inputPer1M']:.2f}</td><td>${_LUNA['cachedInPer1M']:.2f}</td><td>${_LUNA['outputPer1M']:.2f}</td><td>1.0× baseline</td></tr>
             <tr><td>{_DS_OP['name']} (Off-Peak)</td><td>${_DS_OP['inputPer1M']:.2f}</td><td>${_DS_OP['cachedInPer1M']:.3f}</td><td>${_DS_OP['outputPer1M']:.2f}</td><td>1.2×–1.5×</td></tr>
+            <tr><td>{_DS_PRO_OP['name']} (Reasoning Value)</td><td>${_DS_PRO_OP['inputPer1M']:.2f}</td><td>${_DS_PRO_OP['cachedInPer1M']:.3f}</td><td>${_DS_PRO_OP['outputPer1M']:.2f}</td><td>4.0×–6.6×</td></tr>
             <tr><td>{_FLASH['name']} (Dec 2026 → Jan 1, 2027)</td><td>${_FLASH['inputPer1M']:.2f} → ${_FLASH['jan2027']['inputPer1M']:.2f}</td><td>${_FLASH['cachedInPer1M']:.3f} → ${_FLASH['jan2027']['cachedInPer1M']:.2f}</td><td>${_FLASH['outputPer1M']:.2f} → ${_FLASH['jan2027']['outputPer1M']:.2f}</td><td>7.5× → 15.0×</td></tr>
+            <tr><td>{_HYDROGEN['name']} (Gemini 4 Workhorse)</td><td>${_HYDROGEN['inputPer1M']:.2f}</td><td>${_HYDROGEN['cachedInPer1M']:.3f}</td><td>${_HYDROGEN['outputPer1M']:.2f}</td><td>15.0× (95% cache hit)</td></tr>
             <tr><td>{_SOL['name']} (Flagship)</td><td>${_SOL['inputPer1M']:.2f}</td><td>${_SOL['cachedInPer1M']:.2f}</td><td>${_SOL['outputPer1M']:.2f}</td><td>20.0×</td></tr>
           </tbody>
         </table>

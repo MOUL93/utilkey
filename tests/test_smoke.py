@@ -90,10 +90,42 @@ class UtilKeySmokeTests(unittest.TestCase):
             "const a=vm.runInContext('calcAiApiCost(2000,2000,500,40,false,null,true)', ctx);"
             "if(!Number.isFinite(s.monthlyNet)||s.monthlyNet<=0) process.exit(2);"
             "if(!a.flash2027Impact||a.flash2027Impact.deltaMonthly<=0) process.exit(3);"
-            "console.log(s.monthlyNet, a.flash2027Impact.deltaMonthly.toFixed(2));"
+            "const ids=a.breakdown.map(m=>m.id);"
+            "if(!ids.includes('gemini-4-hydrogen')||!ids.includes('deepseek-v4-pro-offpeak')||!ids.includes('deepseek-v4-pro-peak')) process.exit(4);"
+            "console.log(s.monthlyNet, a.flash2027Impact.deltaMonthly.toFixed(2), ids.length);"
         )
         r = subprocess.run(["node", "-e", probe], cwd=ROOT, capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, f"Runtime SSOT probe failed: {r.stderr}")
+
+        # Verify UtilShare.sync never triggers history.replaceState on initial load (prevents Googlebot JS redirects)
+        share_probe = (
+            "const fs=require('fs'), vm=require('vm');"
+            "let calls=0, lastUrl=null; const listeners={};"
+            "const els={a:{id:'a',type:'range',value:'15000'}};"
+            "const ctx={"
+            "  addEventListener:()=>{},"
+            "  location:{pathname:'/kr/stress-dsr-loan-limit',search:'',origin:'https://utilkey.com',host:'utilkey.com',href:'https://utilkey.com/kr/stress-dsr-loan-limit'},"
+            "  history:{replaceState:(_s,_t,u)=>{calls++; lastUrl=u;}},"
+            "  document:{documentElement:{lang:'ko',classList:{add:()=>{}}},addEventListener:(e,fn)=>{listeners[e]=fn;},getElementById:(id)=>els[id]||null,querySelector:()=>null,createElement:()=>({style:{}})},"
+            "  URLSearchParams, Object, String"
+            "};"
+            "ctx.window=ctx; ctx.globalThis=ctx; vm.createContext(ctx);"
+            "vm.runInContext(fs.readFileSync('dist/assets/site.js','utf8'), ctx);"
+            "vm.runInContext(\"UtilShare.sync(['a'])\", ctx);"
+            "if(calls!==0) process.exit(10);"
+            "vm.runInContext(\"UtilShare.sync(['a'], null, true)\", ctx);"
+            "if(calls!==1||lastUrl!=='/kr/stress-dsr-loan-limit?a=15000') process.exit(11);"
+            "console.log('UtilShare OK:', lastUrl);"
+        )
+        r2 = subprocess.run(["node", "-e", share_probe], cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(r2.returncode, 0, f"UtilShare initial-load guard failed: {r2.stderr} {r2.stdout}")
+
+        dsr_html = _read(os.path.join(DIST, "kr", "stress-dsr-loan-limit.html"))
+        m = re.search(r'<input[^>]*id="dsr-inc"[^>]*>', dsr_html)
+        self.assertIsNotNone(m, "dsr-inc input missing")
+        min_v = int(re.search(r'min="(\d+)"', m.group(0)).group(1))
+        step_v = int(re.search(r'step="(\d+)"', m.group(0)).group(1))
+        self.assertEqual((15000 - min_v) % step_v, 0, f"dsr-inc snaps 15000 (min={min_v}, step={step_v})")
 
     def test_02_xml_sitemap_rss_and_pruned_absence(self):
         sm_tree = ET.parse(os.path.join(DIST, "sitemap.xml"))

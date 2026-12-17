@@ -11,7 +11,10 @@ _MODEL_FIT = {
     "claude-haiku-5.5": "Low-latency agent steps &amp; structured JSON",
     "deepseek-v4.1-offpeak": "UTC 16:30–00:30 batch coding &amp; large-scale jobs",
     "deepseek-v4.1-peak": "Standard-hours high-throughput generation",
+    "deepseek-v4-pro-offpeak": "Off-peak 1M-context reasoning &amp; coding (50% off Peak)",
     "gemini-3.8-flash": "Fast multimodal &amp; RAG (*shifts to $1.50/$7.50 on Jan 1, 2027)",
+    "deepseek-v4-pro-peak": "Peak-hours (UTC 01:00–04:00, 06:00–10:00) deep reasoning",
+    "gemini-4-hydrogen": "Gemini 4 workhorse (same $1.50/$7.50 as 2027 Flash, 95% cache hit)",
     "gpt-6.2-sol": "Flagship production reasoning &amp; software engineering",
     "claude-sonnet-5.5": "Flagship coding agents, editing &amp; synthesis",
     "gemini-4-carbon": "Frontier long-context multimodal &amp; research workflows",
@@ -48,12 +51,12 @@ EN_PAGES = [
         "tag_cls": "tag-blue",
         "affiliate_key": "en_ai",
         "card_title": "LLM & AI API Token Cost Calculator",
-        "card_desc": "Compare Dec 2026 & Jan 1, 2027 (Gemini 3.8 Flash 2x hike) API spend across GPT-6.2, Claude 5.5, Gemini 4, DeepSeek V4.1, and custom models with caching & 50% Batch discounts.",
-        "title": "LLM API Token Cost Calculator (GPT-6.2, Claude 5.5, Gemini 4, DeepSeek V4.1) | UtilKey",
-        "desc": "Estimate monthly and annual LLM API costs across 10 Dec 2026 models, simulate the Jan 1, 2027 Gemini 3.8 Flash 2x price hike, plus prompt caching, Batch API 50% OFF, and custom pricing.",
-        "body": """    <nav class="breadcrumb"><a href="/">Home</a> / <a href="/en/">AI &amp; SaaS FinOps</a> / <span>LLM API Cost Calculator</span></nav>
+        "card_desc": "Compare Dec 2026 & Jan 1, 2027 (Gemini 3.8 Flash 2x hike) API spend across GPT-6.2, Claude 5.5, Gemini 4 Hydrogen/Carbon, DeepSeek V4 Pro/V4.1, and custom models with caching & 50% Batch discounts.",
+        "title": "LLM API Token Cost Calculator (GPT-6.2, Claude 5.5, Gemini 4, DeepSeek V4 Pro) | UtilKey",
+        "desc": f"Estimate monthly and annual LLM API costs across {len(_RATES_DATA['llmModels'])} Dec 2026 models including Gemini 4 Hydrogen and DeepSeek V4 Pro, simulate the Jan 1, 2027 Gemini 3.8 Flash 2x hike, plus caching and Batch 50% OFF.",
+        "body": f"""    <nav class="breadcrumb"><a href="/">Home</a> / <a href="/en/">AI &amp; SaaS FinOps</a> / <span>LLM API Cost Calculator</span></nav>
     <h1 class="page-title">LLM &amp; AI API Token Cost Calculator</h1>
-    <div class="source-stamp"><span class="stamp-dot"></span><strong>Updated Dec 2026 Pricing</strong> · OpenAI GPT-6.2 · Claude 5.5 · Gemini 4 · DeepSeek V4.1 · Jan 1, 2027 Gemini Flash 2× Simulator</div>
+    <div class="source-stamp"><span class="stamp-dot"></span><strong>Updated Dec 2026 Pricing ({len(_RATES_DATA['llmModels'])} Models)</strong> · GPT-6.2 · Claude 5.5 · Gemini 4 Hydrogen/Carbon · DeepSeek V4 Pro/V4.1 · Jan 1, 2027 Flash 2× Simulator</div>
     <details class="uk-guide-bar">
       <summary>New to AI APIs? 30-Sec Guide &amp; Where to Find Your Numbers</summary>
       <ul class="uk-guide-list">
@@ -128,7 +131,7 @@ EN_PAGES = [
         </div>
         <div id="ai-next" class="uk-next-action" hidden></div>
         <details class="receipt-box" open>
-          <summary>Full 10-Model + Custom Pricing Breakdown (Monthly &amp; Annual)</summary>
+          <summary>Full {len(_RATES_DATA['llmModels'])}-Model + Custom Pricing Breakdown (Monthly &amp; Annual)</summary>
           <div id="ai-receipt" class="receipt-body"></div>
         </details>
         <div class="share-bar">
@@ -205,7 +208,7 @@ EN_PAGES = [
             : 'Estimated Monthly Spend by Model Tier (USD · Dec 2026 Rates)';
         }
 
-        var chartIds = ['gpt-6-luna','deepseek-v4.1-offpeak','gemini-3.8-flash','gpt-6.2-sol','gemini-4-carbon','gpt-6.2-astra'];
+        var chartIds = ['gpt-6-luna','deepseek-v4.1-offpeak','deepseek-v4-pro-offpeak','gemini-3.8-flash','gemini-4-hydrogen','gpt-6.2-sol','gemini-4-carbon','gpt-6.2-astra'];
         var picked = r.breakdown.filter(function(m){ return chartIds.indexOf(m.id) !== -1; });
         if (r.custom) picked.push(r.custom);
         UtilCharts.renderBar('chart-ai', picked.map(function(m){
@@ -246,7 +249,7 @@ EN_PAGES = [
         } else if (useJan2027 && r.flash2027Impact) {
           UtilGuide.setNextAction('ai-next', {
             tone: 'warn',
-            text: '<strong>Jan 1, 2027 Hike Simulated:</strong> Gemini 3.8 Flash jumps by <strong>+' + fmtUSD(r.flash2027Impact.deltaMonthly) + '/mo</strong> (+' + fmtUSD(r.flash2027Impact.deltaAnnual) + '/yr). Compare DeepSeek V4.1-Flash or boost prompt caching to offset the 2× step-up.',
+            text: '<strong>Jan 1, 2027 Hike Simulated:</strong> Gemini 3.8 Flash jumps by <strong>+' + fmtUSD(r.flash2027Impact.deltaMonthly) + '/mo</strong> (+' + fmtUSD(r.flash2027Impact.deltaAnnual) + '/yr). Compare Gemini 4 Hydrogen ($1.50/$7.50, 95% cache hit) or DeepSeek V4 Pro Off-Peak ($0.66/$1.98) to offset the 2× step-up.',
             ctaLabel: 'Read Optimization Guide →',
             ctaHref: '/guides/llm-api-pricing-and-optimization'
           });

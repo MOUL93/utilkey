@@ -6,6 +6,7 @@ const LLM_MODELS = (_UK_EN_RATES && _UK_EN_RATES.llmModels) ? _UK_EN_RATES.llmMo
   { id: "claude-haiku-5.5", name: "Claude Haiku 5.5", provider: "Anthropic", inputPer1M: 0.10, cachedInPer1M: 0.01, outputPer1M: 0.50, color: "#F59E0B", tier: "Ultra-Budget" },
   { id: "deepseek-v4.1-offpeak", name: "DeepSeek V4.1-Flash (Off-Peak)", provider: "DeepSeek", inputPer1M: 0.15, cachedInPer1M: 0.003, outputPer1M: 0.60, color: "#6366F1", tier: "Budget" },
   { id: "deepseek-v4.1-peak", name: "DeepSeek V4.1-Flash (Peak)", provider: "DeepSeek", inputPer1M: 0.30, cachedInPer1M: 0.03, outputPer1M: 1.20, color: "#4F46E5", tier: "Budget" },
+  { id: "deepseek-v4-pro-offpeak", name: "DeepSeek V4 Pro (Off-Peak)", provider: "DeepSeek", inputPer1M: 0.66, cachedInPer1M: 0.022, outputPer1M: 1.98, color: "#7C3AED", tier: "Reasoning Value" },
   {
     id: "gemini-3.8-flash",
     name: "Gemini 3.8 Flash",
@@ -17,6 +18,8 @@ const LLM_MODELS = (_UK_EN_RATES && _UK_EN_RATES.llmModels) ? _UK_EN_RATES.llmMo
     color: "#3B82F6",
     tier: "Fast Workhorse"
   },
+  { id: "deepseek-v4-pro-peak", name: "DeepSeek V4 Pro (Peak)", provider: "DeepSeek", inputPer1M: 1.32, cachedInPer1M: 0.044, outputPer1M: 3.96, color: "#6D28D9", tier: "Reasoning Value" },
+  { id: "gemini-4-hydrogen", name: "Gemini 4 Hydrogen", provider: "Google", inputPer1M: 1.50, cachedInPer1M: 0.075, outputPer1M: 7.50, color: "#0284C7", tier: "Fast Workhorse" },
   { id: "gpt-6.2-sol", name: "GPT-6.2 Sol", provider: "OpenAI", inputPer1M: 2.00, cachedInPer1M: 0.10, outputPer1M: 10.00, color: "#0F172A", tier: "Flagship" },
   { id: "claude-sonnet-5.5", name: "Claude Sonnet 5.5", provider: "Anthropic", inputPer1M: 2.00, cachedInPer1M: 0.20, outputPer1M: 10.00, color: "#D97706", tier: "Flagship" },
   { id: "gemini-4-carbon", name: "Gemini 4 Carbon", provider: "Google", inputPer1M: 4.00, cachedInPer1M: 0.20, outputPer1M: 20.00, color: "#2563EB", tier: "Frontier" },

@@ -276,6 +276,7 @@ def render_page(
   <meta name="google-adsense-account" content="{ADSENSE_ID}" />
   <meta name="naver-site-verification" content="a03603d15dfd5e1363d44794bef5d141061c4141" />
   <meta name="msvalidate.01" content="6E91FA5B8F0F58510BE515BB56BBCAB8" />{font_tags}
+  <link rel="icon" href="/favicon.ico" sizes="32x32 48x48" />
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="alternate" type="application/rss+xml" title="UtilKey Feed" href="{BASE_URL}/rss.xml" />
   <link rel="canonical" href="{canonical}" />
@@ -399,7 +400,7 @@ def prepare_dist():
     os.makedirs(os.path.join(DIST, "assets", "img"), exist_ok=True)
 
     # Copy active root static files
-    for fname in ["ads.txt", "robots.txt", "e8b4f7c2a9d14e6b8f0a3c5d7e2f1a9c.txt"]:
+    for fname in ["ads.txt", "favicon.ico", "robots.txt", "e8b4f7c2a9d14e6b8f0a3c5d7e2f1a9c.txt"]:
         src = os.path.join(ROOT, fname)
         if os.path.exists(src):
             shutil.copy2(src, os.path.join(DIST, fname))

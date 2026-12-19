@@ -30,6 +30,7 @@ _LUNA = _LLM_BY_ID["gpt-6-luna"]
 _DS_OP = _LLM_BY_ID["deepseek-v4.1-offpeak"]
 _DS_PRO_OP = _LLM_BY_ID["deepseek-v4-pro-offpeak"]
 _HYDROGEN = _LLM_BY_ID["gemini-4-hydrogen"]
+_NEON = _LLM_BY_ID["gemini-4-neon"]
 
 GUIDE_PAGES = [
     {
@@ -236,6 +237,7 @@ GUIDE_PAGES = [
             <tr><td>{_FLASH['name']} (Dec 2026 → Jan 1, 2027)</td><td>${_FLASH['inputPer1M']:.2f} → ${_FLASH['jan2027']['inputPer1M']:.2f}</td><td>${_FLASH['cachedInPer1M']:.3f} → ${_FLASH['jan2027']['cachedInPer1M']:.2f}</td><td>${_FLASH['outputPer1M']:.2f} → ${_FLASH['jan2027']['outputPer1M']:.2f}</td><td>7.5× → 15.0×</td></tr>
             <tr><td>{_HYDROGEN['name']} (Gemini 4 Workhorse)</td><td>${_HYDROGEN['inputPer1M']:.2f}</td><td>${_HYDROGEN['cachedInPer1M']:.3f}</td><td>${_HYDROGEN['outputPer1M']:.2f}</td><td>15.0× (95% cache hit)</td></tr>
             <tr><td>{_SOL['name']} (Flagship)</td><td>${_SOL['inputPer1M']:.2f}</td><td>${_SOL['cachedInPer1M']:.2f}</td><td>${_SOL['outputPer1M']:.2f}</td><td>20.0×</td></tr>
+            <tr><td>{_NEON['name']} (Fast Frontier)</td><td>${_NEON['inputPer1M']:.2f}</td><td>${_NEON['cachedInPer1M']:.2f}</td><td>${_NEON['outputPer1M']:.2f}</td><td>30.0× (95% cache hit)</td></tr>
           </tbody>
         </table>
       </div>

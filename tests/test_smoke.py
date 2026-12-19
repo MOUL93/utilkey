@@ -91,7 +91,7 @@ class UtilKeySmokeTests(unittest.TestCase):
             "if(!Number.isFinite(s.monthlyNet)||s.monthlyNet<=0) process.exit(2);"
             "if(!a.flash2027Impact||a.flash2027Impact.deltaMonthly<=0) process.exit(3);"
             "const ids=a.breakdown.map(m=>m.id);"
-            "if(!ids.includes('gemini-4-hydrogen')||!ids.includes('deepseek-v4-pro-offpeak')||!ids.includes('deepseek-v4-pro-peak')) process.exit(4);"
+            "if(!ids.includes('gemini-4-hydrogen')||!ids.includes('gemini-4-neon')||!ids.includes('deepseek-v4-pro-offpeak')||!ids.includes('deepseek-v4-pro-peak')) process.exit(4);"
             "console.log(s.monthlyNet, a.flash2027Impact.deltaMonthly.toFixed(2), ids.length);"
         )
         r = subprocess.run(["node", "-e", probe], cwd=ROOT, capture_output=True, text=True)
